@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"shotcam","version":"1.0.0","name":"shotcam","environment":"client","mixins":["shotcam.mixins.json"]}

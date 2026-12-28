@@ -1,0 +1,14 @@
+rd	6
+shot	pre_act	11.6	51.95	-29.3	57	3	70	25	6000
+actor	-17	16	47	62	-38	-4	0.4	9.2	friend.png	wide
+path	rest_actor	24	240	30	70	6000
+shot	st_kitchenS	50.92	39.02	4.29	38	6	80	14	6000
+shot	st_toilet	76.73	50.4	-59.1	124	2	80	14	6000
+shot	st_lounge	46.5	38.5	37.5	180	18	80	14	6000
+shot	st_uwlake	60	50	20	160	0	80	14	6000
+shot	st_hall	60.8	51.4	38.6	113	1	80	14	6000
+shot	st_library	54.30	50.46	-62.46	97	12	80	14	6000
+shot	st_spa	56.48	45.43	48.46	92	8	80	14	6000
+shot	st_bar	64.73	49.52	-58.45	119	0	80	14	6000
+shot	st_upkitchen	85.01	57.37	-48.06	-146	4	80	14	6000
+shot	st_bath	46.58	40.16	51.85	-108	-8	80	14	6000
