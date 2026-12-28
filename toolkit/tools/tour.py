@@ -25,7 +25,7 @@ def wayp(a,b):
                     f=[0,0,0];f[w]=e[w];ok&=idx[tuple(slice(max(0,-k)+q,n-max(0,k)+q) for k,n,q in zip(e,Q.shape,f))]>=0
             R.append(A[ok]);C.append(B[ok]);W.append(((node[s]+node[t])/2*sum(map(abs,e))**.5)[ok])
         G=coo_matrix((np.concatenate(W),(np.concatenate(R),np.concatenate(C))),shape=(len(co),)*2).tocsr()
-        def nr(c):q=c[[1,2,0]]-l[[1,2,0]]-.5;return int((np.abs(co-q).sum(1)-np.minimum(d[Q],1)*1.5).argmin())
+        def nr(c):q=c[[1,2,0]]-l[[1,2,0]]-.5;return int((np.abs(co-q).sum(1)-np.minimum(d[Q],1)*pl.get('snap',1.5)).argmin())
         i,j=nr(ca),nr(cb);D,pr=dijkstra(G,directed=False,indices=i,return_predecessors=True)
         if np.isfinite(D[j]):
             r=[j]
@@ -38,9 +38,9 @@ for i in range(len(nd)-1):
     if r is None:sys.exit('no way from node %d to %d'%(i,i+1))
     print('  leg %d-%d: %.0f blocks (straight %.0f)'%(i,i+1,np.linalg.norm(np.diff(r,axis=0),axis=1).sum(),np.linalg.norm(nd[i+1]-nd[i])));cells+=list(r[:-1]);tag+=list(np.linspace(i,i+1,len(r))[:-1]);prev=r[-1]
 cells.append(prev);tag.append(len(nd)-1);p=np.array(cells);tag=np.array(tag,float)
-anc=np.array([p[np.abs(tag-i).argmin()] for i in range(len(nd))])
+nearby=pl.get('near',.8);anc=np.array([p[np.abs(tag-i).argmin()] for i in range(len(nd))])
 def samp(p,tag,hh):
-    L=np.r_[0,np.cumsum(np.linalg.norm(np.diff(p,axis=0),axis=1))];s=np.arange(0,L[-1],hh);return np.c_[[np.interp(s,L,p[:,k]) for k in range(3)]].T,np.interp(s,L,tag)
+    L=np.r_[0,np.cumsum(np.linalg.norm(np.diff(p,axis=0),axis=1))];s=np.linspace(0,L[-1],max(2,int(round(L[-1]/hh))+1));return np.c_[[np.interp(s,L,p[:,k]) for k in range(3)]].T,np.interp(s,L,tag)
 def clr(p):c=h(p)-.5;return mc(dist,[c[:,1],c[:,2],c[:,0]],order=1)
 def solid(p):c=np.floor(h(p)).astype(int);return ~P[c[...,1],c[...,2],c[...,0]]
 def free(p,r=.2):
@@ -56,8 +56,8 @@ for it in range(700):
         g=np.stack([clr(p+e)-clr(p-e) for e in np.eye(3)*.5],1);c=clr(p);q+=.10*g*(c<2.6)[:,None]*[1,.6,1]
     for i in range(1,len(S)-1): # keep passing close to every place
         k=int(np.abs(tag-i).argmin());e=q[k]-anc[i];n=np.linalg.norm(e)
-        if n>.8:
-            j=np.arange(max(1,k-8),min(len(q)-1,k+9));q[j]-=(e*(1-.8/n))[None]*np.exp(-((j-k)/4.)**2)[:,None]
+        if n>nearby:
+            j=np.arange(max(1,k-8),min(len(q)-1,k+9));q[j]-=(e*(1-nearby/n))[None]*np.exp(-((j-k)/4.)**2)[:,None]
     q[0],q[-1]=p[0],p[-1];ok=free(q)|~free(p);p=np.where(ok[:,None],q,p)
     if it%60==59:p,tag=samp(p,tag,.5)
 p,tag=samp(p,tag,.25);bad=~free(p,.2);print('length %.0f, unfree %d, clearance min %.2f'%(len(p)*.25,bad.sum(),clr(p).min()))
@@ -66,20 +66,39 @@ if 'seconds' in pl:k=pl['seconds']/T[-1];print('natural %.1fs -> %.1fs (speed x%
 t=np.arange(0,T[-1],1/12);pp=np.c_[[np.interp(t,T,p[:,k]) for k in range(3)]].T;tt=np.interp(t,T,tag);pp=gf(pp,3,axis=0,mode='nearest')
 L=np.r_[0,np.cumsum(np.linalg.norm(np.diff(pp,axis=0),axis=1))];ahead=pl.get('ahead',5)
 def at(s):return np.c_[[np.interp(s,L,pp[:,k]) for k in range(3)]].T
+def seen(a,b): # is there a clear line between the points?
+    n=np.linalg.norm(b-a,axis=1).max();w=np.linspace(0,1,max(2,int(n*4)))[None,:,None];return ~solid(a[:,None]*(1-w)+b[:,None]*w).any(1)
+def farthest(d): # the farthest point of the path, up to d ahead, that the camera can really see
+    s=np.minimum(L+d,L[-1]);todo=np.ones(len(L),bool)
+    while todo.any():
+        todo&=~seen(pp,at(s));todo&=s-L>1.;s=np.where(todo,s-.25,s)
+    return s
 D=np.zeros_like(pp)
 for a in(.5,1,1.4):
-    e=at(np.minimum(L+ahead*a,L[-1]))-pp;n=np.linalg.norm(e,axis=1,keepdims=True);D+=e/np.maximum(n,1e-3)*(n>.6)
+    e=at(farthest(ahead*a) if pl.get('see') else np.minimum(L+ahead*a,L[-1]))-pp;n=np.linalg.norm(e,axis=1,keepdims=True);D+=e/np.maximum(n,1e-3)*(n>.6)
 bad=np.linalg.norm(D,axis=1)<.5
 if bad.any():D[bad]=D[np.where(~bad)[0][-1]]
 D[:,1]*=.55;D/=np.linalg.norm(D,axis=1,keepdims=True)
 for a,b,x,y,z,w in pl.get('look',[]):
-    m=np.clip(np.minimum((tt-a),(b-tt))/max(1e-6,min(.35,(b-a)/3)),0,1);m=m*m*(3-2*m)*w;e=np.array([x,y,z])-pp;e/=np.maximum(np.linalg.norm(e,axis=1,keepdims=True),.1);D=D*(1-m[:,None])+e*m[:,None]
+    m=np.clip(np.minimum((tt-a),(b-tt))/max(1e-6,min(.35,(b-a)/3)),0,1);m=m*m*(3-2*m)*w;q=np.tile(np.array([x,y,z],float),(len(pp),1));m=m*gf(seen(pp,pp+(q-pp)*.8).astype(float),4) if pl.get('see') else m;e=q-pp;e/=np.maximum(np.linalg.norm(e,axis=1,keepdims=True),.1);D=D*(1-m[:,None])+e*m[:,None]
 yaw=np.unwrap(np.arctan2(-D[:,0],D[:,2]));pit=-np.arctan2(D[:,1],np.hypot(D[:,0],D[:,2]));sg=12*pl.get('soft',.9);yaw=np.degrees(gf(yaw,sg,mode='nearest'));pit=np.degrees(gf(pit,sg,mode='nearest'))+pl.get('tilt',3)
 sv=np.linalg.norm(np.diff(pp,axis=0),axis=1)*12;yr=np.abs(np.diff(yaw))*12
 print('%.1fs  speed mean %.1f max %.1f  turn max %.0f deg/s, over 35: %.1fs'%(t[-1],sv.mean(),sv.max(),yr.max(),(yr>35).sum()/12))
 for i in range(len(S)):
     k=int(np.abs(tt-i).argmin());print('  node %d t=%.1f (%.0f,%.0f,%.0f) yaw %.0f'%(i,t[k],*pp[k],yaw[k]))
 K=pp[:,None]+np.array([[a,b,c] for a in(-.1,.1) for b in(-.1,.1) for c in(-.1,.1)])[None];hh=solid(K);hit=hh.any(1)
+def depth(yw):
+    o=np.zeros(len(pp));d=np.c_[-np.sin(np.radians(yw)),-np.tan(np.radians(pit))*.5,np.cos(np.radians(yw))];go=np.ones(len(pp),bool)
+    for s in np.arange(.25,14,.25):go&=~solid(pp+d*s);o[go]=s
+    return o
+dm=np.mean([depth(yaw+k) for k in(-24,-12,0,12,24)],0);w=dm<2.6;i=0
+while i<len(w):
+    if w[i]:
+        j=i
+        while j<len(w) and w[j]:j+=1
+        if j-i>5:print('  facing a wall %.1f-%.1fs (mean view depth %.1f)'%(t[i],t[j-1],dm[i:j].mean()))
+        i=j
+    i+=1
 print('clipping frames %d'%hit.sum(),[('%.1fs'%t[i],tuple(float(v) for v in np.round(pp[i],1))) for i in np.where(hit)[0][::2]][:12])
 with open(out,'w') as f:
     for i in list(range(0,len(t),3))+[len(t)-1]:f.write('%.3f %.3f %.3f %.3f %.2f %.2f\n'%(t[i],*pp[i],yaw[i],pit[i]))

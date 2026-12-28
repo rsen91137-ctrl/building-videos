@@ -20,7 +20,7 @@ public class Cam{
   public static long ms(long real){if(!rec){fakeMs=real;return real;}return fakeMs;}
   public static long ns(long real){if(!rec){fakeNs=real;return real;}return fakeNs;}
   static double ease(double a){return a*a*a*(a*(a*6-15)+10);}
-  static void pose(double t){int n=keys.length;if(n==1){set(keys[0]);return;}double T=keys[n-1][0],u=t/T;u=(double)Math.max(0,Math.min(1,u));u=easeAll?ease(u)*.6+u*.4:u;t=u*T;int i=0;while(i<n-2&&t>keys[i+1][0])i++;double a=(t-keys[i][0])/(keys[i+1][0]-keys[i][0]);double[] p0=keys[Math.max(0,i-1)],p1=keys[i],p2=keys[i+1],p3=keys[Math.min(n-1,i+2)],r=new double[6];
+  static void pose(double t){int n=keys.length;if(n==1){set(keys[0]);return;}double T=keys[n-1][0],u=t/T;u=(double)Math.max(0,Math.min(1,u));u=easeAll&&n<=4?ease(u)*.6+u*.4:u;t=u*T;int i=0;while(i<n-2&&t>keys[i+1][0])i++;double a=(t-keys[i][0])/(keys[i+1][0]-keys[i][0]);double[] p0=keys[Math.max(0,i-1)],p1=keys[i],p2=keys[i+1],p3=keys[Math.min(n-1,i+2)],r=new double[6];
     for(int k=1;k<6;k++){double m1=(p2[k]-p0[k])*.5,m2=(p3[k]-p1[k])*.5,a2=a*a,a3=a2*a;if(i==0)m1=p2[k]-p1[k];if(i==n-2)m2=p2[k]-p1[k];r[k]=(2*a3-3*a2+1)*p1[k]+(a3-2*a2+a)*m1+(-2*a3+3*a2)*p2[k]+(a3-a2)*m2;}set(r);}
   static boolean easeAll=true;
   static void set(double[] r){x=r[1];y=r[2];z=r[3];yaw=(float)r[4];pitch=(float)r[5];}
