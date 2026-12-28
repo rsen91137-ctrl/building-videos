@@ -1,6 +1,6 @@
 # search straight dolly moves that stay clear and keep a full view of a room. args: O name x0 x1 y0 y1 z0 z1 tx ty tz len
-import sys,numpy as np
-O=sys.argv[1];g=np.load(O+'/g.npy');A=np.load(O+'/airids.npy')[g];X0,Z0,Y0=-176,-208,-64
+import region;import sys,numpy as np
+O=sys.argv[1];g=np.load(O+'/g.npy');A=np.load(O+'/airids.npy')[g];X0,Z0,Y0=region.load(O)
 c=A.copy()
 for ax in range(3):c=c&np.roll(c,1,ax)&np.roll(c,-1,ax)
 def ok(p):

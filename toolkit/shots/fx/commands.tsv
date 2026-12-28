@@ -1,0 +1,15 @@
+# 五种引擎特效拍过的命令，照抄就能重拍。.key 要先复制到 $CAVE_HOME/shots/；每段拍完再写下一段
+# 逐盏开灯：先对同一机位拍一张 shot，near 才知道离谁近
+shot	pre_near	60.8	51.4	38.6	113	1	70	10	6000
+box	30	64	44	64	14	52	-17.93	3.5	near
+path	fx_near	24	96	40	70	6000
+# 走廊冲刺
+path	fx_rush	24	54	40	70	6000
+# 滑动变焦
+path	fx_dolly	24	60	40	70	6000
+# 拉焦：光影先设 WORLD_BLUR=2、WB_DOF_FOCUS=-1、WB_DOF_I=256，再重新载入
+pack	ComplementaryUnbound_r5.10.1.zip
+path	fx_focus	24	48	40	70	6000
+# 剖面：放在最后拍，重启客户端才恢复
+cut	62	106	52	110	-74	-30
+path	fx_cutaway	24	48	90	70	18000

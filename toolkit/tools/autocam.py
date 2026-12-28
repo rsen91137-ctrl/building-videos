@@ -1,5 +1,5 @@
-import sys,numpy as np,pickle
-W,O=sys.argv[1:3];secs,names,bes=pickle.load(open(W,'rb'));g=np.load(O+'/g.npy');X0,Z0,Y0=-176,-208,-64
+import region;import sys,numpy as np,pickle
+W,O=sys.argv[1:3];secs,names,bes=pickle.load(open(W,'rb'));g=np.load(O+'/g.npy');X0,Z0,Y0=region.load(O)
 b=[n.split('[')[0][10:] for n in names]
 air=np.array([x in('air','cave_air','light','structure_void') for x in b])
 glass=np.array([('glass' in x and x!='tinted_glass') or x in('water','kelp','kelp_plant','seagrass','torch','wall_torch','end_rod') or 'candle' in x or 'button' in x for x in b])

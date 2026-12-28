@@ -1,7 +1,7 @@
-import sys,numpy as np
+import region;import sys,numpy as np
 from PIL import Image,ImageDraw
 O=sys.argv[1];g=np.load(O+'/g.npy');C=np.load(O+'/C.npy');R=np.load(O+'/roofed.npy');P=np.load(O+'/man.npy')
-X0,Z0,Y0=-176,-208,-64;NY,NZ,NX=g.shape
+X0,Z0,Y0=region.load(O);NY,NZ,NX=g.shape
 bands=[tuple(map(int,b.split(':'))) for b in sys.argv[3].split(',')]
 ims=[]
 for lo,hi in bands:

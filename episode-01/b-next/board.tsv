@@ -1,0 +1,22 @@
+#! fps=30 size=1920x1080 src_fps=30 beats=beats.tsv lead=1 lufs=-15 sfx_db=-8 fade_in=0.3 fade_out=1.6
+# 配乐用 Haggstrom，从 102.953 秒开始：加上 music=haggstrom.ogg music_in=102.953；音乐文件不进仓库
+src	in	dur	speed	gamma	fx	trans	sfx	label	place	note
+shots/pyr_out	1	6b	1	1		cut			金字塔	水面上慢慢升起来，看见巨大的金字塔；和下一镜用同一条路径
+shots/pyr_in	1	6b	1	2.4		whip:dir=down/12	impact@0		金字塔	匹配剪辑：同样的形状，变成里面的水金字塔
+shots/coral	1	6b	1	1.3		zoom:a=.5 .5/14		水下	水下	甩进水里；从紫珊瑚后面升起来
+shots/living_wide	1	8b	1	1.15	blueprint@0.2-1.6	cut		客厅	客厅	穿过舷窗进来；蓝图扫成实景
+shots/living_lamp	1	4b	1	1.2		whip:dir=left/12			客厅	视角 45，吊灯和蓝绿色水柱同框
+shots/rest_build	1	8b	1	1.4		cut		餐厅	餐厅	从空洞长成餐厅；落完那一刻卡重拍
+shots/rest_rise	1	6b	1	1.3		luma/20			餐厅	蜡烛在前景，慢慢升起来；朋友在桌子间走
+shots/bath_low	1	6b	1	1.35		cut		浴室	浴室	从烛光透出来；贴着水面，整片倒影
+shots/bath_back	1	4b	1	1.3		cut			浴室	隔着水池看过去，朋友站在池边
+me/ME_cave_hut_1080p.mp4	139.25	4b	1	1		slider/30		ME	我的床	对比：我的床
+shots/bedroom	1	5b	1	1.25		cut		卧室	卧室	滑条拉开，朋友的卧室
+shots/corridor	1	3b	1	1.5		cut	rumble@0.9		通道	两秒冲过去
+shots/hall_lights	1	8b	1	1.45		cut	switch@0.5 switch@1.1 switch@1.6	大厅	大厅	吊灯由近到远点亮，每盏一声
+shots/hall_window	1	6b	1	1.3		cut			大厅	正对水窗，朋友站在正中间看外面
+shots/library	1	4b	1	1.6		cut		图书馆	图书馆	正中对称前推，尽头放个人或一盏灯
+shots/mic_wide	1	6b	1	1.35		cut		Michael 的家	Michael 的家	从门口往里，壁炉在远处
+shots/mic_fire	1	4b	1	1.2		blink/16			Michael 的家	炉火特写
+shots/enchanting	1	7b	1	1.2		cut		附魔室	附魔室	灯一盏盏灭，只剩书架的光
+shots/pyr_end	1	8b	1	2.4		cut			结尾	收尾：回到黑暗里的水金字塔，一圈火把，朋友站在岸边

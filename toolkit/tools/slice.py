@@ -1,8 +1,8 @@
 # floor plan close-ups at a fixed y (cut-away): usage slice.py O out x0 x1 z0 z1 y1,y2.. scale
-import sys,numpy as np,pickle
+import region;import sys,numpy as np,pickle
 from PIL import Image,ImageDraw
 O,out=sys.argv[1:3];x0,x1,z0,z1=map(int,sys.argv[3:7]);ys=list(map(int,sys.argv[7].split(',')));s=int(sys.argv[8]);n=int(sys.argv[9])
-g=np.load(O+'/g.npy');C=np.load(O+'/C.npy');R=np.load(O+'/roofed.npy');X0,Z0,Y0=-176,-208,-64
+g=np.load(O+'/g.npy');C=np.load(O+'/C.npy');R=np.load(O+'/roofed.npy');X0,Z0,Y0=region.load(O)
 sub=g[:,z0-Z0:z1-Z0,x0-X0:x1-X0];A=np.load(O+'/airids.npy')[sub]
 ims=[]
 for y in ys:

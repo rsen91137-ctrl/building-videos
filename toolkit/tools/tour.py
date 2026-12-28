@@ -1,10 +1,10 @@
 # one continuous camera move through a list of places: geodesic -> smoothed inside free space -> timed -> look direction
 # usage: tour.py WORK plan.json out.key   plan: {"nodes":[[x,y,z,speed],...],"look":[[node_a,node_b,x,y,z,weight],...],"fps_key":0.25}
-import sys,json,numpy as np
+import region;import sys,json,numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import dijkstra
 from scipy.ndimage import gaussian_filter1d as gf,map_coordinates as mc
-O,plan,out=sys.argv[1:4];pl=json.load(open(plan));X0,Z0,Y0=-176,-208,-64
+O,plan,out=sys.argv[1:4];pl=json.load(open(plan));X0,Z0,Y0=region.load(O)
 OC=np.load(O+'/occ2.npy');nd=np.array([n[:3] for n in pl['nodes']],float);sp=[n[3] for n in pl['nodes']]
 from scipy.ndimage import distance_transform_edt as edt
 BO=np.array([X0,Y0,Z0],float)

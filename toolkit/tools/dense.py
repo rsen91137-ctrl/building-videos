@@ -1,8 +1,10 @@
+# world.pkl -> block grid around the build.  dense.py world.pkl WORKDIR [x0 x1 z0 z1 [y0 y1]]   (default: first episode's area)
 import sys,os,pickle
 import numpy as np
 from PIL import Image
 secs,names,bes=pickle.load(open(sys.argv[1],'rb'));O=sys.argv[2]
-X0,Z0,Y0=-176,-208,-64;NX,NZ,NY=352,368,192
+a=list(map(int,sys.argv[3:]));a=a+[-176,175,-208,159,-64,127][len(a):];lo=lambda v:v//16*16;hi=lambda v:-(-(v+1)//16)*16
+X0,Z0,Y0=lo(a[0]),lo(a[2]),lo(a[4]);NX,NZ,NY=hi(a[1])-X0,hi(a[3])-Z0,hi(a[5])-Y0;np.save(O+'/region.npy',[X0,Z0,Y0]);print('grid x',X0,X0+NX-1,'z',Z0,Z0+NZ-1,'y',Y0,Y0+NY-1)
 g=np.zeros((NY,NZ,NX),np.uint16)
 for (cx,sy,cz),a in secs.items():
     x,y,z=cx*16-X0,sy*16-Y0,cz*16-Z0
@@ -25,10 +27,10 @@ def top(mask):
     idx=(NY-1)-np.argmax(~mask[::-1],0);return idx
 t=top(T);zz,xx=np.mgrid[:NZ,:NX];im=C[g[t,zz,xx]].astype(float)
 h=t+Y0;sh=np.clip(1+(np.roll(h,1,0)-h)*-0.12,.55,1.4);im*=sh[...,None]*np.clip((h+64)/127*.7+.4,.4,1.1)[...,None]
-d=np.where(wat[g[62-Y0]],0.45,0)[...,None]*(np.clip(62-h,0,40)/40+.3)[...,None].clip(0,1);im=im*(1-d)+np.array([30,60,150])*d
+d=np.where(wat[g[min(max(62-Y0,0),NY-1)]],0.45,0)[...,None]*(np.clip(62-h,0,40)/40+.3)[...,None].clip(0,1);im=im*(1-d)+np.array([30,60,150])*d
 Image.fromarray(im.clip(0,255).astype(np.uint8)).resize((NX*3,NZ*3),0).save(O+'/top.png')
 # interior air map: per-column count of air under a roof below y=62
 under=A.copy();roof=np.maximum.accumulate((~T)[::-1],0)[::-1];roofed=roof&A
 print('roofed air voxels',roofed.sum())
-for lo in range(-64,96,8):print(lo,int(roofed[lo-Y0:lo-Y0+8].sum()),end=' | ')
+for q in range(Y0,Y0+NY,8):print(q,int(roofed[q-Y0:q-Y0+8].sum()),end=' | ')
 np.save(O+'/roofed.npy',roofed)

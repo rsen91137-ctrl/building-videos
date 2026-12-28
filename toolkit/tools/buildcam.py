@@ -1,7 +1,7 @@
 # camera spots for the build scene: lots of unobstructed walkable floor close by, furniture in view, portrait frame
-import sys,numpy as np,pickle
+import region;import sys,numpy as np,pickle
 O=sys.argv[1];x0,x1,y0,y1,z0,z1=map(int,sys.argv[2:8]);fov=float(sys.argv[8]);pitch=float(sys.argv[9]);fl=int(sys.argv[10])
-OC=np.load(O+'/occ2.npy',mmap_mode='r');secs,names,_=pickle.load(open(O+'/world.pkl','rb'));g=np.load(O+'/g.npy');b=np.array([n[10:].split('[')[0] for n in names]);X0,Y0,Z0=-176,-64,-208
+OC=np.load(O+'/occ2.npy',mmap_mode='r');secs,names,_=pickle.load(open(O+'/world.pkl','rb'));g=np.load(O+'/g.npy');b=np.array([n[10:].split('[')[0] for n in names]);RX,RZ,RY=region.load(O);X0,Y0,Z0=RX,RY,RZ
 nat=set("stone sandstone tuff diorite andesite granite sand bedrock deepslate water gravel dirt smooth_basalt calcite coal_ore iron_ore copper_ore gold_ore air cave_air light structure_void kelp kelp_plant seagrass".split())
 def sol(p):c=np.floor((p-np.array([X0,Y0,Z0]))*2).astype(int);return OC[c[...,1],c[...,2],c[...,0]]
 OC=np.array(OC[2*(y0-6-Y0):2*(y1+6-Y0),2*(z0-8-Z0):2*(z1+8-Z0),2*(x0-8-X0):2*(x1+8-X0)]);X0,Y0,Z0=x0-8,y0-6,z0-8
@@ -9,11 +9,11 @@ gg=np.load(O+'/g.npy')
 cells=[]
 for z in range(z0,z1+1):
     for x in range(x0,x1+1):
-        s=lambda y:b[gg[y+64,z+208,x+176]]
+        s=lambda y:b[gg[y-RY,z-RZ,x-RX]]
         q=np.array([[x+.25+.5*i,fl+.25+.5*k,z+.25+.5*j] for i in(0,1) for j in(0,1) for k in range(1,4)])
         if s(fl-1) in nat-{'air','water','light','structure_void','cave_air'} and not sol(q).any():cells.append((x+.5,fl,z+.5))
 C=np.array(cells,float);
-F=np.array([(x+.5,y+.5,z+.5) for y in range(y0,y1) for z in range(z0,z1+1) for x in range(x0,x1+1) if b[gg[y+64,z+208,x+176]] not in nat],float)
+F=np.array([(x+.5,y+.5,z+.5) for y in range(y0,y1) for z in range(z0,z1+1) for x in range(x0,x1+1) if b[gg[y-RY,z-RZ,x-RX]] not in nat],float)
 def vis(c,T):
     d=T-c;n=32;f=np.linspace(.03,.95,n)[None,:,None];return ~sol(c+d[:,None]*f).any(1)
 res=[];hv=np.degrees(np.arctan(np.tan(np.radians(fov/2))*960/1080))

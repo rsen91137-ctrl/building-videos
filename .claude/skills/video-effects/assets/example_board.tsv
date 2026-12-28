@@ -1,0 +1,12 @@
+#! fps=30 size=1280x720 lufs=-15 sfx_db=-8 fade_in=0.3 fade_out=0.8
+# 用仓库里现成的片段，拿来就能跑：
+#   python3 .claude/skills/video-effects/scripts/timeline.py .claude/skills/video-effects/assets/example_board.tsv 输出.mp4 --size 640x360
+# 没有配乐，所以 dur 写秒；有配乐时加 music、music_in、beats，dur 写成 4b 这样的拍数
+src	in	dur	speed	gamma	fx	trans	sfx	vol	label	place	note
+../../../../episode-01/ME_cave_hut_1080p_no_music.mp4	138.3	2.2	1	1		blocks/22		0	ME	我的小屋	大转折：方块一格格掉下来，露出朋友的
+../../../../episode-01/clips/01_restaurant_wide.mp4	0.6	3.4	1	1.15	push=1>1.04	cut			餐厅	餐厅	全景
+../../../../episode-01/clips/02_restaurant_side.mp4	1.0	2.2	1	1.15		whip:dir=left/12				餐厅	房间内部直接切；换地方才甩镜
+../../../../episode-01/clips/03_living_room_wide.mp4	0.6	3.6	1	1.1	blueprint@0.2-1.6	cut			客厅	客厅	蓝图扫成实景
+../../../../episode-01/clips/04_living_room_fireplace.mp4	1.0	2.2	1	1.1		luma/20				客厅	从炉火透出下一处
+../../../../episode-01/clips/05_michaels_home_wide.mp4	0.8	3.2	1	1.2		cut			Michael 的家	Michael 的家	全景
+../../../../episode-01/clips/06_michaels_home_tree.mp4	1.0	2.6	1	1.2	push=1>1.05	cut				Michael 的家	收尾

@@ -2,6 +2,16 @@
 
 Minecraft「山顶洞人」系列：看谁更会在洞穴里建家。
 
+## 怎么拍、怎么剪
+
+调研和经验都写成了 skill，放在 `.claude/skills/`。用 Claude Code 打开这个仓库时会自动用上，人也可以直接读。
+
+| skill | 什么时候用 |
+|---|---|
+| [`build-showcase`](.claude/skills/build-showcase/SKILL.md) | 展示建筑：选景、机位、构图、光、运镜、分镜。[怎么拍得好看](.claude/skills/build-showcase/references/beauty.md)、[第一集 B 的诊断和重做方案](.claude/skills/build-showcase/references/episode-01-b.md)、[依据](.claude/skills/build-showcase/references/evidence.md) |
+| [`video-effects`](.claude/skills/video-effects/SKILL.md) | 特效、转场、变速、卡点、音效、合成和质检。[特效一览图](.claude/skills/video-effects/assets/effects_strip.jpg)、[31 秒样片](.claude/skills/video-effects/assets/effects_sampler_720p.mp4) |
+| [`gameplay-recording-edit`](.claude/skills/gameplay-recording-edit/SKILL.md) | 剪自己录的游戏过程：哪些原速、哪些倍速、怎么不闪 |
+
 ## episode-01
 
 | 文件 | 内容 |
@@ -15,7 +25,8 @@ Minecraft「山顶洞人」系列：看谁更会在洞穴里建家。
 | `ep1_sample_720p.mp4` | 第一版样片（55.5 秒），已被 A 和 B 取代 |
 | `clips/` | 6 个室内镜头，每个 5 秒，不带标题和字幕，1280×720 |
 | `overlays/` | 分屏标签、房间标题、字幕的透明 PNG |
-| `room-stills/` | 10 张选景用的定点截图，960×1080 |
+| `room-stills/` | 10 张选景用的定点截图，960×1080。文件名是当时猜的，真正的用途见重做方案第 4 节 |
+| `b-next/` | B 重做用的分镜表、拍点和镜头路径。**还没有开拍** |
 
 - 右半屏的建造过程是根据成品存档**还原的动画**，不是真实的建造录像。
 - 仓库里的 ME 和 B 不含配乐，为了不超过单文件上限压得小一些。
@@ -26,7 +37,11 @@ Minecraft「山顶洞人」系列：看谁更会在洞穴里建家。
 渲染和选景用的脚本，在 Minecraft Java 26.3 + Fabric + Sodium + Iris 上运行。
 
 - `mod/`：shotcam，逐帧录制、镜头路径、建造回放和角色动画
-- `shots/*.key`：镜头路径，每行 `时间 x y z yaw pitch`
+- `shots/*.key`：镜头路径，每行 `时间 x y z yaw pitch [视角] [对焦距离]`
+- `shots/fx/`：逐盏开灯、走廊冲刺、拉焦、滑动变焦、剖面的路径和命令
+- `tools/build_mod.sh`：改过 `mod/src` 之后重新编译安装
+- `tools/pathcheck.py`：渲染前检查镜头会不会穿墙、转得太快、离地太高
+- `tools/plan2d.py`：某一层的平面图
 - `tools/edit_me.py 录像 cuts.tsv lines.tsv 输出.mp4 宽 高 [配乐]`：剪实录；默认不加字幕，`SUBS=1` 时把台词和倍速标记放进画面
 - `tools/left_half.py 录像 输出.mp4`：A 的左半屏
 - `tools/edit_a.sh [左半屏视频]`：合成 A；不带参数时左半屏用占位图
@@ -35,6 +50,6 @@ Minecraft「山顶洞人」系列：看谁更会在洞穴里建家。
 - `tools/`：读取存档、找机位、检查镜头碰撞、剪辑
 - `skin/`：右半屏角色的皮肤
 
-脚本默认以 `toolkit/` 为工作目录，可用环境变量 `CAVE_HOME` 指定别处。游戏本体、模组、光影和存档不在仓库里，需要自行准备。
+脚本默认以 `toolkit/` 为工作目录，可用环境变量 `CAVE_HOME` 指定别处。换一个存档时，用 `CAVE_WORLD` 指定存档文件夹名，用 `dense.py` 指定建筑所在的范围，步骤见 [`engine.md`](.claude/skills/build-showcase/references/engine.md)。游戏本体、模组、光影和存档不在仓库里，需要自行准备。
 
 光影：Complementary Unbound r5.10.1（`COLORED_LIGHTING=128`，`CAVE_LIGHTING=200`）。
