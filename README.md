@@ -10,7 +10,7 @@ Minecraft「山顶洞人」系列：看谁更会在洞穴里建家。
 |---|---|
 | [`build-showcase`](.claude/skills/build-showcase/SKILL.md) | 展示建筑：选景、机位、构图、光、运镜、分镜。[怎么拍得好看](.claude/skills/build-showcase/references/beauty.md)、[第一集 B 的诊断和重做方案](.claude/skills/build-showcase/references/episode-01-b.md)、[依据](.claude/skills/build-showcase/references/evidence.md) |
 | [`video-effects`](.claude/skills/video-effects/SKILL.md) | 特效、转场、变速、卡点、音效、合成和质检。[特效一览图](.claude/skills/video-effects/assets/effects_strip.jpg)、[31 秒样片](.claude/skills/video-effects/assets/effects_sampler_720p.mp4) |
-| [`gameplay-recording-edit`](.claude/skills/gameplay-recording-edit/SKILL.md) | 剪自己录的游戏过程：哪些原速、哪些倍速、怎么不闪 |
+| [`gameplay-recording-edit`](.claude/skills/gameplay-recording-edit/SKILL.md) | 剪自己录的游戏过程：哪些原速、哪些倍速、怎么不闪。[第一人称实况的节奏、转场和效果](.claude/skills/gameplay-recording-edit/references/first-person-commentary.md)、[转场一览图](.claude/skills/gameplay-recording-edit/assets/skip_transitions.jpg) |
 
 ## episode-01
 

@@ -138,6 +138,74 @@ def slider(A, B, p, n, bar=.0035, lo=0., hi=1., **_):
     if 0 < x < w: O[:, max(0, x - k):x + k] = 245
     return O
 
-TRANS = dict(whip=whip, zoom=zoom, dissolve=dissolve, luma=luma, blink=blink, blocks=blocks, wipe=wipe, slider=slider)
+# ---- 跳过时间用的转场：剪辑点之前 A 照常走，之后停在最后一帧被翻走、抽走、打碎；B 从剪辑点开始走，两头都不用多留素材
+def _over(o, I, m): return o * (1 - m[..., None]) + I * m[..., None]
+def page(A, B, p, n, dir='left', **_):
+    """翻页：右下角掀起来，卷着翻过去，纸背是地图纸的颜色。dir 是翻去的方向。"""
+    if dir == 'right': return page(A[:, ::-1].copy(), B[:, ::-1].copy(), p, n)[:, ::-1].copy()
+    h, w = A.shape[:2]; a = np.radians(24 - 14 * p); c, s = np.float32(np.cos(a)), np.float32(np.sin(a)); r = np.float32(h * .115); Y, X = np.mgrid[0:h, 0:w].astype('f4')
+    hi = w * c + h * s; e = p * p * (3 - 2 * p) * .55 + p * .45; d = X * c + Y * s - np.float32(hi + r * .2 - (hi + r * 1.6) * e)          # d = 离折线多远
+    sh = np.clip(1 - (d - r * .6) / (h * .16), 0, 1) * (d > 0); o = B * (1 - .55 * sh * sh)[..., None]                               # 下一页上的影子
+    flat = d <= 0; q = np.clip(d / r, 0, 1); roll = (d > 0) & (d < r); lo = r * np.arcsin(q)
+    def at(t): k = (t - d).astype('f4'); x, y = X + k * c, Y + k * s; return x, y, (flat | roll) & (x >= 0) & (x < w) & (y >= 0) & (y < h)
+    x, y, m = at(np.where(flat, d, lo)); o = np.where(m[..., None], cv2.remap(A, x, y, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) * (1 - .45 * q * q * roll)[..., None], o)
+    x, y, m = at(np.where(flat, np.pi * r - d, np.pi * r - lo))
+    if m.any():                                                                                                                   # 纸背，正面的画面淡淡透过来
+        z = max(3, h * .013); g = .90 + .10 * np.sin(np.floor(x / z) * 12.9 + np.floor(y / z) * 78.2); b = .72 * np.float32((150, 196, 222)) * g[..., None] + .28 * cv2.remap(cv2.blur(A, (9, 9)), x, y, cv2.INTER_LINEAR)
+        b *= np.where(flat, 1 - .22 * np.exp(np.minimum(d, 0) / (r * 1.1)), .66 + .42 * np.sin(np.pi * q * .9))[..., None]; ms = cv2.GaussianBlur(m.astype('f4'), (0, 0), h * .012); o = o * (1 - .38 * ms * (1 - m))[..., None]; o = np.where(m[..., None], b, o)
+    return np.clip(o, 0, 255).astype('u1')
+
+def pull(A, B, p, n, dir='left', **_):
+    """抽出照片：画面松开、变成一张带白边的照片，被抽走。"""
+    sd = -1 if dir == 'left' else 1; h, w = A.shape[:2]; u = smooth(p / .38); v = clamp((p - .34) / .66) ** 2.1; b = int(h * .016); C = cv2.copyMakeBorder(A, b, b, b, b, cv2.BORDER_CONSTANT, value=(240, 244, 246)); ch, cw = C.shape[:2]
+    M = cv2.getRotationMatrix2D((cw / 2, ch / 2), sd * (3.2 * u + 9 * v), 1 - .15 * u); M[0, 2] += w / 2 - cw / 2 + sd * v * w * 1.25; M[1, 2] += h / 2 - ch / 2 - v * h * .10
+    m = cv2.warpAffine(np.ones((ch, cw), 'f4'), M, (w, h)); I = cv2.warpAffine(C, M, (w, h)); t = np.roll(cv2.GaussianBlur(m, (0, 0), h * .028), (int(h * .016), int(-sd * h * .012)), (0, 1))
+    return np.clip(_over(B * (.50 + .50 * smooth((p - .25) / .6)) * (1 - .6 * t * min(1, u * 2))[..., None], I.astype('f4'), m), 0, 255).astype('u1')
+
+def fade(A, B, p, n, **_):
+    """淡出再淡入：过了很久，或者天黑了。"""
+    k = 1 - smooth(p / .46) if p < .5 else smooth((p - .52) / .48); return (np.float32(A if p < .5 else B) * k).astype('u1')
+
+def _cracks(h, w, hit, k, seed):
+    """从 hit 往外爬的像素裂纹，k = 0..1 爬多远。自己画的，不用游戏贴图。"""
+    c = max(2, h // 60); gh, gw = -(-h // c), -(-w // c); m = np.zeros((gh, gw), 'f4'); g = np.random.default_rng(seed); x0, y0 = hit[0] * gw, hit[1] * gh
+    for j in range(11):
+        a = (j + g.uniform(-.3, .3)) / 11 * 2 * np.pi; T = [(x0, y0, a, 1.)]
+        while T:
+            x, y, a, z = T.pop()
+            for _ in range(int(gw * .5 * k * z)):
+                x += np.cos(a); y += np.sin(a); a += g.normal(0, .22)
+                if not (0 <= x < gw and 0 <= y < gh): break
+                m[int(y), int(x)] = 1
+                if z == 1 and g.random() < .05: T.append((x, y, a + g.choice([-.8, .8]), .35))
+    return cv2.resize(m, (gw * c, gh * c), interpolation=cv2.INTER_NEAREST)[:h, :w]
+def shatter(A, B, p, n, hit=(.5, .45), nx=16, ny=9, seed=5, **_):
+    """碎屏：敲三下裂开，然后碎成方块掉下去。全片最重的一种。"""
+    h, w = A.shape[:2]; k = min(3, int(p / .1) + 1) / 3; m = _cracks(h, w, hit, k, seed); lt = np.roll(m, (max(1, h // 360),) * 2, (0, 1)) * (1 - m); A = np.clip(A * (1 - .72 * m)[..., None] + 38 * lt[..., None], 0, 255).astype('f4')
+    if p < .3: return A.astype('u1')
+    q = (p - .3) / .7 * 1.12; o = B.astype('f4'); g = np.random.default_rng(seed); nx, ny = int(nx), int(ny); C = [(i, j, g.uniform(-1, 1), g.uniform(-1, 1), g.random()) for j in range(ny) for i in range(nx)]; far = lambda i, j: np.hypot((i + .5) / nx - hit[0], ((j + .5) / ny - hit[1]) * .56)
+    for i, j, a, b, r in sorted(C, key=lambda c: -far(c[0], c[1])):                      # 离得远的先画，近处的盖在上面
+        dd = .32 * far(i, j); t = max(0, q - dd) / (1 - dd); cx, cy = (i + .5) / nx, (j + .5) / ny; x = (cx + ((cx - hit[0]) * .9 + a * .10) * t) * w; y = (cy + ((cy - hit[1]) * .45 - .16 + b * .08) * t + 1.55 * t * t) * h
+        T = A[int(j * h / ny):int((j + 1) * h / ny + .999), int(i * w / nx):int((i + 1) * w / nx + .999)] * (1 - .25 * min(1, t * 2)); th, tw = T.shape[:2]; s = 1 + .35 * t * (1 + r); R = int(np.hypot(tw, th) * s / 2 + 2); X, Y = int(x - R), int(y - R); u, v, U, V = max(0, X), max(0, Y), min(w, X + 2 * R), min(h, Y + 2 * R)
+        if U <= u or V <= v: continue
+        M = cv2.getRotationMatrix2D((tw / 2, th / 2), np.degrees(a * 2.2 * t), s); M[0, 2] += x - X - tw / 2; M[1, 2] += y - Y - th / 2; z = (slice(v - Y, V - Y), slice(u - X, U - X)); I = cv2.warpAffine(T, M, (2 * R, 2 * R), borderMode=cv2.BORDER_REPLICATE); e = cv2.warpAffine(np.ones((th, tw), 'f4'), M, (2 * R, 2 * R))
+        if t > 0: k = int((6 + 10 * t) * h / 1080); o[v:V, u:U] *= (1 - .3 * np.roll(e, (k, k), (0, 1))[z] * (1 - e[z]))[..., None]
+        o[v:V, u:U] = _over(o[v:V, u:U], I[z], e[z])
+    return np.clip(o, 0, 255).astype('u1')
+
+def chop(A, B, p, n, deg=78, c=(.5, .5), rot=4., **_):
+    """劈开：一道亮边划过去，画面裂成两半往两边倒。deg 是刀口角度，90 = 竖着劈，28 = 斜着劈。"""
+    h, w = A.shape[:2]; a = np.radians(deg); nx, ny = -np.sin(a), np.cos(a); Y, X = np.mgrid[0:h, 0:w].astype('f4'); D = ((X - c[0] * w) * nx + (Y - c[1] * h) * ny).astype('f4'); e = p * p * (3 - 2 * p) * .35 + p ** 3 * .65; o = B.astype('f4')
+    for sg in (1, -1):
+        M = cv2.getRotationMatrix2D((c[0] * w, c[1] * h), -sg * rot * e, 1 + .06 * e); M[:, 2] += np.array((nx, ny)) * sg * 1.05 * e * w * .62; m = cv2.warpAffine(np.clip(D * sg + .5, 0, 1), M, (w, h))
+        o *= (1 - .45 * np.roll(cv2.GaussianBlur(m, (0, 0), 14 * w / 1920), int(10 * w / 1920), 1) * (1 - m))[..., None]; o = _over(o, cv2.warpAffine(A, M, (w, h)).astype('f4'), m)
+    if p < .45:                                                                          # 刀光顺着刀口跑过去，然后变细
+        k = 1 - p / .45; L = (X - c[0] * w) * np.cos(a) + (Y - c[1] * h) * np.sin(a); t = (9 * k + 1) * w / 1920; o += ((np.exp(-(D / t) ** 2) + .5 * np.exp(-(D / (t * 6)) ** 2)) * np.clip((np.hypot(w, h) * (-.55 + 1.3 * clamp(p / .16)) - L) / 60, 0, 1) * k)[..., None] * np.float32((255, 250, 240))
+    return np.clip(o, 0, 255).astype('u1')
+
+TRANS = dict(whip=whip, zoom=zoom, dissolve=dissolve, luma=luma, blink=blink, blocks=blocks, wipe=wipe, slider=slider,
+             page=page, pull=pull, fade=fade, shatter=shatter, chop=chop)
 OVERLAP = {'dissolve', 'luma', 'blocks', 'wipe', 'slider'}      # 这些转场要同时用到前后两个镜头，剪辑点两侧要留余量
-DEFAULT_FRAMES = dict(whip=12, zoom=14, dissolve=20, luma=20, blink=16, blocks=22, wipe=14, slider=40)      # 24-30 fps 下的总帧数
+LEAD = dict(page=.24, pull=.31, fade=.47, shatter=.35, chop=.25)      # 跳时间的转场：剪辑点之前占总长的几成；其余转场剪辑点在正中间
+DEFAULT_FRAMES = dict(whip=12, zoom=14, dissolve=20, luma=20, blink=16, blocks=22, wipe=14, slider=40,
+                      page=18, pull=16, fade=18, shatter=20, chop=12)      # 24-30 fps 下的总帧数

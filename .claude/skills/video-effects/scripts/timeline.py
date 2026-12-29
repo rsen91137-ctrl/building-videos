@@ -14,10 +14,11 @@
   fx     空格分隔：punch@0.0 重拍顿一下  shake@1.2 震动  blueprint@0.2-1.6 蓝图扫成实景  push=1>1.05 缓慢推近
          noblur 快进不拖影  even 实录快进改回均匀抽帧（默认智能选帧，避免忽明忽暗）
   trans  到下一镜的转场：cut（默认）或 名字:参数=值,参数=值/总帧数，例 whip:dir=left/12  zoom:a=.62 .41/14  blocks  wipe:edge=e.tsv,side=right
+         跳过时间用：page:dir=left  pull:dir=left  fade  shatter  chop:deg=78
   sfx    音效：空 = 按转场自动配；- = 不要；或 riser@-1.6 impact@0（相对本镜开头的秒数，对齐到音效峰值）
   vol    素材原声音量（只在 speed=1 时有效），jl = 声音提前/拖后秒数，例 0.3/0.5（J/L 剪辑）
   label  左下角地点名
-  place  记账用的地点，不显示。写了它，--plan 会算每处停多久、通道占几成；过路镜头写“通道”
+  place  记账用的地点或正在做的事，不显示。写了它，--plan 会算每处停多久、通道占几成、同一件事里转场是不是太多；过路镜头写“通道”
 """
 import sys, os, csv, json, hashlib, subprocess, argparse, multiprocessing as mp, functools, shutil
 import cv2, numpy as np
@@ -54,6 +55,11 @@ def parse_trans(s, base):
         try: x = [float(q) for q in v.split()]; opt[k] = x[0] if len(x) == 1 else x
         except ValueError: opt[k] = os.path.join(base, v) if k == 'edge' else v
     n = int(n or fx.DEFAULT_FRAMES[name]); return name, n + n % 2, opt
+
+def sides(tr):
+    """转场在剪辑点前、后各占几帧"""
+    if not tr: return 0, 0
+    a = round(tr[1] * fx.LEAD.get(tr[0], .5)); return a, tr[1] - a
 
 class Src:
     """帧文件夹直接读；视频先把用到的那一段抽成图片再读。"""
@@ -108,7 +114,7 @@ def plan(path, size=None):
             s['pos'] = s['v'] = lambda k: 0
             if not os.path.exists(q.path): miss.append(f"{s['i'] + 1} {os.path.basename(s['r']['src'])}")
         elif hi > q.n - .5 or lo < 0: warn.append(f"第 {s['i'] + 1} 镜超出素材范围（用到第 {hi:.0f} 帧，素材只有 {q.n} 帧），末尾会定住")
-        s['see'] = d - sum(x['tr'][1] for x in (s, S[s['i'] - 1] if s['i'] else None) if x and x['tr']) / 2 / F     # 扣掉两头转场，真正看得清的时间
+        s['see'] = d - (sides(s['tr'])[0] + (sides(S[s['i'] - 1]['tr'])[1] if s['i'] else 0)) / F     # 扣掉两头转场，真正看得清的时间
         if .8 <= fast <= 1.5 and s['see'] < 1.5 and s['r'].get('place') != '通道': warn.append(f"第 {s['i'] + 1} 镜能看清的时间只有 {s['see']:.2f} 秒（已扣掉转场）；至少 1.5 秒，主要房间 3 秒以上")
         if fast <= 1.5 and d > 6: warn.append(f"第 {s['i'] + 1} 镜长 {d:.1f} 秒，超过 6 秒要保证画面里有新东西出现")
         if not q.still and abs(q.fps - F) > .01 and not s['r'].get('speed', '1').startswith('0'): odd.setdefault(f'{q.fps:g}', []).append(str(s['i'] + 1))
@@ -124,6 +130,14 @@ def plan(path, size=None):
     if miss: warn.insert(0, f'{len(miss)} 镜还没有素材，先用写着名字的灰卡占位：' + '，'.join(miss))
     hv = [s for s in S if s['tr'] and s['tr'][0] not in ('dissolve',)]
     if len(S) > 4 and len(hv) > (len(S) - 1) * .6: warn.append(f'{len(S) - 1} 个剪辑点里有 {len(hv)} 个重转场，超过六成会累；普通切换留给大多数剪辑点')
+    R = []                                                      # 同一件事（place 相同、挨在一起）里面的特效转场
+    for s in S:
+        k = s['r'].get('place')
+        if R and R[-1][0] == k: R[-1][1].append(s)
+        else: R.append([k, [s]])
+    for k, v in R:
+        t = [x for x in v[:-1] if x['tr'] and x['tr'][0] != 'dissolve']
+        if k and k != '通道' and len(t) > 1: warn.append(f"{k}（第 {v[0]['i'] + 1}–{v[-1]['i'] + 1} 镜）中间有 {len(t)} 个特效转场；同一件事里最多 1 个，其余直接切，或者少放几段、每段放长")
     return G, S, srcs, N, W, H, F, warn, base
 
 def shot_desc(s, k, F):
@@ -146,12 +160,12 @@ def describe(S, N, F):
                 t = k / F; T = s['n'] / F; a = min(1, max(0, (t - .25) / .35), max(0, (T - .15 - t) / .3)); a > 0 and D[s['a'] + k]['lab'].append([L, round(a, 2)])
     for s, u in zip(S, S[1:]):
         if not s['tr']: continue
-        nm, n, o = s['tr']
-        for m in range(-n // 2, n // 2):
+        nm, n, o = s['tr']; a, b = sides(s['tr']); skip = nm in fx.LEAD
+        for m in range(-a, b):
             i = u['a'] + m
             if not 0 <= i < N: continue
-            p = (m + n / 2 + .5) / n; q = dict(D[i]); both = nm in fx.OVERLAP
-            q['A'] = shot_desc(s, s['n'] + m, F) if both or m < 0 else None; q['B'] = shot_desc(u, m, F) if both or m >= 0 else None; q['t'] = [nm, round(p, 4), n, o]; D[i] = q
+            p = (m + a + .5) / n; q = dict(D[i]); both = nm in fx.OVERLAP or skip
+            q['A'] = shot_desc(s, s['n'] + (min(m, -1) if skip else m), F) if both or m < 0 else None; q['B'] = shot_desc(u, max(m, 0) if skip else m, F) if both or m >= 0 else None; q['t'] = [nm, round(p, 4), n, o]; D[i] = q
     return D
 
 @functools.lru_cache(6)
@@ -196,7 +210,7 @@ def _chunk(job):
     if e.wait(): raise SystemExit('编码失败')
     os.replace(t, path); return len(ds)
 
-AUTO = dict(whip=[('whoosh', .32)], zoom=[('whoosh', .55)], blocks=[('impact', 1.2)], slider=[], wipe=[], dissolve=[], luma=[], blink=[('switch', .09)])
+AUTO = dict(whip=[('whoosh', .32)], zoom=[('whoosh', .55)], blocks=[('impact', 1.2)], slider=[], wipe=[], dissolve=[], luma=[], fade=[], page=[('whoosh', .42)], pull=[('switch', .09), ('whoosh', .42)], shatter=[('impact', .9)], chop=[('thud', .28), ('whoosh', .3)], blink=[('switch', .09)])
 def audio(G, S, N, F, base, out):
     import sfx; T = N / F; n = int(T * SR); M = np.zeros((n, 2), 'f4'); X = M.copy(); O = M.copy(); note = []
     def dec(p, ss, t): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{max(0, ss):.4f}', '-t', f'{t:.4f}', '-i', p, '-vn', '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, 'f4').reshape(-1, 2).copy()

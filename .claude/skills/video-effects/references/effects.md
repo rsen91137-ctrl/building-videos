@@ -11,7 +11,7 @@
 
 ## 目录
 
-1. 转场：cut、match cut、whip、zoom、wipe、blocks、blink、luma、dissolve、slider
+1. 转场：cut、match cut、whip、zoom、wipe、blocks、blink、luma、dissolve、slider，跳过时间用的 page、pull、fade、shatter、chop
 2. 镜内特效：blueprint、punch、shake、push、freeze
 3. 变速：speed ramp、快进、运动模糊、智能选帧
 4. 引擎里拍的特效：lights on、build、cutaway、focus pull、dolly zoom、corridor rush
@@ -23,7 +23,7 @@
 
 ## 1. 转场
 
-总帧数按 24–30 fps 给出。剪辑点在转场正中间。
+总帧数按 24–30 fps 给出。剪辑点在转场正中间；跳过时间用的那五种例外，剪辑点偏前。
 
 ### 直接切 cut（已验证）
 
@@ -93,6 +93,20 @@
 - `slider/40`。左边是前一镜，右边是后一镜，白线从右滑到左。
 - 适合我和朋友的同类东西正面对比。滑动过程中两边都看得见，所以给 30–48 帧。
 - `hi`、`lo` 是起止位置。想让两边并排停一会儿，就拆成两段：先 `lo=.5` 停住，再滑完。这个用法还没试过。
+
+### 跳过时间的五种：page、pull、fade、shatter、chop（已验证）
+
+第一集实况版用过，用户认可。过程图在 `gameplay-recording-edit/assets/skip_transitions.jpg`，用在哪、多久一个、配什么声音见 `gameplay-recording-edit/references/first-person-commentary.md`。这里只写参数。
+
+- `page:dir=left/18`：翻页。`dir` 是翻去的方向，左右轮流用。
+- `pull:dir=left/16`：缩成带白边的照片，被抽走。
+- `fade/18`：黑一下再亮。和 `blink` 的区别是没有烛火色，也更快。
+- `shatter:hit=.5 .45/20`：敲三下，裂开，碎成方块掉下去。`hit` 是敲的位置；`nx`、`ny` 是碎成几列几行。裂纹是自己画的，没有用游戏贴图。
+- `chop:deg=78/12`：刀光划过，裂成两半。`deg` 是刀口角度，连用时换着来：78、104、28。
+- 前一镜停在最后一帧，后一镜从剪辑点开始走，所以两段素材都不用留余量。
+- 自动配的是合成音效。要游戏自带的声音，看 `episode-01/project/commentary_v2/snd.py`。
+- 频闪：用三组明暗差很大的画面单独测过，每种不超过每秒 1.5 次。
+- 坑：在同一件事里连着用会显得乱，这是用户看完第一集唯一提的问题。
 
 ---
 

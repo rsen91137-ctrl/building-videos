@@ -46,6 +46,7 @@ BLANK=1 episode-01/project/opening/make.sh zh    # 不带台词的版本
 - 画面就是录像本身：物品栏、血量、准星、手、小地图都在，不缩放、不防抖、不加任何晃动。只裁掉最上面一条天空（16:10 变 16:9），小地图和聊天栏由 `hud.py` 处理：地图往下挪一点，聊天里的名字换成 Caveman 和 Friend。
 - 全部原速，一帧接一帧。`CL` 里写的倍速只表示这一段原来有多长；`pace.py` 决定放哪几段、跳过哪几段，写进 `data/pick.npy` 和 `data/jump.json`。只有被长矛刺中的那一下是慢动作。
 - 跳过时间的地方用 `trans.py` 的转场：翻页、抽出照片、淡出、碎屏、斧头劈开、方块盖满。哪个剪辑点用哪种写在 `comp.py` 的 `CUT`，音效在 `snd.py` 跟着自动放。
+- 下一版要改的地方（挖煤切屏太多等）和改法，写在 [`first-person-commentary.md`](../../.claude/skills/gameplay-recording-edit/references/first-person-commentary.md) 第 8 节。
 - 菜单打开的帧列在 `data/menu.json`，片段的头尾不要落在里面。
 - 字幕是游戏聊天那么大的字，两个人物约占画面高度的六分之一，都放在物品栏两边。
 - 朋友的皮肤前后是反的，正面看到的是头发：他转向镜头时，后脑勺朝着观众。

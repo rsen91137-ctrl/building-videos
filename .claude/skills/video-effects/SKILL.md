@@ -1,6 +1,6 @@
 ---
 name: video-effects
-description: 给 Minecraft 视频做剪辑特效、转场、变速、卡点、音效和节奏，并直接渲染出成片。只要提到特效、转场、剪辑、甩镜、推进、方块转场、蓝图、变速、快进、卡点、踩点、配乐、音效、节奏太慢、太无聊、一直在走廊、画面闪、运动模糊，或者要做新一集、重做 B 段、出样片，都先用这个 skill，即使用户没有说“特效”两个字。Use for editing effects, transitions, whip pan, zoom, block wave, blueprint reveal, speed ramps, beat sync, sound design, pacing and flicker checks for any video in this repo.
+description: 给 Minecraft 视频做剪辑特效、转场、变速、卡点、音效和节奏，并直接渲染出成片。只要提到特效、转场、剪辑、甩镜、推进、方块转场、翻页、抽出照片、淡出、碎屏、劈开、蓝图、变速、快进、卡点、踩点、配乐、音效、节奏太慢、太无聊、一直在走廊、画面闪、运动模糊，或者要做新一集、重做 B 段、出样片，都先用这个 skill，即使用户没有说“特效”两个字。Use for editing effects, transitions, whip pan, zoom, block wave, blueprint reveal, speed ramps, beat sync, sound design, pacing and flicker checks for any video in this repo.
 ---
 
 # 剪辑特效
@@ -75,8 +75,9 @@ shots/living	2.0	4.0	1	1.15	blueprint@0.25-1.7	zoom:a=.09 .46/14				客厅	客�
 - `dur` 写秒数，或者写 `5b` 表示 5 拍。写拍数时剪辑点会落在真实拍点上，并提前 `lead` 帧。
 - `trans` 写在前一镜上，表示从这一镜到下一镜。`/12` 是转场总帧数。
 - `dissolve`、`luma`、`blocks`、`wipe`、`slider` 要同时用到前后两镜，两段素材在剪辑点外侧都要留出转场一半的长度。
+- `page`、`pull`、`fade`、`shatter`、`chop` 不用留余量：前一镜停在最后一帧，后一镜从剪辑点开始走。
 - `sfx` 留空就按转场自动配音效；写 `-` 不要；写 `impact@0.6` 手动指定，时间对的是最响的那一刻。下一镜自己写了音效时，自动的那个会让位。
-- `label` 会显示在画面上，`place` 只用来统计时间；过路镜头的 `place` 写“通道”。
+- `label` 会显示在画面上，`place` 写地点或正在做的事，只用来统计；过路镜头的 `place` 写“通道”。
 - 每一列的完整说明在 `timeline.py` 开头。
 
 ## 选哪个特效
@@ -92,6 +93,11 @@ shots/living	2.0	4.0	1	1.15	blueprint@0.25-1.7	zoom:a=.09 .46/14				客厅	客�
 | 灯灭灯亮 blink | 时间过去，或进入昏暗的地方 | `blink/16` |
 | 亮处先透 luma | 从灯火、窗户过到下一处 | `luma/20` |
 | 叠化 dissolve | 安静的段落、时间流逝 | `dissolve/20` |
+| 翻页 page | 跳过时间，换到下一件事 | `page:dir=left/18` |
+| 抽出照片 pull | 跳过时间，离开这个画面 | `pull:dir=left/16` |
+| 淡出再淡入 fade | 过了很久、天黑了 | `fade/18` |
+| 碎屏 shatter | 挖穿、进到更深处，最重的一种 | `shatter/20` |
+| 劈开 chop | 砍、挖这类重复动作往后跳 | `chop:deg=78/12` |
 | 对比滑条 slider | 同类东西并排比 | `slider/40` |
 | 蓝图扫成实景 blueprint | 介绍一个房间的结构 | fx 列 `blueprint@0.25-1.7` |
 | 重拍顿一下 punch | 揭晓、高潮，落在重拍上 | fx 列 `punch@0.0` |
@@ -104,7 +110,8 @@ shots/living	2.0	4.0	1	1.15	blueprint@0.25-1.7	zoom:a=.09 .46/14				客厅	客�
 
 组合时记住：
 
-- 一条 45–60 秒的片子，重转场用 4–6 个就够，同一种最多两次。
+- 一条 45–60 秒的片子，重转场用 4–6 个就够，同一种最多两次。几分钟的实况可以更密，节奏见 `gameplay-recording-edit` 的 `references/first-person-commentary.md`。
+- 同一件事里最多一个特效转场。`place` 写成正在做的事，例如“挖煤”，`--plan` 会数出来提醒。
 - 前一镜往哪边动，后一镜就往哪边动。方向相反会让人觉得撞墙。
 - 变速接变速时快对快、慢对慢：前一镜结尾加速，后一镜就从快的速度开始减下来。
 - 剪辑前观众正看着画面哪里，剪辑后重点就放在哪里，观众不用重新找。
