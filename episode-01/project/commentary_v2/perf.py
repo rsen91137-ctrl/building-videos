@@ -45,21 +45,21 @@ def person(w,i):
         if A('eat')+.2<t<A('eat')+1.7 or A('eat')+3.1<t<A('eat')+3.7:pitch+=7*abs(np.sin(q*1.7))        # chews
         for x,y,Y_,P_ in((A('stun')+.2,Z('stun'),26,-6),(A('gape')+.1,Z('gape')+1.2,24,-20),(Z('gape')+1.2,END/FPS,26,-8)):
             if x<t<y:yaw,pitch=sg*Y_+N1[i]*2,P_+tk*3*np.sin(q*1.9)
-    elif at('horse',52.95)<t<at('horse',54.6):                                                           # shows the head: a full turn on the spot
-        x=at('horse',52.95);u=(sm((t-x-.1)/.6)+sm((t-x-.95)/.55))*180;by+=u;yaw+=u
-    base=180 if w=='me' else 0
-    return dict(pos=(0,hop,0),body=base-by,head=base-yaw,pitch=pitch if w=='me' else -pitch,arms=a,roll=roll,sw=sw,walk=walk)
+    elif at('horse',52.95)<t<at('horse',54.6):                                                           # turns round, there is his face, and back
+        x=at('horse',52.95);u=(sm((t-x-.1)/.42)+sm((t-x-1.2)/.42))*180;by+=u;yaw+=u
+    base=180                                                                                           # both stand with their front to us; his face is on the back of his head, so from the front there is only hair
+    return dict(pos=(0,hop,0),body=base-by,head=base-yaw,pitch=pitch,arms=a,roll=roll,sw=sw,walk=walk)
 def it(w,t):
     for a,b,n in HAND[w]:
         if a<=t<b:return 'minecraft:'+n
     return '-'
 def one(i,w):
-    p0,sk=(ME0,5) if w=='me' else (FR0,6);d=person(w,i);r,l=np.array(d['arms']['r']),np.array(d['arms']['l']);x=at('horse',52.95)
-    if w=='fr' and not x+.25<TT(i)<x+1.2:r[2]*=-1;l[2]*=-1                                                # his body looks away from us: gestures to our side
+    p0,sk=(ME0,5) if w=='me' else (FR0,6);d=person(w,i);r,l=np.array(d['arms']['r']),np.array(d['arms']['l'])
     x,y=ang(r);x2,y2=ang(l);return row(i,0,(p0[0],p0[1]+d['pos'][1],p0[2]),d['body'],d['head'],d['pitch'],arms=[x,y,0,x2,y2,0],swing=d['sw'],roll=d['roll'],walk=d['walk'],skin=sk,item=it(w,TT(i)))
 if __name__=='__main__':
     wall=[f'0 s {x} {y} {int(P[2]+8.5)} lime_concrete' for x in range(50,72) for y in range(194,209)];C=f'{P[0]} {P[1]+1.17} {P[2]} 0 0';c='rd\t4\npack\toff\n'
     for n,w in(('AM2','me'),('AF2','fr')):
+        if sys.argv[1:] and n not in sys.argv[1:]:continue                                                # perf.py AF2: only him
         R=[]
         for i in range(END):r=one(i,w).split();r[2]=f'{P[0]:.4f}';R.append(' '.join(r))
         open(S+f'shots/{n}.pup','w').write('\n'.join(SK+wall+R));open(S+f'shots/{n}.key','w').write(f'0 {C}\n{END/30+1:.2f} {C}\n')

@@ -1,7 +1,7 @@
 # pictures of the recording, decoded on the way (no folder full of files), and the way the camera moved
 import subprocess,cv2,numpy as np
 from tm import *
-CW,CH=1930,1262
+CW,CH=2304,1440                                               # the whole picture: hearts, hotbar, map and all
 class Raw:
     """frame by true number; reads on, jumps when needed"""
     def __init__(s):s.p=None;s.at=0;s.c={}

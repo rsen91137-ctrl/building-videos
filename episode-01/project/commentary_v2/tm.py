@@ -9,6 +9,7 @@ def seg(i):
     for k,(n,a,b,K) in enumerate(ME):
         if a-1e-6<=t<b-1e-6:return k
     return len(ME)-1
+def first(t):return int(np.ceil(t*FPS-1e-4))                 # first film frame at or after a second (cuts sit on quarter seconds: between two frames now and then)
 def src(i):
     n,a,b,K=ME[seg(i)];o,s=zip(*K);return float(np.interp(i/FPS,o,s))
 def speed(i):
@@ -18,7 +19,7 @@ def speed(i):
     return 0.
 def fpos(i):
     """position in the recording, in frames, with a fraction. Real-speed pieces run frame by frame: no doubled, no dropped picture"""
-    if PICK is not None and i<len(PICK) and PICK[i]>0:return float(PICK[i])               # quick pieces: hand-picked by stab.py
+    if PICK is not None and i<len(PICK) and PICK[i]>0:return float(PICK[i])               # quick pieces: chosen by pace.py
     n,a,b,K=ME[seg(i)];t=i/FPS
     for (p,u),(q,v) in zip(K,K[1:]):
         if p-1e-6<=t<q-1e-6 or q==b:

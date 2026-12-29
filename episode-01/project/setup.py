@@ -8,11 +8,11 @@ import os,sys,json,re,subprocess,urllib.request,zipfile,pickle,concurrent.future
 D=os.path.dirname(os.path.abspath(__file__))+'/';REPO=os.path.abspath(D+'../..')+'/';FF=['ffmpeg','-v','error','-y']
 VERSION='26.3'
 SOUNDS='''block/wooden_door/open1 damage/fallbig damage/hit1 damage/hit2 damage/hit3 dig/cloth1 dig/cloth2 dig/cloth3 dig/stone1 dig/stone2 dig/stone3 dig/wood1 dig/wood2 dig/wood3 dig/wood4
-entity/player/attack/knockback1 entity/player/attack/strong1 entity/player/attack/strong2 entity/player/attack/sweep1 fire/fire fire/ignite item/spear/hit1 item/spear/lunge1 mob/horse/angry1
+entity/player/attack/knockback1 entity/player/attack/strong1 entity/player/attack/strong2 entity/player/attack/sweep1 entity/player/attack/sweep2 entity/player/attack/sweep3 fire/fire fire/ignite item/book/open_flip1 item/book/open_flip2 item/book/open_flip3 item/spear/hit1 item/spear/lunge1 mob/horse/angry1
 mob/irongolem/damage1 mob/irongolem/damage2 mob/irongolem/death mob/irongolem/hit1 mob/irongolem/hit2 mob/irongolem/hit3 mob/irongolem/hit4 mob/irongolem/repair mob/irongolem/throw
 mob/irongolem/walk1 mob/irongolem/walk2 mob/irongolem/walk3 mob/irongolem/walk4 mob/sheep/say1 mob/sheep/say2 mob/villager/hit1 mob/villager/hit2 mob/villager/no1
 note/banjo note/bass note/bd note/bell note/bit note/didgeridoo note/flute note/harp note/harp2 note/hat note/icechime note/iron_xylophone note/pling note/snare note/xylobone
-random/bow random/break random/burp random/click random/click_stereo random/door_open random/eat1 random/eat2 random/eat3 random/levelup random/orb random/pop random/wood_click
+random/bow random/break random/burp random/click random/click_stereo random/door_open random/eat1 random/eat2 random/eat3 random/glass1 random/glass2 random/glass3 random/levelup random/orb random/pop random/wood_click
 step/cloth1 step/cloth2 step/stone1 step/stone2 step/stone3 step/stone4 step/wood1 step/grass1 step/grass2 step/grass3 step/grass4'''.split()
 def get(u,p):
     if not os.path.exists(p):

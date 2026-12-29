@@ -5,7 +5,7 @@
 | 片子 | 文件夹 | 长度 |
 |---|---|---|
 | 实况版「我 vs 朋友」，左右下角有两个人物说话 | `commentary/` | 97.5 秒 |
-| 实况版英文长版：原速为主、边走边聊、画面防抖 | `commentary_v2/` | 4 分 11 秒 |
+| 实况版英文长版：原画面、原速，省时间的地方用转场跳过 | `commentary_v2/` | 4 分 11 秒 |
 | 片头「Where would you build your base?」 | `opening/` | 英文 36.4 秒，中文 37.7 秒 |
 
 成片不在仓库里，用下面的命令可以重新生成。
@@ -43,13 +43,18 @@ BLANK=1 episode-01/project/opening/make.sh zh    # 不带台词的版本
 
 剪辑点写成「原片第几秒到第几秒、几倍速」，都在 `script.py` 的 `CL`；台词在 `L_`，挂在片段上（片段开始后几秒，或者 `'@原片秒数'`），所以加长、缩短某一段不用挪别的台词。每句最后一个词是人物动作（`point`、`ask`、`proud`……，全部在 `perf.py` 的 `G`）。
 
-- 走路、打铁傀儡、骑马是原速；赶路 1.15 到 1.4 倍；挖方块 1.5 到 4 倍。
-- `motion.py` 量出原片每一帧镜头怎么动，`stab.py` 把它抹平；3 倍以上的挖方块会挑朝向相近的画面，不再乱跳。
-- 改了 `CL`：先跑 `motion.py`、`stab.py`，再跑 `perf.py` 并重拍两个人物，最后 `make.sh`。
+- 画面就是录像本身：物品栏、血量、准星、手、小地图都在，不缩放、不防抖、不加任何晃动。只裁掉最上面一条天空（16:10 变 16:9），小地图和聊天栏由 `hud.py` 处理：地图往下挪一点，聊天里的名字换成 Caveman 和 Friend。
+- 全部原速，一帧接一帧。`CL` 里写的倍速只表示这一段原来有多长；`pace.py` 决定放哪几段、跳过哪几段，写进 `data/pick.npy` 和 `data/jump.json`。只有被长矛刺中的那一下是慢动作。
+- 跳过时间的地方用 `trans.py` 的转场：翻页、抽出照片、淡出、碎屏、斧头劈开、方块盖满。哪个剪辑点用哪种写在 `comp.py` 的 `CUT`，音效在 `snd.py` 跟着自动放。
+- 菜单打开的帧列在 `data/menu.json`，片段的头尾不要落在里面。
+- 字幕是游戏聊天那么大的字，两个人物约占画面高度的六分之一，都放在物品栏两边。
+- 朋友的皮肤前后是反的，正面看到的是头发：他转向镜头时，后脑勺朝着观众。
+- 朋友那边的画面拍完后跑一次 `films_jpg.py`：转成 jpg，顺便去掉客厅镜头里贴着镜头扫过的一根灯链。
+- 改了 `CL`：先跑 `motion.py`（只管脚步声）、`pace.py`，再跑 `perf.py` 并重拍两个人物，最后 `make.sh`。
 - 只改台词的字：删掉 `out/` 里对应的小段（每段 120 帧）再跑 `make.sh`。
 
 ```bash
-cd episode-01/project && python3 commentary_v2/motion.py && python3 commentary_v2/stab.py
+cd episode-01/project && python3 commentary_v2/motion.py && python3 commentary_v2/pace.py
 ```
 
 ```bash

@@ -16,16 +16,18 @@ def gain(y,want=-28,most=12):
     """the recording is loud when something is hit and nearly silent on a walk: brought together, clip by clip"""
     w=int(.05*R);e=np.sqrt((y[:max(w,len(y)//w*w)].reshape(-1,w,2)**2).mean((1,2)));return 10**(min(most,max(0,want-20*np.log10(np.percentile(e,94)+1e-6)))/20)
 # ---- recording: louder where it is the only thing to hear, quiet under the quick mining
-VOL={'dig1':.8,'dig2':.35,'dig3':.35,'dig4':.28,'dig5':.28,'wall':.5,'recess':.35,'coal2':.35,'coal1':.8,'dark':.9,'mouth':.9,'ride':1.15,'fight':1.1,'again':1.1,'fire':1.1}
-for n,a,b,K in ME:                                                                    # piece by piece, so that every knock stays on its picture
-    if n in('caught','spear','boss','horse0','stun','lookB','lookF','lookM','gape'):continue
-    for (t0,s0),(t1,s1) in zip(K,K[1:]):
-        if t1-t0<.05:continue
-        r=(s1-s0)/(t1-t0)
-        if not .3<=r<=6.6:continue
-        x=raww[int(s0*R):int(s1*R)+int(.03*R*r)].copy();y=stretch(x,r) if r>=.5 else x;y=y[:int((t1-t0+.02)*R)].copy();m=min(700,len(y)//4)
+VOL={'dig1':.8,'dig2':.7,'dig3':.7,'dig4':.6,'dig5':.6,'wall':.8,'recess':.7,'coal2':.7,'coal1':.8,'dark':.9,'mouth':.9,'ride':1.15,'fight':1.1,'again':1.1,'fire':1.1}
+for n,a,b,K in ME:                                                                    # stretch by stretch, exactly where its pictures are
+    if n in('caught','spear','boss','horse0','stun','lookB','lookF','gape'):continue
+    i0,i1=first(a),first(b);v=VOL.get(n,1.)
+    if n=='dead':x=raww[int(K[0][1]*R):int((K[0][1]+b-a)*R)].copy();Q=[(i0,x)]
+    else:
+        F=[int(fpos(i)) for i in range(i0,i1)];c=[0]+[k for k in range(1,len(F)) if F[k]!=F[k-1]+1]+[len(F)];Q=[(i0+k,raww[int(PTS[F[k]]*R):int(PTS[F[k]]*R)+int((m-k)/FPS*R)+500].copy()) for k,m in zip(c,c[1:])]
+    g=gain(np.concatenate([x for _,x in Q])) if v>=.6 else 1.
+    for f,y in Q:
+        m=min(500,len(y)//4)
         if m<10:continue
-        y[:m]*=np.linspace(0,1,m)[:,None];y[-m:]*=np.linspace(1,0,m)[:,None];add(y,t0,VOL.get(n,1.)*(gain(x) if VOL.get(n,1.)>=.8 else 1.),bus=GA)
+        y[:m]*=np.linspace(0,1,m)[:,None];y[-m:]*=np.linspace(1,0,m)[:,None];add(y,f/FPS,v*g,bus=GA)
 rg=np.random.default_rng(5)
 def dig(t,g=.5,p=1.,pan=0.,k='stone'):add(mc(f'dig/{k}{rg.integers(1,4)}',p*rg.uniform(.92,1.08)),t,g,pan=pan)
 def tone(f0,f1,d,g,t,curve=1.,vib=0.,pan=0.):                                           # slide whistle
@@ -127,13 +129,21 @@ add(mc('random/click'),Z('dead')-.12,.7);[add(mc('note/hat',.8+.12*k),Z('dead')-
 fxs('thud',A('boss'),.7);fxs('impact',A('boss')+.02,.35)
 fxs('whoosh',at('ride',59.0),.7,d=.7,peak=.35);fxs('rumble',at('ride',60.2),.35,d=2.2)
 fxs('impact',A('splat'),1.);add(mc('damage/fallbig',.85),A('splat'),1.1);fxs('thud',A('splat')+.02,.9)
-for j in range(4):fxs('whoosh',A(('trav2','trav3','trav4','trav5')[j])-.12,.10,d=.3)
+# the cuts that skip time: a page, a photo pulled out, glass, a blade, blocks
+import comp
+def level(x,to):k=R//10;return np.clip(x*10**(to/20)/max(np.sqrt((x[i:i+k]**2).mean()) for i in range(0,max(1,len(x)-k),k//4)),-.8,.8)      # the three page sounds differ by 12 dB
+for c,k in [(c,k) for _,c,k in comp.EDGE if k and k!='soft']+[(c,k) for c,_,k in comp.JUMP if k!='soft']:
+    t=c/FPS;q=lambda n:n+str(rg.integers(1,4));pan=-.35*(1-share(c))
+    if k[:4]=='page':add(level(mc(q('item/book/open_flip'),.9),-18),t-.2,1.,pan=pan);fxs('whoosh',t-.02,.16,d=.42,peak=.4,right=k=='pageR')
+    elif k[:4]=='pull':fxs('switch',t-.14,.3);fxs('whoosh',t-.02,.42,d=.42,peak=.5,right=k=='pullR')
+    elif k=='shatter':
+        for j in range(3):add(mc(q('dig/stone'),1.-.08*j),t-.22+.066*j,.5+.12*j,pan=pan)
+        add(mc(q('random/glass'),.82),t-.02,.62,pan=pan);fxs('thud',t-.02,.35)
+    elif k[:4]=='chop':add(mc(q('entity/player/attack/sweep'),1.05),t-.09,.6,pan=pan);add(mc(q('dig/wood'),.8),t-.03,.5,pan=pan)
+    elif k=='build':
+        for j in range(7):add(mc(q('dig/stone'),1.1+.04*j),t-.14+.066*j,.26,pan=pan)
 add(mc('fire/ignite'),at('fire',153.15),.5)
 for i,(T,s,n) in enumerate(SHARE[1:]):fxs('whoosh',T+.05,.22,d=.34,right=bool(i%2));fxs('thud',T+n/30*.85,.16)
-def hits(c,a,z,step,g,pan=-.2,k='stone'):
-    t=a
-    while t<z:dig(t,g*rg.uniform(.8,1.1),1.,pan,k);t+=step
-hits('dig2',A('dig2'),Z('dig3'),.25,.30);hits('dig4',A('dig4'),Z('dig5'),.25,.30);hits('wall',A('wall')+.5,Z('wall')-.3,.5,.34);hits('recess',A('recess'),Z('recess'),.25,.28);hits('coal2',A('coal2'),Z('coal2')-.3,.25,.28)
 # steps, wherever the recording walks (its own are too faint to hear)
 WALKS={'wood1':('grass',.30),'wood2':('grass',.30),'wood3':('grass',.29),'walk':('grass',.29),'back':('grass',.30),'back2':('grass',.28),'trav1':('grass',.30),'trav2':('grass',.27),'trav3':('grass',.33),'trav4':('stone',.30),'trav5':('stone',.36),'found':('stone',.36),'deep':('stone',.36),'dark':('stone',.36),'fire':('stone',.36),'room1':('stone',.36),'room2':('stone',.36),
 'view':('grass',.36),'tree':('grass',.32),'tree2':('grass',.4),'door2':('stone',.36),'coal1':('grass',.30),'dusk':('grass',.30),'out':('grass',.33),'sheep':('grass',.33),'sheep2':('grass',.33),'home':('stone',.36),'nobed':('stone',.36),'vill':('grass',.30),'steal':('grass',.32),'home2':('stone',.36),'ready':('stone',.36),'look2':('stone',.4)}
