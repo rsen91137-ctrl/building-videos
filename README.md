@@ -27,6 +27,7 @@ Minecraft「山顶洞人」系列：看谁更会在洞穴里建家。
 | `overlays/` | 分屏标签、房间标题、字幕的透明 PNG |
 | `room-stills/` | 10 张选景用的定点截图，960×1080。文件名是当时猜的，真正的用途见重做方案第 4 节 |
 | `b-next/` | B 重做用的分镜表、拍点和镜头路径。**还没有开拍** |
+| [`project/`](episode-01/project/README.md) | **片头和实况版的剪辑工程**：台词、剪辑点、特效、字幕、配乐、机位、人物动作和画面素材，一条命令重新出片 |
 
 - 右半屏的建造过程是根据成品存档**还原的动画**，不是真实的建造录像。
 - 仓库里的 ME 和 B 不含配乐，为了不超过单文件上限压得小一些。
@@ -36,7 +37,7 @@ Minecraft「山顶洞人」系列：看谁更会在洞穴里建家。
 
 渲染和选景用的脚本，在 Minecraft Java 26.3 + Fabric + Sodium + Iris 上运行。
 
-- `mod/`：shotcam，逐帧录制、镜头路径、建造回放和角色动画
+- `mod/`：shotcam，逐帧录制、镜头路径、建造回放、角色动画，按文件表演的人物（`.pup`）
 - `shots/*.key`：镜头路径，每行 `时间 x y z yaw pitch [视角] [对焦距离]`
 - `shots/fx/`：逐盏开灯、走廊冲刺、拉焦、滑动变焦、剖面的路径和命令
 - `tools/build_mod.sh`：改过 `mod/src` 之后重新编译安装
@@ -48,7 +49,7 @@ Minecraft「山顶洞人」系列：看谁更会在洞穴里建家。
 - `tools/edit_b.py`：合成 B，地点名在 `subs_b.tsv`
 - `tools/rec_scan.py`、`rec_frames.py`、`atlines.py`、`film.py`：把录像铺成缩略图来检查
 - `tools/`：读取存档、找机位、检查镜头碰撞、剪辑
-- `skin/`：右半屏角色的皮肤
+- `skin/`：两个人物的皮肤，`me.png` 是我，`friend.png` 是朋友
 
 脚本默认以 `toolkit/` 为工作目录，可用环境变量 `CAVE_HOME` 指定别处。换一个存档时，用 `CAVE_WORLD` 指定存档文件夹名，用 `dense.py` 指定建筑所在的范围，步骤见 [`engine.md`](.claude/skills/build-showcase/references/engine.md)。游戏本体、模组、光影和存档不在仓库里，需要自行准备。
 

@@ -44,8 +44,8 @@ public class Cam{
     if(!terrainDone()&&pend<12){pend++;return;} // wait for meshes, clock frozen
     pend=0;final int i=idx;final String n=rn;
     Screenshot.takeScreenshot(m.gameRenderer.mainRenderTarget(),img->io.execute(()->{try{img.writeToFile(DIR.resolve(n).resolve(String.format("%05d.png",i)));}catch(Exception e){log("ERR "+e);}finally{img.close();out.incrementAndGet();}}));
-    idx++;if(idx>=total){rec=false;build=List.of();Actor.clear(m);log(String.format("recorded %s %d frames in %.0fs",n,total,(System.nanoTime()-t0)/1e9));cur=null;return;}
-    fakeMs=(long)(baseMs+idx*1000./fps);fakeNs=(long)(baseNs+idx*1e9/fps);double t=idx/fps;pose(t);advance(m,t);Actor.apply(m,t,1/fps);}
+    idx++;if(idx>=total){rec=false;build=List.of();Actor.clear(m);Puppet.clear(m);Puppet.frames.clear();log(String.format("recorded %s %d frames in %.0fs",n,total,(System.nanoTime()-t0)/1e9));cur=null;return;}
+    fakeMs=(long)(baseMs+idx*1000./fps);fakeNs=(long)(baseNs+idx*1e9/fps);double t=idx/fps;pose(t);advance(m,t);Actor.apply(m,t,1/fps);Puppet.apply(m,idx,1/fps);}
   static double baseMs,baseNs;
   public static void frame(){try{step();}catch(Throwable t){t.printStackTrace();log("ERR "+t);cur=null;}}
   static void step()throws Exception{
@@ -72,6 +72,7 @@ public class Cam{
         case "box":{int[] b=new int[6];for(int i=0;i<6;i++)b[i]=Integer.parseInt(cur[1+i]);loadBuild(m,b,Double.parseDouble(cur[7]),Double.parseDouble(cur[8]),cur.length>9?cur[9]:"");cur=null;return;}
         case "cut":{int[] b=new int[6];for(int i=0;i<6;i++)b[i]=Integer.parseInt(cur[1+i]);int c=0;var air=net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();for(int Y=b[3];Y>=b[2];Y--)for(int Z=b[4];Z<=b[5];Z++)for(int X=b[0];X<=b[1];X++){var p=new net.minecraft.core.BlockPos(X,Y,Z);if(!m.level.getBlockState(p).isAir()){m.level.setBlock(p,air,2|16|32,0);c++;}}log("cut "+c);cur=null;return;}
         case "actor":{int[] b=new int[6];for(int i=0;i<6;i++)b[i]=Integer.parseInt(cur[1+i]);Actor.loadSkin(DIR.resolve(cur[9]).toString(),cur.length>10&&cur[10].equals("slim"));{String[] e=Files.readAllLines(DIR.resolve(cur[11]+".key")).stream().filter(q->!q.isBlank()).reduce((q,w)->w).get().trim().split("\\s+");Actor.cam2=new net.minecraft.world.phys.Vec3(Double.parseDouble(e[1]),Double.parseDouble(e[2]),Double.parseDouble(e[3]));Actor.yaw2=Double.parseDouble(e[4]);}Actor.setup(m,b,Double.parseDouble(cur[7]),Double.parseDouble(cur[8]),new net.minecraft.world.phys.Vec3(x,y,z),yaw);cur=null;return;}
+        case "pup":if(cur[1].equals("off")){Puppet.clear(m);Puppet.frames.clear();}else{Puppet.load(m,DIR.resolve(cur[1]+".pup"));if(cur.length>2)Puppet.apply(m,Integer.parseInt(cur[2]),1/30.);}cur=null;return;
         case "path":{rn=cur[1];fps=Double.parseDouble(cur[2]);total=Integer.parseInt(cur[3]);warm=Integer.parseInt(cur[4]);m.options.fov().set(Integer.parseInt(cur[5]));cmd(m,"time set "+cur[6]);Files.createDirectories(DIR.resolve(rn));
           keys=Files.readAllLines(DIR.resolve(rn+".key")).stream().filter(s->!s.isBlank()).map(s->Arrays.stream(s.trim().split("\\s+")).mapToDouble(Double::parseDouble).toArray()).toArray(double[][]::new);pose(0);active=true;cmd(m,"tp @a "+x+" "+(y-1.62)+" "+z);idx=0;pend=0;rec=true;return;}
         default:log("? "+l);cur=null;return;}

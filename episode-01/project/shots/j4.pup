@@ -1,0 +1,116 @@
+skin 0 st.png wide
+skin 1 st_think_up.png wide
+skin 2 st_fore.png wide
+skin 3 st_idea.png wide
+skin 4 st_think.png wide
+skin 5 ../../../toolkit/skin/me.png wide
+skin 6 ../../../toolkit/skin/friend.png wide
+0 s 566 77 705 minecraft:vine[east=false,north=true,south=false,up=false,west=false]
+0 s 557 71 669 minecraft:air
+0 s 557 72 669 minecraft:air
+0 s 564 73 681 minecraft:air
+0 s 564 74 681 minecraft:air
+0 s 556 71 685 minecraft:grass_block[snowy=false]
+0 s 565 73 681 minecraft:air
+0 s 565 72 681 minecraft:air
+0 s 564 72 681 minecraft:air
+0 s 565 72 682 minecraft:air
+0 s 573 82 663 minecraft:vine[east=false,north=false,south=true,up=false,west=false]
+0 s 555 71 685 minecraft:grass_block[snowy=false]
+0 s 566 73 681 minecraft:air
+0 s 567 73 681 minecraft:air
+0 s 554 80 665 minecraft:mangrove_propagule[age=3,hanging=true,stage=0,waterlogged=false]
+0 s 585 80 689 minecraft:vine[east=false,north=true,south=false,up=false,west=false]
+0 s 556 77 688 minecraft:vine[east=false,north=false,south=false,up=false,west=true]
+0 s 566 72 681 minecraft:air
+0 s 567 72 681 minecraft:air
+0 s 582 87 684 minecraft:vine[east=false,north=true,south=false,up=false,west=false]
+0 s 571 72 660 minecraft:mangrove_propagule[age=1,hanging=true,stage=0,waterlogged=false]
+0 s 566 73 682 minecraft:air
+0 s 566 72 682 minecraft:air
+0 s 567 86 664 minecraft:mangrove_propagule[age=2,hanging=true,stage=0,waterlogged=false]
+0 s 566 73 680 minecraft:air
+0 s 566 73 679 minecraft:air
+0 s 553 73 676 minecraft:mangrove_propagule[age=4,hanging=true,stage=0,waterlogged=false]
+0 s 566 72 680 minecraft:air
+0 s 568 72 662 minecraft:mangrove_propagule[age=4,hanging=true,stage=0,waterlogged=false]
+0 s 566 72 679 minecraft:air
+0 s 565 73 680 minecraft:air
+0 s 565 73 679 minecraft:air
+0 s 565 72 680 minecraft:air
+0 b 565 72 679
+8 b 564 72 680
+0 0 566.0726 72.0000 681.6911 160.99 160.99 39.39 0 0.000 0.00 0.85 0 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 5 a minecraft:iron_axe minecraft:torch
+1 0 566.2563 72.0000 681.6469 159.19 153.79 38.09 0 0.111 0.00 0.85 0 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 5 a minecraft:iron_axe minecraft:torch
+2 0 566.3688 72.0000 681.6112 156.60 148.83 36.90 0 0.222 0.00 0.84 0 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 5 a minecraft:iron_axe minecraft:torch
+3 0 566.4774 72.0000 681.5734 153.50 144.20 35.64 0 0.333 0.00 0.59 0 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 5 a minecraft:iron_axe minecraft:torch
+4 0 566.5770 72.0000 681.5388 149.03 135.62 33.59 0 0.444 0.00 0.42 0 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 5 a minecraft:iron_axe minecraft:torch
+5 0 566.6169 72.0000 681.5249 144.19 129.69 32.44 0 0.556 0.00 0.25 0 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 5 a minecraft:iron_axe minecraft:torch
+6 0 566.6482 72.0000 681.5140 139.25 124.42 31.37 0 0.667 0.00 0.18 0 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 5 a minecraft:iron_axe minecraft:torch
+7 0 566.6819 72.0000 681.5053 134.74 121.20 30.60 0 0.778 0.00 0.20 0 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 5 a minecraft:iron_axe minecraft:torch
+8 0 566.7281 72.0000 681.5217 131.35 121.20 30.60 0 0.889 0.00 0.43 0 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 5 a minecraft:iron_axe minecraft:torch
+9 0 566.7865 72.0000 681.5479 128.82 121.20 30.60 0 0.000 0.00 0.57 0 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 5 a minecraft:iron_axe minecraft:torch
+10 0 566.9022 72.0000 681.6095 126.91 121.20 30.60 0 0.111 0.00 0.46 0 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 5 a minecraft:iron_axe minecraft:torch
+11 0 566.9205 72.0000 681.6172 125.49 120.19 29.01 0 0.222 0.00 0.03 0 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 5 a minecraft:iron_axe minecraft:torch
+12 0 566.9125 72.0000 681.6096 124.46 113.35 18.01 0 0.333 0.00 0.29 0 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 5 a minecraft:iron_axe minecraft:torch
+13 0 566.8375 72.0000 681.5615 125.27 106.00 0.19 0 0.444 0.00 0.46 0 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 5 a minecraft:iron_axe minecraft:torch
+14 0 566.7714 72.0000 681.5166 127.91 94.77 -19.70 0 0.556 0.00 0.62 0 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 5 a minecraft:iron_axe minecraft:torch
+15 0 566.7004 72.0000 681.4654 132.04 81.63 -37.38 0 0.667 0.00 0.69 0 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 5 a minecraft:iron_axe minecraft:torch
+16 0 566.5853 72.0000 681.3555 136.55 71.58 -48.41 0 0.778 0.00 0.73 0 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 5 a minecraft:iron_axe minecraft:torch
+17 0 566.5171 72.0000 681.2746 139.95 70.00 -50.00 0 0.889 0.00 0.77 0 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 5 a minecraft:iron_axe minecraft:torch
+18 0 566.4506 72.0000 681.1892 142.50 70.00 -50.00 0 0.000 0.00 0.80 0 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 5 a minecraft:iron_axe minecraft:torch
+19 0 566.3491 72.0000 681.0393 144.41 70.00 -50.00 0 0.111 0.00 0.82 0 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 5 a minecraft:iron_axe minecraft:torch
+20 0 566.2869 72.0000 680.9421 145.85 70.00 -50.00 0 0.222 0.00 0.84 0 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 5 a minecraft:iron_axe minecraft:torch
+21 0 566.2253 72.0000 680.8434 146.94 70.00 -50.00 0 0.333 0.00 0.84 0 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 5 a minecraft:iron_axe minecraft:torch
+22 0 566.1279 72.0000 680.6821 148.30 70.00 -50.00 0 0.444 0.00 0.85 0 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 5 a minecraft:iron_axe minecraft:torch
+23 0 566.0691 72.0000 680.5792 149.85 70.00 -50.00 0 0.556 0.00 0.85 0 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 5 a minecraft:iron_axe minecraft:torch
+24 0 566.0114 72.0000 680.4754 151.52 70.00 -50.00 0 0.667 0.00 0.86 0 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 5 a minecraft:iron_axe minecraft:torch
+25 0 565.9248 72.0000 680.3057 154.25 70.00 -50.00 0 0.778 0.00 0.86 0 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 5 a minecraft:iron_axe minecraft:torch
+26 0 565.8770 72.0000 680.1967 157.82 70.00 -50.00 0 0.889 0.00 0.86 0 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 5 a minecraft:iron_axe minecraft:torch
+27 0 565.8326 72.0000 680.0863 162.40 70.00 -50.00 0 0.000 0.00 0.85 0 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 5 a minecraft:iron_axe minecraft:torch
+28 0 565.7825 72.0000 679.9040 169.31 -290.00 -50.00 0 0.111 0.00 0.84 0 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 5 a minecraft:iron_axe minecraft:torch
+29 0 565.7687 72.0000 679.7887 176.99 -290.00 -50.00 0 0.222 0.00 0.84 0 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 5 a minecraft:iron_axe minecraft:torch
+0 s 558 72 681 minecraft:air
+0 s 558 72 685 minecraft:air
+0 s 558 72 686 minecraft:air
+0 s 558 72 687 minecraft:air
+0 s 558 73 689 minecraft:air
+0 s 559 72 678 minecraft:air
+0 s 559 72 679 minecraft:air
+0 s 559 72 680 minecraft:air
+0 s 559 72 681 minecraft:air
+0 s 559 72 683 minecraft:air
+0 s 559 73 685 minecraft:air
+0 s 559 73 686 minecraft:air
+0 s 559 73 688 minecraft:air
+0 s 560 72 680 minecraft:air
+0 s 560 72 682 minecraft:air
+0 s 560 73 684 minecraft:air
+0 s 560 73 687 minecraft:air
+0 s 560 73 688 minecraft:air
+0 s 560 73 689 minecraft:air
+0 s 561 72 681 minecraft:air
+0 s 561 72 683 minecraft:air
+0 s 561 73 686 minecraft:air
+0 s 561 73 689 minecraft:air
+0 s 562 72 678 minecraft:air
+0 s 562 72 680 minecraft:air
+0 s 562 72 681 minecraft:air
+0 s 562 73 684 minecraft:air
+0 s 562 73 686 minecraft:air
+0 s 562 73 687 minecraft:air
+0 s 562 73 688 minecraft:air
+0 s 562 73 689 minecraft:air
+0 s 563 72 680 minecraft:air
+0 s 563 72 681 minecraft:air
+0 s 563 72 682 minecraft:air
+0 s 563 73 686 minecraft:air
+0 s 563 73 688 minecraft:air
+0 s 563 73 689 minecraft:air
+0 s 564 73 683 minecraft:air
+0 s 565 72 678 minecraft:air
+0 s 565 73 683 minecraft:air
+0 s 565 73 685 minecraft:air
+0 s 565 73 686 minecraft:air
+0 s 565 73 688 minecraft:air
+0 s 565 73 689 minecraft:air

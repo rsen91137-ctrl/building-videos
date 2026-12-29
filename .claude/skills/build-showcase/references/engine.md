@@ -42,7 +42,8 @@ toolkit/tools/start.sh 960 540      # 约 30 秒，看到 ready 就能发命令
 | `box x0 x1 y0 y1 z0 z1 从 到 [near\|far]` | 搭建动画：从第几秒到第几秒，把这块区域的方块依次放出来 |
 | `cut x0 x1 y0 y1 z0 z1` | 去掉这块区域，拍剖面 |
 | `actor x0 x1 y0 y1 z0 z1 从 到 皮肤.png slim\|wide 路径名` | 角色在区域里走动、放方块。只能边搭边走；让他单纯走进画面的命令还没有做 |
-| `pack 光影.zip` | 重新载入光影和它的选项文件 |
+| `pup 名字 [帧]` | 读 `shots/名字.pup`，让人物按文件表演；后面接 `path` 就逐帧录。`pup off` 收走 |
+| `pack 光影.zip` | 重新载入光影和它的选项文件。`pack off` 关掉光影，**重启后仍然关着**，要再发一次 `pack 光影.zip` 才打开 |
 | `cmd 指令` | 执行一条游戏指令 |
 | `quit` | 退出 |
 
@@ -68,6 +69,16 @@ toolkit/tools/start.sh 960 540      # 约 30 秒，看到 ready 就能发命令
 | 70 | 15° |
 | 50 | 11° |
 | 40 | 9° |
+
+### 人物动作 `.pup`
+
+原版玩家模型按文件表演，只在客户端里，不改存档。30 帧/秒，每帧每个人物一行，用 Python 生成（`episode-01/project/opening/pup.py` 的 `row()`）：
+
+- `skin 编号 皮肤.png wide|slim`：先登记皮肤，路径从 `shots/` 算起
+- `帧 编号 x y z 身体朝向 头朝向 俯仰 蹲 挥手 受伤 走路 用手臂角度 右臂xyz 左臂xyz 歪头 皮肤编号 部位 手持物`：`y` 是**脚**的高度；挥手 −1 是不挥，0–1 是进度；手臂是弧度，用 `ang(方向)` 换算
+- `帧 m 编号 villager|iron_golem …`：村民、铁傀儡；`c` 方块裂纹，`b` 打碎，`s` 放方块，`p` 粒子
+
+`episode-01/project` 里有三种现成的用法：角落里说话的两个人（`commentary/perf.py`）、沙发上打招呼（`opening/act.py`）、把 Flashback 回放换成第三人称（`opening/clip3_shots.py`）。
 
 ## 4. 五种引擎特效
 
