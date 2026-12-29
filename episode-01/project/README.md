@@ -5,6 +5,7 @@
 | 片子 | 文件夹 | 长度 |
 |---|---|---|
 | 实况版「我 vs 朋友」，左右下角有两个人物说话 | `commentary/` | 97.5 秒 |
+| 实况版英文长版：原速为主、边走边聊、画面防抖 | `commentary_v2/` | 4 分 11 秒 |
 | 片头「Where would you build your base?」 | `opening/` | 英文 36.4 秒，中文 37.7 秒 |
 
 成片不在仓库里，用下面的命令可以重新生成。
@@ -37,6 +38,23 @@ BLANK=1 episode-01/project/opening/make.sh zh    # 不带台词的版本
 ```
 
 成片在 `episode-01/project/res/`。4 核电脑上，实况版的 `base` 约 4 分钟，每种语言再加 3 分钟。
+
+### 英文长版（`commentary_v2/`）
+
+剪辑点写成「原片第几秒到第几秒、几倍速」，都在 `script.py` 的 `CL`；台词在 `L_`，挂在片段上（片段开始后几秒，或者 `'@原片秒数'`），所以加长、缩短某一段不用挪别的台词。每句最后一个词是人物动作（`point`、`ask`、`proud`……，全部在 `perf.py` 的 `G`）。
+
+- 走路、打铁傀儡、骑马是原速；赶路 1.15 到 1.4 倍；挖方块 1.5 到 4 倍。
+- `motion.py` 量出原片每一帧镜头怎么动，`stab.py` 把它抹平；3 倍以上的挖方块会挑朝向相近的画面，不再乱跳。
+- 改了 `CL`：先跑 `motion.py`、`stab.py`，再跑 `perf.py` 并重拍两个人物，最后 `make.sh`。
+- 只改台词的字：删掉 `out/` 里对应的小段（每段 120 帧）再跑 `make.sh`。
+
+```bash
+cd episode-01/project && python3 commentary_v2/motion.py && python3 commentary_v2/stab.py
+```
+
+```bash
+episode-01/project/commentary_v2/make.sh
+```
 
 ## 改剪辑
 

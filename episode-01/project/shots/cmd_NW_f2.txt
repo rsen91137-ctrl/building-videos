@@ -1,0 +1,6 @@
+rd	12
+pack	ComplementaryUnbound_r5.10.1.zip
+shot	pre_a1	11.6	51.95	-29.3	57	9	60	20	6000
+actor	-17	16	47	62	-38	-4	3	42	../../../toolkit/skin/friend.png	wide	F_R2
+path	F_R2	30	1350	30	60	6000
+quit

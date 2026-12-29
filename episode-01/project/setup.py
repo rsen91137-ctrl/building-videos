@@ -13,7 +13,7 @@ mob/irongolem/damage1 mob/irongolem/damage2 mob/irongolem/death mob/irongolem/hi
 mob/irongolem/walk1 mob/irongolem/walk2 mob/irongolem/walk3 mob/irongolem/walk4 mob/sheep/say1 mob/sheep/say2 mob/villager/hit1 mob/villager/hit2 mob/villager/no1
 note/banjo note/bass note/bd note/bell note/bit note/didgeridoo note/flute note/harp note/harp2 note/hat note/icechime note/iron_xylophone note/pling note/snare note/xylobone
 random/bow random/break random/burp random/click random/click_stereo random/door_open random/eat1 random/eat2 random/eat3 random/levelup random/orb random/pop random/wood_click
-step/cloth1 step/cloth2 step/stone1 step/wood1'''.split()
+step/cloth1 step/cloth2 step/stone1 step/stone2 step/stone3 step/stone4 step/wood1 step/grass1 step/grass2 step/grass3 step/grass4'''.split()
 def get(u,p):
     if not os.path.exists(p):
         os.makedirs(os.path.dirname(p),exist_ok=True);b=urllib.request.urlopen(u,timeout=60).read();open(p+'.part','wb').write(b);os.replace(p+'.part',p)

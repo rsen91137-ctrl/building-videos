@@ -1,0 +1,7 @@
+rd	12
+pack	ComplementaryUnbound_r5.10.1.zip
+pup	F_H2	150
+shot	pre_h2	80.4	51.5	-54.8	-42	10.8	66	20	6000
+pup	F_H2
+path	F_H2	30	360	30	66	6000
+quit

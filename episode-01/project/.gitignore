@@ -11,6 +11,11 @@
 /commentary/*.wav
 /commentary/*.jpg
 /commentary/data/word.txt
+/commentary_v2/out/
+/commentary_v2/F_*/
+/commentary_v2/A[FM]*/
+/commentary_v2/*.wav
+/commentary_v2/*.jpg
 /opening/snd/
 /opening/tex/
 /opening/data/uni.pkl
