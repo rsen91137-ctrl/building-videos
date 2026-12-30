@@ -3,6 +3,9 @@ import sys,os,wave,subprocess;sys.path.insert(0,os.path.dirname(os.path.abspath(
 from src import *
 src_=open(S+'opening/snd1.py').read();src_=src_[:src_.index('# ---- note block tune')].replace('import lines as LN;','').replace('LANG=os.environ.get(\'LANG_\',\'zh\');TM=LN.times(LANG)','').replace('N=int(16.74*R)+R','N=int(END/30*R)+2*R')
 exec(src_)
+add_=add
+def add(x,t,*a,**k):
+    if t<END/FPS+1:add_(x,t,*a,**k)                                                    # clips that are not in this film make no sound
 def note(k,t,s,g):add(mc('note/'+k,nt(s)),t,g,bus=MU)
 GA=np.zeros((N,2),'f4')
 raww=np.frombuffer(wave.open(S+'commentary/raw.wav').readframes(10**9),'<i2').reshape(-1,2).astype('f4')/32768
@@ -95,6 +98,8 @@ def pad(a,z,ch,v=1.,step=2.):                                                   
             for c,q in((0,.997),(1,1.003)):f=185.*2**((m-6)/12)/2*q;y[:,c]+=sum(np.sin(2*np.pi*f*h*u*(1+.0006*np.sin(2*np.pi*5.1*u+j))+j*h)/h**1.7 for h in range(1,6))
         add((y*e[:,None]*.05*v).astype('f4'),t,1.,bus=MU);t+=step;k+=1
 CH=((6,10,13,18),(11,15,18,23));DA=((3,6,10,15),(1,5,8,13))
+def here(f):return lambda a,z,*r,**k:f(a,z,*r,**k) if max(a,z)<END/FPS+1 else None      # a tune from or to a clip that is not in this film is not played
+walk,arp,tip,gallop,lift,pad=map(here,(walk,arp,tip,gallop,lift,pad))
 hum=lambda t,k=1,p=1.,g=.8:add(mc(f'mob/villager/idle{k}',p),t,g)
 # ---- scene by scene. Music stops where a joke needs the silence, and never plays just because it can
 walk(0.,Z('wood4')-.02,(6,9,4,1),.72)
@@ -170,7 +175,7 @@ add(mc('random/orb',1.4),A('load')+2.2,.2)
 t=A('flip')+1.85;fxs('whoosh',t+.1,.6,d=.4,peak=.5);fxs('thud',t+.28,.6);add(mc('mob/horse/angry1'),t+.32,.5)
 t=A('photo');add(mc('random/click',1.5),t,.6);add(mc('random/click',1.1),t+.07,.5);fxs('whoosh',t+.12,.45,d=.4,peak=.5);fxs('thud',t+.33,.35)
 t=A('quite');add(mc('item/spyglass/use'),t+.02,1.);add(mc('item/spyglass/stop'),t+1.0,1.)
-t=A('own3')+(65-INS['own3'][1])/30;add(mc('random/pop',.7),t,.8);add(mc('dig/cloth1',.9),t,.9);fxs('thud',t+.16,.8);add(mc('dig/grass1') if os.path.exists(S+'opening/snd/dig_grass1.ogg') else mc('step/grass2'),t+.17,1.4);[add(mc(f'step/grass{rg.integers(1,5)}'),t+1.1+.17*k,2.2*(1-k/9),pan=.1*k) for k in range(7)]
+t=A('own3')+(65-INS.get('own3',(0,8))[1])/30;add(mc('random/pop',.7),t,.8);add(mc('dig/cloth1',.9),t,.9);fxs('thud',t+.16,.8);add(mc('dig/grass1') if os.path.exists(S+'opening/snd/dig_grass1.ogg') else mc('step/grass2'),t+.17,1.4);[add(mc(f'step/grass{rg.integers(1,5)}'),t+1.1+.17*k,2.2*(1-k/9),pan=.1*k) for k in range(7)]
 # the five effects: a blade, blocks, a photo pulled away, my picture breaking (the fade is silent)
 def level(x,to):k=R//10;return np.clip(x*10**(to/20)/max(np.sqrt((x[i:i+k]**2).mean()) for i in range(0,max(1,len(x)-k),k//4)),-.8,.8)
 for c,k in [(c,k) for _,c,k in comp.EDGE if k]+comp.WHOLE:
@@ -217,6 +222,7 @@ for L,D,TT in zip(LINES,caps.LAY,caps.TMS):
         if hit:fxs('thud',TT[j],.3)
 # the awkward silence after the spear: not nothing (sounds like a fault) but a little wind
 def wind(a,z,g):
+    if a>=END/FPS:return
     n=int((z-a)*R);y=np.fft.irfft(np.fft.rfft(rg.normal(size=n))*np.exp(-(np.fft.rfftfreq(n,1/R)/420.)**1.1)*(np.fft.rfftfreq(n,1/R)>70),n);y/=np.sqrt((y**2).mean());t=np.arange(n)/R
     y*=(.65+.35*np.sin(2*np.pi*t/3.1+.6))*np.clip(t/.5,0,1)*np.clip((z-a-t)/.35,0,1);y=y.astype("f4");add(np.stack([y,np.roll(y,900)],1),a,g)
 wind(0.,END/30,.0032)                                                                 # never quite nothing

@@ -213,7 +213,7 @@ def people(I,i):
         ol=cv2.dilate(a,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(7,7)));sh=cv2.GaussianBlur(cv2.warpAffine(ol,np.array([[1,0,4],[0,1,5]],'f4'),(ol.shape[1],ol.shape[0])),(0,0),6);col=np.array((AMB if w=='me' else TEAL)[::-1],'f4')*v+np.array((22,18,16),'f4')*(1-v)
         r=I[y0:H,x0:x1].astype('f4');r*=1-.45*sh[...,None];r=r*(1-ol[...,None])+ol[...,None]*col;r=r*(1-a[...,None])+c;I=I.copy();I[y0:H,x0:x1]=np.clip(r,0,255)
     return I
-def frame(i):return people(picture(i),i)
+def frame(i):return picture(i) if os.environ.get('NOPEOPLE') else people(picture(i),i)       # NOPEOPLE=1: a look at pictures and lines before the two are filmed
 if __name__=='__main__':                                                                  # comp.py out.jpg f1 f2 ... or a:b:step -> contact sheet
     cv2.setNumThreads(1);L=[]
     for a in sys.argv[2:]:q=list(map(int,a.split(':')));L+=list(range(*q)) if len(q)>1 else q

@@ -38,14 +38,18 @@ def build():
         ME.append((n,t,t+d,K));t+=d
     return ME
 ME=build();I0={m[0]:m for m in ME};END=int(round(ME[-1][2]*FPS))
-A=lambda n:I0[n][1]                                                                         # clip start, end (film seconds)
-Z=lambda n:I0[n][2]
+NEVER=1e6                                                                                   # a clip that is not in this film: whatever hangs on it in the other files simply does not happen (names.py lists those places)
+A=lambda n:I0[n][1] if n in I0 else NEVER                                                   # clip start, end (film seconds)
+Z=lambda n:I0[n][2] if n in I0 else NEVER
 def at(n,s):                                                                                # film second at which a source second is seen in clip n
+    if n not in I0:return NEVER
     K=I0[n][3]
     for (a,u),(b,v) in zip(K,K[1:]):
         if min(u,v)-1e-6<=s<=max(u,v)+.13 and v!=u:return a+(s-u)/(v-u)*(b-a)
     raise ValueError(f'{s} is not in {n} {K}')
-def T(c,x):return at(c,float(x[1:])) if isinstance(x,str) else A(c)+x
+def T(c,x):
+    if c not in I0:raise KeyError(f'a line hangs on clip {c}, which is not in CL')
+    return at(c,float(x[1:])) if isinstance(x,str) else A(c)+x
 # --- lines: who (me, friend, the voice of a nature film), clip, when (seconds after the clip starts, or '@source second'), length, text ([..] coloured, * shout), gesture
 # A line stays only if it is a joke, sets one up, or says what comes next. What the picture already shows is not said.
 L_=[

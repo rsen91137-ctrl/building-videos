@@ -1,6 +1,6 @@
 ---
 name: gameplay-recording-edit
-description: 把 Minecraft 实录（用户自己录的屏）剪成有节奏的成片：哪些保留原速、哪些倍速、哪些剪掉，怎么消除快进闪烁、怎么处理聊天栏和游戏 ID、怎么写台词，以及第一人称实况版（带台词、角落人物、插入镜头、梗图人物）的剪法和节奏。只要用户上传录像，或者提到实录、实况、录屏、第一人称、我建房子的过程、倍速、跳过赶路挖矿、切屏太多、转场没意义、废话太多、剪辑要多样、梗图、剪掉卡住的部分、ME 段、节目效果，都先用这个 skill。Use for cutting raw Minecraft gameplay or screen recordings into a story, including first-person commentary films with cutaways, running gags and meme-style inserts: speed ramps, highlights at normal speed, removing dead time, flicker-free timelapse, optional subtitles.
+description: 把 Minecraft 实录（用户自己录的屏）剪成有节奏的成片：哪些保留原速、哪些倍速、哪些剪掉，怎么消除快进闪烁、怎么处理聊天栏和游戏 ID、怎么写台词，以及第一人称实况版（带台词、角落人物、插入镜头、梗图人物）的剪法、节奏、逐招配方，和怎么用现成代码开一集新的。只要用户上传录像，或者提到实录、实况、录屏、第一人称、我建房子的过程、倍速、跳过赶路挖矿、切屏太多、转场没意义、废话太多、剪辑要多样、梗图、笑点、插入镜头、照上一集做、下一集、剪掉卡住的部分、ME 段、节目效果，都先用这个 skill。Use for cutting raw Minecraft gameplay or screen recordings into a story, including first-person commentary films with cutaways, running gags and meme-style inserts: speed ramps, highlights at normal speed, removing dead time, flicker-free timelapse, optional subtitles.
 ---
 
 # 剪游戏实录
@@ -11,7 +11,13 @@ description: 把 Minecraft 实录（用户自己录的屏）剪成有节奏的�
 
 ## 第一人称实况：用户定下的规矩
 
-第一集的实况版做了四版。新的一集动手前先读 `references/first-person-commentary.md`：每一段多长、剪辑点怎么接、十二种插入镜头、梗图人物怎么用、台词怎么删、字幕与人物的尺寸。
+第一集的实况版做了四版，用户认可第四版（“这一段就很优秀 以后继续保持”）。新的一集按顺序读：
+
+| 先后 | 文件 | 回答什么 |
+|---|---|---|
+| 1 | `references/first-person-commentary.md` | 剪掉什么、怎么接、什么时候才用特效、台词怎么删、字幕与人物多大、交付前查什么 |
+| 2 | `references/comedy-recipes.md` | 十三招逐帧怎么做，台词的八种句式，配乐跟着笑话走，还没用过的点子 |
+| 3 | `references/new-episode.md` | 用现成代码开一集新的：命令、哪些照搬、哪些重写、顺序、踩过的坑 |
 
 - **录像画面原样保留。** 物品栏、血量、准星、手都要在。不裁成特写，不推拉，不防抖，不加晃动。用户自己转视角的那点动作就是标准的稳定程度，防抖和忽快忽慢的抽帧反而看起来更抖。
 - **没有意义的秒数剪掉。** 蹲起、发呆、原地转。片子从第一个有意义的动作开始。
@@ -24,6 +30,8 @@ description: 把 Minecraft 实录（用户自己录的屏）剪成有节奏的�
 - **朋友的皮肤前后是反的。** 他面对镜头时，看到的是后脑勺。
 
 做法和代码在 `episode-01/project/commentary_v2/`：`script.py` 是片段和台词，`cards.py` 是画出来的卡片，`calm.py` 压住手臂的闪烁，`hud.py` 处理小地图和聊天里的名字；用游戏拍的插入镜头在 `episode-01/project/inserts/`。下面的倍速表只适用于没有台词的速览片。
+
+> 从这里往下讲的是**没有台词的速览片**（第一集的 ME）。带台词的实况按上面三份做，不用倍速表。
 
 ## 三条原则
 

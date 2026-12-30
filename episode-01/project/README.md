@@ -58,6 +58,9 @@ BLANK=1 episode-01/project/opening/make.sh zh    # 不带台词的版本
 - `calm.py` 压住徒手挖掘时手臂的闪烁，换了那几段要重跑；`flick.py 片段名` 在渲染前量闪烁。
 - 菜单打开的帧列在 `data/menu.json`，片段不要碰到。
 
+- `names.py` 列出其他文件里还在提、但 `CL` 里已经没有的片段；那些地方会被当作“不发生”。
+- 新机器上先跑一次 `python3 toolkit/tools/rec_prepare.py recordings/minecraft-2026-12-28-22-22-05.mp4 episode-01/project`，它补上 `calm.py` 要用的小样；已经有的文件不会动。
+
 改了片段的顺序或长短，按这个顺序重来。第三条拍角落人物，约 13 分钟；其他插入镜头不用重拍：
 
 ```bash
