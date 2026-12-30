@@ -11,26 +11,29 @@ def glyph(c):
         g=np.pad(bits(c),((0,0),(0,1))).astype('u1');return np.kron(g,np.ones((2,2),'u1')) if ZH else g        # next to Chinese the game draws Latin at double size
     if c=='§':return glyph('#')*0                    # scrambled letter (the game's own censor effect), drawn as a changing sign
     h=U[c];w=len(h)//4;return np.array([[int(x) for x in format(int(h[j*w//4:(j+1)*w//4],16),f'0{w}b')] for j in range(16)],'u1')
+def gw(c,k):return glyph(c).shape[1]+k*(1+(c in'mwMW' and not ZH))                     # width of a letter, k=1 bold
 C_={}
 def spr(c,s,col,bold=False,depth=.55):
     """one character as a pixel block: outline, side, lit face"""
     k=(c,s,col,bold)
     if k in C_:return C_[k]
     g=glyph(c);g=np.pad(g,((0,0),(0,1)));
-    if bold:g=np.maximum(g,np.roll(g,1,1))
+    if bold and c in'mwMW' and not ZH:                # the game's way of making bold (the letter twice, one pixel apart) closes the gaps of m and w: "mine" read "nine"
+        a,b_,m,d_,e=g[:,:5].T;g=np.stack([a,a,b_,m,d_,d_|e,e,e*0],1)
+    elif bold:g=np.maximum(g,np.roll(g,1,1))
     zh=ord(c)>=128;b=np.repeat(np.repeat(g,s,0),s,1);d=max(2,int(round(s*(1.0 if zh else .8)*depth*1.6)));o=max(3,int(s*(.95 if zh else .75)));h,w=b.shape;b=np.pad(b,o+d);side=b.copy()
     for q in range(1,d+1):side|=np.roll(np.roll(b,q,0),q,1)
     rgb=np.array(col[::-1],'f4');M=np.zeros((*b.shape,4),'f4');M[cv2.dilate(side,np.ones((2*o+1,2*o+1),'u1'))>0]=(20,15,12,255);M[side>0]=(*(rgb*.42),255)
     sh=np.ones(b.shape[0]);sh[o+d:o+d+h]=np.linspace(1.05,.84,h);f=b>0;M[f]=np.concatenate([np.clip(rgb*sh[:,None],0,255),np.full((len(sh),1),255.)],1)[np.where(f)[0]];C_[k]=M;return M
 WHITE=(250,250,250);GOLD=(255,205,60);STONE=(205,210,220);TORCH=(255,170,70);LEAF=(125,230,95);SAND=(250,212,130);RED=(255,70,60);PALE=(225,205,210)
 def width(m,s=1):
-    t,k=LN.parse(m);return sum(glyph(c).shape[1]+k[j] for j,c in enumerate(t))*s
+    t,k=LN.parse(m);return sum(gw(c,k[j]) for j,c in enumerate(t))*s
 def fit(m,w,cap):return min(cap,int(w//width(m)))
 def line(m,s,cx,cy,col,base=(250,250,250)):
     """-> [(char, x, y, colour, bold, index)] on one row"""
     t,k=LN.parse(m);x=cx-width(m,s)/2;o=[]
     for j,c in enumerate(t):
-        a=(glyph(c).shape[1]+k[j])*s;o.append((c,x+a/2,cy,col if k[j] else base,k[j],j));x+=a
+        a=gw(c,k[j])*s;o.append((c,x+a/2,cy,col if k[j] else base,k[j],j));x+=a
     return o
 clamp=fx.clamp;sm=fx.smooth;rng=np.random.default_rng(3);RND=rng.uniform(-1,1,(200,3))
 FRAME=[0]

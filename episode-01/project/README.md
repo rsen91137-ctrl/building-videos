@@ -7,6 +7,7 @@
 | 实况版「我 vs 朋友」，左右下角有两个人物说话 | `commentary/` | 97.5 秒 |
 | 实况版英文长版（第四版）：原画面、原速，默认直接切，加插入镜头 | `commentary_v2/`、`inserts/` | 3 分 48 秒 |
 | 片头「Where would you build your base?」 | `opening/` | 英文 36.4 秒，中文 37.7 秒 |
+| 片头英文第二版（试剪）：新台词，少转场，带赌注和悬念 | `opening/open3.py`、`snd3.py` | 34.1 秒 |
 
 成片不在仓库里，用下面的命令可以重新生成。
 
@@ -35,7 +36,10 @@ episode-01/project/commentary/make.sh en
 ```bash
 episode-01/project/opening/make.sh en
 BLANK=1 episode-01/project/opening/make.sh zh    # 不带台词的版本
+episode-01/project/opening/make3.sh              # 英文第二版，约 2 分钟
 ```
+
+第二版的镜头长短在 `opening/open3.py` 的 `SEG`，台词在 `T3`。声音跟着 `SEG` 自动走，改了长短不用再改声音。先看图再渲染：`python3 opening/open3.py sheet 图.jpg 帧号 帧号 …`。为什么这样剪见 [`opening-hook.md`](../../.claude/skills/gameplay-recording-edit/references/opening-hook.md)。
 
 成片在 `episode-01/project/res/`。4 核电脑上，实况版的 `base` 约 4 分钟，每种语言再加 3 分钟。
 
@@ -118,7 +122,8 @@ python3 episode-01/project/commentary/strip.py look 1400:1500:10
 | `commentary/films.py` | 朋友那边三段画面的机位 |
 | `opening/open1.py`、`open2.py` | 片头的前半（提问、山洞、丛林、村庄）和后半（沙发、比较、标题） |
 | `opening/subs.py`、`snd1.py`、`snd2.py` | 片头前半的字幕，前后两半的声音 |
-| `opening/host.py`、`sofa_shots.py`、`title_shots.py`、`clip3_shots.py`、`j5.py` | 生成片头各镜头的机位和人物动作 |
+| `opening/open3.py`、`snd3.py`、`make3.sh` | 片头英文第二版：画面和台词、声音、一条命令出片 |
+| `opening/host.py`、`sofa_shots.py`、`title_shots.py`、`title2_shots.py`、`clip3_shots.py`、`j5.py` | 生成片头各镜头的机位和人物动作 |
 | `opening/data/greeting.json` | 沙发上打招呼时两个人的走位和动作 |
 | `shots/` | 每个镜头的机位 `.key`、人物动作 `.pup`、拍摄命令 `cmd_*.txt` |
 | `replay/` | 读 Flashback 回放：动作、方块、把场景还原成能进的存档 |

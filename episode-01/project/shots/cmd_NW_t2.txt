@@ -1,0 +1,7 @@
+rd	12
+pack	ComplementaryUnbound_r5.10.1.zip
+pup	tR2	0
+shot	pre_tR2	84.600	48.750	-49.850	123.499	-0.000	52	40	6000
+pup	tR2
+path	tR2	30	100	4	52	6000
+quit
