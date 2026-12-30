@@ -13,6 +13,7 @@ mob/irongolem/damage1 mob/irongolem/damage2 mob/irongolem/death mob/irongolem/hi
 mob/irongolem/walk1 mob/irongolem/walk2 mob/irongolem/walk3 mob/irongolem/walk4 mob/sheep/say1 mob/sheep/say2 mob/villager/hit1 mob/villager/hit2 mob/villager/no1
 note/banjo note/bass note/bd note/bell note/bit note/didgeridoo note/flute note/harp note/harp2 note/hat note/icechime note/iron_xylophone note/pling note/snare note/xylobone
 random/bow random/break random/burp random/click random/click_stereo random/door_open random/eat1 random/eat2 random/eat3 random/glass1 random/glass2 random/glass3 random/levelup random/orb random/pop random/wood_click
+ambient/cave/cave13 block/lantern/break1 item/spyglass/stop item/spyglass/use mob/spider/say1 mob/spider/say3 mob/villager/idle1 mob/villager/idle2 mob/villager/idle3 mob/villager/no2 mob/villager/no3 mob/villager/haggle1 ui/cartography_table/drawmap1 ui/toast/challenge_complete ui/toast/in ui/toast/out
 step/cloth1 step/cloth2 step/stone1 step/stone2 step/stone3 step/stone4 step/wood1 step/grass1 step/grass2 step/grass3 step/grass4'''.split()
 def get(u,p):
     if not os.path.exists(p):
@@ -24,6 +25,8 @@ def assets():
     with cf.ThreadPoolExecutor(6) as P:list(P.map(lambda k:get(url(f'minecraft/sounds/{k}.ogg'),D+'opening/snd/'+k.replace('/','_')+'.ogg'),SOUNDS))
     z=zipfile.ZipFile(get(V['downloads']['client']['url'],C+'client.jar'));T='assets/minecraft/textures/';os.makedirs(D+'opening/tex',exist_ok=True)
     for a,b in [('font/ascii','ascii'),('entity/player/wide/steve','steve')]+[(f'block/destroy_stage_{i}',f'crack{i}') for i in range(10)]:open(D+f'opening/tex/{b}.png','wb').write(z.read(T+a+'.png'))
+    os.makedirs(D+'commentary_v2/tex',exist_ok=True)                                     # the cards of the commentary film: map, clock, loading screen, pop-up
+    for a in ['map/map_background','map/decorations/plains_village','gui/sprites/toast/advancement','block/dirt','item/saddle']+[f'item/clock_{i:02d}' for i in range(64)]:open(D+f'commentary_v2/tex/{a.split("/")[-1]}.png','wb').write(z.read(T+a+'.png'))
     u=zipfile.ZipFile(get(url('minecraft/font/unifont.zip'),C+'unifont.zip'));U={}
     for l in u.read([n for n in u.namelist() if n.endswith('.hex')][0]).decode().split():
         a,b=l.split(':');a=int(a,16)

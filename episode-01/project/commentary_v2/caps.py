@@ -2,7 +2,7 @@
 import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from comp import *;import subs as SB
 spr,glyph=SB.spr,SB.glyph;WHITE=(250,250,250);GAP=0
-WT={'Dig. Dig. Dig.':[A('dig1')+.3+.45*k for k in range(3)],'Table. Table. Table.':[A('dig2')+v for v in(.2,.75,1.3)],'Bed. Fire. Meat.':[A(n)+.05 for n in('lookB','lookF','lookM')]}      # on the action
+WT={'Table. Table. Table.':[A('dig3')+v for v in(.2,.75,1.3)],'Bed. Fire. Meat.':[A(n)+.05 for n in('lookB','lookF','lookM')]}      # on the action
 def parse(m):
     t='';k=[];b=0
     for c in m:
@@ -30,10 +30,11 @@ def wrap(t,s,W0):
     j=best[1];return [(0,j),(j+1,len(t))]
 YC,XL,XR=900,204,1690                                                                   # one small line, as big as the game's own chat, beside the head of whoever speaks, above hearts and chat ; nothing behind it
 def layout(L):
-    w,a,b,m,_=L;yell=m[0]=='*';m=m.lstrip('*');t,k=parse(m);s=3 if yell else 2;LH=17*s
-    R=wrap(t,s,1010);ws=[sum(adv(c,s) for c in t[p:q]) for p,q in R];bw=max(ws);bh=LH*len(R);x0=XL if w=='me' else XR-bw;y0=YC+LH/2-bh;o=[]
+    w,a,b,m,_=L;yell=m[0]=='*';m=m.lstrip('*');t,k=parse(m);mid=w=='na' or w[0] in ALONE.get(ME[seg(T_(a))][0],'');s=3 if yell or mid else 2;LH=17*s      # whoever is in the picture has no head in the corner: the line stands in the middle
+    if yell and mid:s=6;LH=17*s
+    R=wrap(t,s,1500 if mid else 1010);ws=[sum(adv(c,s) for c in t[p:q]) for p,q in R];bw=max(ws);bh=LH*len(R);x0=W/2-bw/2 if mid else XL if w=='me' else XR-bw;y0=(128 if w=='na' else 930)+LH/2-bh if mid else YC+LH/2-bh;o=[]
     for r,((p,q),lw) in enumerate(zip(R,ws)):
-        x=x0 if w=='me' else x0+bw-lw
+        x=x0+(bw-lw)/2 if mid else x0 if w=='me' else x0+bw-lw
         for j in range(p,q):
             c=t[j];d=adv(c,s);o.append((c,x+d/2,y0+LH*(r+.5),k[j],j));x+=d
     return dict(t=t,o=o,s=s,box=(x0,y0,bw,bh),yell=yell)
@@ -53,7 +54,7 @@ def caption(I,i):
         w,a,b,_,_=L;A,B=T_(a),T_(b)
         nxt=[T_(q[1]) for q in LINES if q[1]>a];E=min(B+7,(nxt[0]-3) if nxt else 10**9)
         if not A-1<=i<E+4:continue
-        col=(AMB if w=='me' else TEAL) if not D['yell'] else (255,196,60);s=D['s'];al=1-clamp((i-E)/4);u=units(D['t'])
+        col=(AMB if w=='me' else TEAL if w=='fr' else (232,226,196)) if not D['yell'] else (255,196,60);s=D['s'];al=1-clamp((i-E)/4);u=units(D['t'])
         for c,x,y,k,j in D['o']:
             t=T_(TT[j])
             if c==' ' or i<t:continue
@@ -65,7 +66,7 @@ def bossc(I,i):
     a,b=T_(A('boss')),T_(Z('boss'))
     if not a<=i<b:return I
     I=I.copy();x=1372;al=1-clamp((i-(b-4))/4)
-    for t,y,s,c,k in(('IRON GOLEM',300,6,(238,232,222),3),('Village guard. Age: unknown.',438,3,(200,205,212),24),('Has done nothing wrong.',478,3,AMB,34)):
+    for t,y,s,c,k in(('IRON GOLEM',300,6,(238,232,222),2),('Village guard. Age: unknown.',438,3,(200,205,212),14),('Has done nothing wrong.',478,3,AMB,34)):
         q=pop(i,a+k,7,.9)
         if q>0:I=ov.put(I,flat(t,s,c),x,y,q,0,al)
     k=pop(i,a+9,6,.3)

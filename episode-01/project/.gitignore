@@ -14,6 +14,8 @@
 /commentary_v2/out/
 /commentary_v2/F_*/
 /commentary_v2/A[FM]*/
+/commentary_v2/[ONCG][0-9]/
+/commentary_v2/tex/
 /commentary_v2/*.wav
 /commentary_v2/*.jpg
 /opening/snd/

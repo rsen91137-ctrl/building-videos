@@ -1,0 +1,19 @@
+rd	12
+pack	ComplementaryUnbound_r5.10.1.zip
+pup	N1	0
+shot	pre_N1	83.9500	49.3500	-50.5500	163.7708	5.5000	40	40	6000
+pup	N1
+path	N1	30	125	4	40	6000
+pup	C1	0
+shot	pre_C1	84.1500	49.2500	-49.7000	158.3888	27.0000	50	40	6000
+pup	C1
+path	C1	30	165	4	50	6000
+pup	off
+shot	bath	51.9	40.9	50.6	-128	8	60	60	6000
+pack	off
+rd	4
+pup	G1	0
+shot	pre_G1	60.5	201.42	-60.5	0	0	33	10	6000
+pup	G1
+path	G1	30	100	2	33	6000
+quit

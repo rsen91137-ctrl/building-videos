@@ -3,9 +3,9 @@ pack	off
 pup	AM2	0
 shot	pre_AM2	60.5	201.17	-60.5	0	0	45	8	6000
 pup	AM2
-path	AM2	30	7530	2	45	6000
+path	AM2	30	6830	2	45	6000
 pup	AF2	0
 shot	pre_AF2	60.5	201.17	-60.5	0	0	45	8	6000
 pup	AF2
-path	AF2	30	7530	2	45	6000
+path	AF2	30	6830	2	45	6000
 quit

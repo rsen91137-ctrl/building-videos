@@ -16,16 +16,17 @@ def gain(y,want=-28,most=12):
     """the recording is loud when something is hit and nearly silent on a walk: brought together, clip by clip"""
     w=int(.05*R);e=np.sqrt((y[:max(w,len(y)//w*w)].reshape(-1,w,2)**2).mean((1,2)));return 10**(min(most,max(0,want-20*np.log10(np.percentile(e,94)+1e-6)))/20)
 # ---- recording: louder where it is the only thing to hear, quiet under the quick mining
-VOL={'dig1':.8,'dig2':.7,'dig3':.7,'dig4':.6,'dig5':.6,'wall':.8,'recess':.7,'coal2':.7,'coal1':.8,'dark':.9,'mouth':.9,'ride':1.15,'fight':1.1,'again':1.1,'fire':1.1}
+VOL={'dig1':.8,'dig3':.7,'wall':.8,'recess':.7,'coal2':.9,'coal1':.8,'mouth':.9,'ride':1.15,'fight':1.1,'again':1.1,'fire':1.1}
+EARLY=.10                                                                             # a new clip is heard a moment before it is seen: that joins plain cuts better than any effect
 for n,a,b,K in ME:                                                                    # stretch by stretch, exactly where its pictures are
-    if n in('caught','spear','boss','horse0','stun','lookB','lookF','gape'):continue
+    if K[0][1]==K[1][1] or n in INS or n=='spear':continue
     i0,i1=first(a),first(b);v=VOL.get(n,1.)
     if n=='dead':x=raww[int(K[0][1]*R):int((K[0][1]+b-a)*R)].copy();Q=[(i0,x)]
     else:
-        F=[int(fpos(i)) for i in range(i0,i1)];c=[0]+[k for k in range(1,len(F)) if F[k]!=F[k-1]+1]+[len(F)];Q=[(i0+k,raww[int(PTS[F[k]]*R):int(PTS[F[k]]*R)+int((m-k)/FPS*R)+500].copy()) for k,m in zip(c,c[1:])]
+        e=EARLY if n not in('wood1','fight','again','back','ride','splat','home','out') else 0;x0=PTS[int(fpos(i0))]-e;Q=[(i0-e*FPS,raww[int(x0*R):int((x0+e+(i1-i0)/FPS)*R)+500].copy())]
     g=gain(np.concatenate([x for _,x in Q])) if v>=.6 else 1.
     for f,y in Q:
-        m=min(500,len(y)//4)
+        m=min(2400,len(y)//4)
         if m<10:continue
         y[:m]*=np.linspace(0,1,m)[:,None];y[-m:]*=np.linspace(1,0,m)[:,None];add(y,f/FPS,v*g,bus=GA)
 rg=np.random.default_rng(5)
@@ -77,65 +78,104 @@ def chord(t,ns,v=1.):
 def ouch(t):                                                                          # wah wah waaah
     for j,s in enumerate((6,5,4)):note('didgeridoo',t+.25*j,s,.26);note('bass',t+.25*j,s,.36)
 CH=((6,10,13,18),(11,15,18,23));DA=((3,6,10,15),(1,5,8,13))
-# ---- scene by scene
-walk(0.,A('wood3')+1.85,(6,9,4,1),.72);walk(A('wood4'),Z('walk')-.02,(6,1,3,1),.72,drum=1)
-note('didgeridoo',A('boss'),1,.34);[note('bass',A('boss')+t,1,.5) for t in(0,.5,1.,1.5)];[note('bd',A('boss')+t,12,.6) for t in(0,.5,1.,1.5)]
+def lift(a,z,v=1.):                                                                   # music for a lift, while somebody falls
+    t=a;k=0
+    while t<z-.02:
+        c=((6,10,13,17),(3,6,10,13),(8,11,15,18),(1,5,8,11))[(k//8)%4]
+        if k%8 in(0,3,6):note('bass',t,c[0],.36*v)
+        if k%8 in(0,3,5):[note('harp',t,n+(12 if n<6 else 0),.10*v) for n in c[1:]]
+        if k%16 in(0,2,3,6,8,11,12):note('flute',t,(18,17,18,22,20,18,15)[(0,2,3,6,8,11,12).index(k%16)],.15*v)
+        if k%2:note('hat',t,16,.05*v)
+        t+=.25;k+=1
+def pad(a,z,ch,v=1.,step=2.):                                                         # strings of a nature film, made of plain waves
+    t=a;k=0
+    while t<z-.3:
+        d=min(step+.9,z-t+.35);n=int(d*R);u=np.arange(n)/R;e=np.minimum(1,u/.55)*np.clip((d-u)/.8,0,1);y=np.zeros((n,2))
+        for j,m in enumerate(ch[k%len(ch)]):
+            for c,q in((0,.997),(1,1.003)):f=185.*2**((m-6)/12)/2*q;y[:,c]+=sum(np.sin(2*np.pi*f*h*u*(1+.0006*np.sin(2*np.pi*5.1*u+j))+j*h)/h**1.7 for h in range(1,6))
+        add((y*e[:,None]*.05*v).astype('f4'),t,1.,bus=MU);t+=step;k+=1
+CH=((6,10,13,18),(11,15,18,23));DA=((3,6,10,15),(1,5,8,13))
+hum=lambda t,k=1,p=1.,g=.8:add(mc(f'mob/villager/idle{k}',p),t,g)
+# ---- scene by scene. Music stops where a joke needs the silence, and never plays just because it can
+walk(0.,Z('wood4')-.02,(6,9,4,1),.72)
+walk(A('table'),Z('walk')-.02,(6,1,3,1),.72,drum=1)
+note('didgeridoo',A('boss'),1,.34);[note('bass',A('boss')+t,1,.5) for t in(0,.5,1.,1.5,2.)];[note('bd',A('boss')+t,12,.6) for t in(0,.5,1.,1.5,2.)]
 walk(A('fight'),A('spear')-.25,(1,4,6,9),.62,drum=1)
 ouch(A('dead')+1.95)
-walk(A('again')+1.5,A('horse0')-.05,(6,1),.6,drum=1)
-gallop(A('horse')+.0,at('ride',59.0)-.1,.85)
-tone(330,1500,1.15,.09,at('ride',59.0),.75);tone(1500,1420,1.3,.045,at('ride',60.15),1.,.02);tone(1450,190,Z('ride')-at('ride',61.8),.09,at('ride',61.8),1.5,.012)
+walk(A('again')+1.5,A('horse1')-.05,(6,1),.6,drum=1)
+gallop(A('horse')+.0,Z('horse')-.6,.85);chord(A('flip')+2.4,(6,10,13,18),.8);gallop(A('horse2'),at('ride',59.0)-.1,.85)
+lift(at('ride',59.05),at('ride',62.0),1.25)
 ouch(A('splat')+.4)
-walk(A('back')+.5,at('log',78.4),(4,1,6,1),.55)
-arp(A('trav1'),A('trav3'),((6,10,13,18),(4,8,11,16),(1,5,8,13),(6,10,13,18)),.8,'harp');walk(A('trav1'),A('trav3'),(6,4,1,6),.45)
-arp(A('trav3'),Z('trav3'),CH,.9);walk(A('trav4'),Z('trav5')-1.6,(6,9),.4)
-chord(A('found')+.5,(6,10,13,18),.9)
-walk(A('mouth'),A('deep')-.05,(6,9,4,1),.62,drum=1)
-for j,(t,n) in enumerate(((.3,1),(1.3,4),(2.3,3),(3.2,0))):note('harp',A('deep')+t,n+6,.20);note('bass',A('deep')+t,n,.35)
-for t in np.arange(A('dark')+.25,A('dark')+4.2,1.):note('bass',t,1 if int(t)%2 else 0,.34);note('xylobone',t+.5,13,.08)
+walk(A('back')+.5,Z('log0')+.1,(4,1,6,1),.55)
+arp(A('trav1'),Z('trav2'),((6,10,13,18),(4,8,11,16),(1,5,8,13)),.8,'harp');walk(A('trav1'),Z('trav2'),(6,4,1,6),.45)
+tip(A('map')+.1,A('map')+1.4,.8);tip(A('map')+1.5,Z('map')-.9,1.15)
+arp(A('trav4'),A('trav5')+1.45,CH,.95)
+chord(A('found')+.8,(6,10,13,18),.9)
+walk(A('mouth'),Z('mouth')-.1,(6,9),.62,drum=1)
+for j,(t,n) in enumerate(((.2,1),(1.1,4))):note('harp',A('deep')+t,n+6,.20);note('bass',A('deep')+t,n,.35)
 arp(at('fire',153.3),Z('fire'),CH,1.05,'harp')
-walk(A('dig1'),A('dig2'),(6,9),.62,drum=1);walk(A('dig2'),A('room1')-.02,(6,9,4,1),.80,drum=2,dens=2)
-arp(A('room1'),Z('room1')-1.4,CH,1.);walk(A('dig4'),A('room2')-.02,(6,9,4,1),.80,drum=2,dens=2)
-arp(A('room2'),A('room2')+2.4,CH,1.);walk(A('wall'),A('view')-.02,(6,4,9,1),.72,drum=1)
-arp(A('view'),Z('view'),((6,10,13,18),(4,8,11,16)),1.1,'harp');walk(A('tree'),A('door')-.02,(6,1),.6,drum=1)
-chord(at('door',350.5)+.05,(6,10,13,18),.8);walk(at('door',350.5)+.75,A('plank'),(6,4),.45)
-walk(A('plank'),at('plank',378.9),(6,9),.6)
-walk(A('recess'),A('kit1')-.02,(6,9,4,1),.75,drum=2,dens=2);walk(A('kit1'),A('coal1')-.02,(6,11),.7,drum=1)
-walk(A('coal1'),A('coal2'),(4,1),.5);walk(A('coal2'),A('dusk')-.02,(6,9,4,1),.78,drum=2)
-note('didgeridoo',A('dusk')+.5,1,.24);note('bass',A('dusk')+.5,1,.45);tip(A('dusk')+2.,Z('dusk')-.3,.5)
-walk(A('kit3'),A('stun')-.02,(6,11),.7,drum=1);arp(A('stun')+.2,A('stun')+2.,((6,10,13,18),(11,15,18,22)),1.05)
-for j,t in enumerate((2.5,3.4,4.6)):note('bell',A('stun')+t,(18,17,13)[j],.14)
-tip(A('out')+.25,A('sheep')-.1,.95)
-tip(A('sheep2')+2.,A('sheep2')+3.5,.7)
-walk(A('home'),A('nobed')+.1,(4,1,6,1),.6)
-tip(A('vill'),Z('steal')-.1,.95)
-arp(A('home2'),A('eat'),CH,1.,'harp');walk(A('eat'),A('bed'),(6,9),.55,drum=1);[note('snare',A('bed')-.02+1.05+.0625*j,12,.05+.02*j) for j in range(8)]
-for n,s in(('lookB',1),('lookF',3),('lookM',6)):
-    for d in(0,4,7,12):note('pling',A(n),s+d+6,.14)
-    note('bass',A(n),s,.5);note('bd',A(n),12,.55)
+walk(A('dig1'),Z('dig1')-.02,(6,9),.62,drum=1);[note('xylobone',A('load')+.25*k,13 if k%2 else 18,.13) for k in range(9)];[note('bell',A('load')+2.2+.08*k,18+5*k,.16) for k in range(2)]
+walk(A('dig3'),A('room1')-.02,(6,9,4,1),.80,drum=2,dens=2)
+arp(A('room1'),Z('room1')-1.4,CH,1.)
+for j in range(6):                                                                    # one hit, one picture, higher every time ... and then nothing
+    t=A(f'b{j+1}');note('bd',t,12,.7);note('snare',t+.25,12,.14+.03*j);[note('pling',t,n+2*j,.11) for n in(6,10,13)];note('bass',t,(6,8,10,11,13,15)[j],.5);note('bit',t+.25,18+j,.05);dig(t,.55,.9+.05*j)
+fxs('riser',A('room2')-1.2,.22,d=1.2)
+note('xylobone',A('room2')+1.15,6,.3)
+walk(A('wall'),Z('wall2')-.02,(6,4),.72,drum=1);arp(A('view'),Z('view'),((6,10,13,18),(4,8,11,16)),1.1,'harp');walk(A('tree'),A('door')-.02,(6,1),.6,drum=1)
+chord(at('door',350.5)+.05,(6,10,13,18),.8)
+walk(A('plank'),at('plank',378.1),(6,9),.6)
+walk(A('recess'),Z('kit2')-.02,(6,9,6,11),.75,drum=2,dens=2)
+walk(A('coal1'),Z('coal1')-.05,(4,1),.5)
+for k in range(18):note('hat',A('late')+.06+.125*k*(1-.012*k),(18,14)[k%2],.24)
+note('bell',A('late')+.25,18,.3);note('bell',A('late')+1.75,6,.34);note('bass',A('late')+1.75,1,.4)
+note('didgeridoo',A('dusk')+.75,1,.24);note('bass',A('dusk')+.75,1,.45);tip(A('dusk')+2.,Z('dusk')-.3,.5)
+walk(A('kit3'),A('stun')-.02,(6,11),.7,drum=1);arp(A('stun')+.2,Z('stun')-.05,((6,10,13,18),(11,15,18,22)),1.05)
+for j,t in enumerate((.1,.8,1.5)):note('bell',A('stun2')+t,(18,17,13)[j],.14)
+pad(A('out'),Z('sheep2')-.2,((6,13,18,22),(4,11,20,23),(9,13,16,25),(1,13,17,20)),.48)
+for k,(t,n) in enumerate(((.5,18),(1.5,20),(2.,22),(3.,25),(4.5,23),(5.,22),(6.,20),(7.5,18),(8.5,13),(9.5,18),(10.5,22),(11.5,25),(12.5,20),(14.,18))):note('flute',A('out')+t,n,.26)
+walk(A('home'),A('nobed')+.6,(4,1,6,1),.6)
+tip(A('vill'),Z('steal')-.1,.95);tip(A('own3')+.1,A('own3')+1.4,.55)
+walk(A('eat'),A('bed'),(6,9),.55,drum=1);[note('snare',A('bed')-.02+1.05+.0625*j,12,.05+.02*j) for j in range(8)]
+for n,k in(('lookB',1),('lookF',3),('lookM',6)):
+    for d in(0,4,7,12):note('pling',A(n),k+d+6,.14)
+    note('bass',A(n),k,.5);note('bd',A(n),12,.55)
 for t,n in((0,6),(.25,6),(.5,6),(.75,10),(1.25,8),(1.5,10),(1.75,13)):                # far too proud
     t+=A('look2')
     for d in(0,4,7):note('bit',t,n+d,.04);note('pling',t,n+d+12-(12 if n+d>12 else 0),.12)
     note('bass',t,n-(12 if n>=12 else 0),.42);note('snare',t,12,.18)
 HE=A('hero')
 for d,ns in((0,(6,10,13,18)),(.25,(8,13,17,20)),(.5,(11,15,18,23))):chord(HE+d,ns,1.1)
-note('bd',HE,12,.6);arp(HE+1.,HE+8.5,((6,10,13,18),(11,15,18,23),(3,6,10,15),(1,5,8,13)),1.6,'harp')
-note('bass',HE+8.7,1,.5);note('didgeridoo',HE+8.7,1,.2);chord(HE+10.,(6,10,13,18),.8)
+note('bd',HE,12,.6);arp(HE+1.,Z('hero')-.02,((6,10,13,18),(11,15,18,23)),1.6,'harp')
+NO=A('noo');[note('snare',NO+1.02+.125*k,12,.08+.03*k) for k in range(7)];[note('didgeridoo',NO+1.95,n,.34) for n in(1,6)];[note('bass',NO+1.95+.5*k,(6,5,4)[k],.6) for k in range(3)];fxs('impact',NO+1.95,.9);fxs('rumble',NO+1.95,.5,d=1.7)
+arp(A('hero2')+.1,A('hero2')+2.2,((3,6,10,15),),1.2,'harp')
+for k,(t,n) in enumerate(((.1,18),(.6,13),(1.1,18),(1.6,22),(2.1,20),(2.6,15),(3.1,18))):note('bell',A('couch')+t,n,.17);note('harp',A('couch')+t,(6,10,13,10)[k%4],.14)       # a lullaby
 # ================= effects: only where something happens
 SP=A('spear');fxs('impact',SP+.2,.9);add(mc('item/spear/hit1') if os.path.exists(S+'opening/snd/item_spear_hit1.ogg') else mc('entity/player/attack/strong1'),SP+.2,.9);add(mc('damage/hit1',.9),SP+.2,.8);add(mc('damage/fallbig',.95),SP+.55,.5)
 scratch(A('caught')+.05,.5);add(mc('random/click',1.6),A('caught')+.1,.45)
 add(mc('random/click'),Z('dead')-.12,.7);[add(mc('note/hat',.8+.12*k),Z('dead')-.12+k/30,.15) for k in range(6)];add(mc('random/pop',1.1),A('again')+.02,.45)
 [add(mc('note/hat',.8+.12*k),A('back')-.12+k/30,.15) for k in range(6)];add(mc('random/pop',1.1),A('back')+.02,.45)
+t=at('ride',62.05);add(mc('ui/toast/in'),t-.05,.5);add(mc('ui/toast/challenge_complete')[:int((A('splat')-t-.1)*R)],t+.05,.42)          # the fanfare does not get to its end
 fxs('thud',A('boss'),.7);fxs('impact',A('boss')+.02,.35)
 fxs('whoosh',at('ride',59.0),.7,d=.7,peak=.35);fxs('rumble',at('ride',60.2),.35,d=2.2)
 fxs('impact',A('splat'),1.);add(mc('damage/fallbig',.85),A('splat'),1.1);fxs('thud',A('splat')+.02,.9)
-# the cuts that skip time: a page, a photo pulled out, glass, a blade, blocks
+# scenes of their own
 import comp
-def level(x,to):k=R//10;return np.clip(x*10**(to/20)/max(np.sqrt((x[i:i+k]**2).mean()) for i in range(0,max(1,len(x)-k),k//4)),-.8,.8)      # the three page sounds differ by 12 dB
-for c,k in [(c,k) for _,c,k in comp.EDGE if k and k!='soft']+[(c,k) for c,_,k in comp.JUMP if k!='soft']:
+for n in('own1','own2','own3','couch'):hum(A(n)+comp.HEARD[n][0]/30-.03,{'own1':1,'own2':2,'own3':3,'couch':2}[n],{'own2':.92,'couch':.86}.get(n,1.),1.0)
+t=A('own2')+27/30                                                                     # frame 27: the beam is gone
+fxs('rumble',t,.6,d=1.5);[add(mc(f"dig/{('wood','stone')[k%2]}{rg.integers(1,4)}",rg.uniform(.6,.95)),t+.12+.055*k+.02*rg.random(),.75*(1-k/30),pan=rg.uniform(-.3,.3)) for k in range(22)];[fxs('thud',t+v,.5) for v in(.35,.55,.8,1.15)];add(mc('dig/wood2',.7),t+1.9,.5);add(mc('dig/wood1',.8),t+2.05,.3)
+t=A('map');add(mc('ui/cartography_table/drawmap1'),t-.02,.8);fxs('whoosh',t,.2,d=.35)
+t=A('map')+42/30;add(mc('random/pop',.8),t,.5)
+t=A('eyes');add(mc('ambient/cave/cave13')[:int(4.6*R)],t,.30);[add(mc('random/click',2.),t+v,.14) for v in(.1,.8,2.27)];add(mc('mob/spider/say1'),t+2.5,.75,pan=.4);add(mc('mob/spider/say3',1.15),t+4.2,.55,pan=.4)
+add(mc('random/orb',1.4),A('load')+2.2,.2)
+t=A('flip')+1.85;fxs('whoosh',t+.1,.6,d=.4,peak=.5);fxs('thud',t+.28,.6);add(mc('mob/horse/angry1'),t+.32,.5)
+t=A('photo');add(mc('random/click',1.5),t,.6);add(mc('random/click',1.1),t+.07,.5);fxs('whoosh',t+.12,.45,d=.4,peak=.5);fxs('thud',t+.33,.35)
+t=A('quite');add(mc('item/spyglass/use'),t+.02,1.);add(mc('item/spyglass/stop'),t+1.0,1.)
+t=A('own3')+(65-INS['own3'][1])/30;add(mc('random/pop',.7),t,.8);add(mc('dig/cloth1',.9),t,.9);fxs('thud',t+.16,.8);add(mc('dig/grass1') if os.path.exists(S+'opening/snd/dig_grass1.ogg') else mc('step/grass2'),t+.17,1.4);[add(mc(f'step/grass{rg.integers(1,5)}'),t+1.1+.17*k,2.2*(1-k/9),pan=.1*k) for k in range(7)]
+# the five effects: a blade, blocks, a photo pulled away, my picture breaking (the fade is silent)
+def level(x,to):k=R//10;return np.clip(x*10**(to/20)/max(np.sqrt((x[i:i+k]**2).mean()) for i in range(0,max(1,len(x)-k),k//4)),-.8,.8)
+for c,k in [(c,k) for _,c,k in comp.EDGE if k]+comp.WHOLE:
     t=c/FPS;q=lambda n:n+str(rg.integers(1,4));pan=-.35*(1-share(c))
-    if k[:4]=='page':add(level(mc(q('item/book/open_flip'),.9),-18),t-.2,1.,pan=pan);fxs('whoosh',t-.02,.16,d=.42,peak=.4,right=k=='pageR')
-    elif k[:4]=='pull':fxs('switch',t-.14,.3);fxs('whoosh',t-.02,.42,d=.42,peak=.5,right=k=='pullR')
+    if k[:4]=='pull':fxs('switch',t-.14,.3);fxs('whoosh',t-.02,.42,d=.42,peak=.5,right=k=='pullR')
     elif k=='shatter':
         for j in range(3):add(mc(q('dig/stone'),1.-.08*j),t-.22+.066*j,.5+.12*j,pan=pan)
         add(mc(q('random/glass'),.82),t-.02,.62,pan=pan);fxs('thud',t-.02,.35)
@@ -143,10 +183,10 @@ for c,k in [(c,k) for _,c,k in comp.EDGE if k and k!='soft']+[(c,k) for c,_,k in
     elif k=='build':
         for j in range(7):add(mc(q('dig/stone'),1.1+.04*j),t-.14+.066*j,.26,pan=pan)
 add(mc('fire/ignite'),at('fire',153.15),.5)
-for i,(T,s,n) in enumerate(SHARE[1:]):fxs('whoosh',T+.05,.22,d=.34,right=bool(i%2));fxs('thud',T+n/30*.85,.16)
+for i,(T,s,n) in enumerate([q for q in SHARE if q[2]]):fxs('whoosh',T+.05,.22,d=.34,right=bool(i%2));fxs('thud',T+n/30*.85,.16)
 # steps, wherever the recording walks (its own are too faint to hear)
-WALKS={'wood1':('grass',.30),'wood2':('grass',.30),'wood3':('grass',.29),'walk':('grass',.29),'back':('grass',.30),'back2':('grass',.28),'trav1':('grass',.30),'trav2':('grass',.27),'trav3':('grass',.33),'trav4':('stone',.30),'trav5':('stone',.36),'found':('stone',.36),'deep':('stone',.36),'dark':('stone',.36),'fire':('stone',.36),'room1':('stone',.36),'room2':('stone',.36),
-'view':('grass',.36),'tree':('grass',.32),'tree2':('grass',.4),'door2':('stone',.36),'coal1':('grass',.30),'dusk':('grass',.30),'out':('grass',.33),'sheep':('grass',.33),'sheep2':('grass',.33),'home':('stone',.36),'nobed':('stone',.36),'vill':('grass',.30),'steal':('grass',.32),'home2':('stone',.36),'ready':('stone',.36),'look2':('stone',.4)}
+WALKS={'wood1':('grass',.30),'wood3':('grass',.29),'walk':('grass',.29),'back':('grass',.30),'trav1':('grass',.30),'trav2':('grass',.27),'trav4':('stone',.30),'trav5':('stone',.36),'found':('stone',.36),'mouth':('stone',.36),'deep':('stone',.36),'fire':('stone',.36),'room1':('stone',.36),'room2':('stone',.36),
+'view':('grass',.36),'door2':('stone',.36),'coal1':('grass',.30),'dusk':('grass',.30),'out':('grass',.33),'out2':('grass',.33),'sheep':('grass',.33),'sheep2':('grass',.33),'home':('stone',.36),'nobed':('stone',.36),'vill':('grass',.30),'steal':('grass',.32),'look2':('stone',.4)}
 def moving(t):
     if MO is None:return True
     i=int(t*FPS);v=[abs(D_[min(int(fpos(j)),len(D_)-1)][:2]).sum() for j in range(max(0,i-4),min(i+5,int(ME[-1][2]*FPS)-1))];return np.median(v)>2.2
@@ -155,9 +195,8 @@ for n,(k,d) in WALKS.items():
     while t<Z(n)-.08:
         if moving(t):add(mc(f'step/{k}{rg.integers(1,5)}',rg.uniform(.92,1.08)),t,(2.4 if k=='grass' else .30)*rg.uniform(.75,1.1),pan=-.12 if j%2 else .12)
         t+=d*rg.uniform(.94,1.06);j+=1
-fxs('riser',Z('gape')-1.1,.2,d=1.05);fxs('whoosh',Z('gape')-.55,.4,d=.9,peak=.6);fxs('impact',HE,.8)
+fxs('impact',HE,.6)
 add(mc('fire/fire')[:int(5*R)],HE+.2,.3)
-for t in(A('stun')+2.5,A('gape')+.6,A('gape')+1.4):fxs('switch',t,.28)
 for k,(t,_) in enumerate(DONE):add(mc('random/orb',.9+.06*k),t+.42,.26,pan=-.35);fxs('whoosh',t-.05,.12,d=.25)
 # friend's hands: soft placing sounds from his side, as loud as his share of the screen
 def busy(a,z,rate,k,g):
@@ -166,7 +205,7 @@ def busy(a,z,rate,k,g):
         s=1-share(int(t*30))
         if s>.05:add(mc(f'dig/{k[rg.integers(len(k))]}{rg.integers(1,4)}',rg.uniform(.85,1.05)),t,g*(.35+.65*s),pan=.45)
         t+=rg.exponential(1/rate)*.5+.5/rate
-for a,z,rate,k,g in((A('mouth')+.5,Z('mouth'),3.,('stone',),.24),(at('fire',155.),A('dig2'),3.,('stone',),.22),(A('dig2')+1.8,A('wall'),4.5,('wood',),.26),(A('kit1'),A('coal1'),4.,('cloth','wood'),.22),(A('chest')+.5,A('stun')+3.6,3.5,('cloth','wood'),.22),(A('cook'),A('nobed')+1.6,3.,('cloth','wood'),.22),(A('eat')+1.8,A('bed'),3.,('cloth','stone'),.20)):busy(a,z,rate,k,g)
+for a,z,rate,k,g in((at('fire',155.),Z('dig1'),3.,('stone',),.22),(A('dig3')+1.8,A('b1'),4.5,('wood',),.26),(A('kit1'),A('coal1'),4.,('cloth','wood'),.22),(A('chest')+.5,Z('stun'),3.5,('cloth','wood'),.22),(A('cook'),A('nobed')+1.6,3.,('cloth','wood'),.22),(A('eat')+1.8,A('bed'),3.,('cloth','stone'),.20)):busy(a,z,rate,k,g)
 import caps
 for t in caps.WT['Table. Table. Table.']:dig(t,.7,.85,.4,'wood');fxs('thud',t,.3)
 # ticks of the words, one voice per person
@@ -181,6 +220,7 @@ def wind(a,z,g):
     n=int((z-a)*R);y=np.fft.irfft(np.fft.rfft(rg.normal(size=n))*np.exp(-(np.fft.rfftfreq(n,1/R)/420.)**1.1)*(np.fft.rfftfreq(n,1/R)>70),n);y/=np.sqrt((y**2).mean());t=np.arange(n)/R
     y*=(.65+.35*np.sin(2*np.pi*t/3.1+.6))*np.clip(t/.5,0,1)*np.clip((z-a-t)/.35,0,1);y=y.astype("f4");add(np.stack([y,np.roll(y,900)],1),a,g)
 wind(A('caught')+.4,Z('dead')+.1,.011)
+for n,g in(('own1',.008),('own2',.008),('own3',.009),('eyes',.006),('quite',.004),('stun2',.004),('noo',.005),('couch',.004)):wind(A(n)-.05,Z(n)+.05,g)
 # ================= mix
 n=int(END/30*R)
 x=(M*.60+GA*2.3+MU*.80)[:n]

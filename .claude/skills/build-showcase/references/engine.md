@@ -77,8 +77,12 @@ toolkit/tools/start.sh 960 540      # 约 30 秒，看到 ready 就能发命令
 - `skin 编号 皮肤.png wide|slim`：先登记皮肤，路径从 `shots/` 算起
 - `帧 编号 x y z 身体朝向 头朝向 俯仰 蹲 挥手 受伤 走路 用手臂角度 右臂xyz 左臂xyz 歪头 皮肤编号 部位 手持物`：`y` 是**脚**的高度；挥手 −1 是不挥，0–1 是进度；手臂是弧度，用 `ang(方向)` 换算
 - `帧 m 编号 villager|iron_golem …`：村民、铁傀儡；`c` 方块裂纹，`b` 打碎，`s` 放方块，`p` 粒子
+- 村民写成 `villager:职业:群系:sleep` 就是躺着睡觉，可以每帧切换
+- `帧 k 编号 x y z 方块|@x,y,z`：一块悬空的方块，位置随便给，每帧写一行，哪一帧没写它就消失。`@` 是照抄那个坐标现在的方块。房子塌掉就是这样做的：同一帧把原来的方块换成 `air`，再让悬空的那些按重力往下掉（`episode-01/project/inserts/owner.py` 的 `fall()`）
 
-`episode-01/project` 里有三种现成的用法：角落里说话的两个人（`commentary/perf.py`）、沙发上打招呼（`opening/act.py`）、把 Flashback 回放换成第三人称（`opening/clip3_shots.py`）。
+需要一栋可以拆的村庄房子时，不要动朋友的存档：复制一个空世界，用 `cmd place structure minecraft:village_plains x y z` 生成一整座村庄，再在 `.pup` 里改方块。开拍前 `cmd kill @e[type=!player]`，不然真的村民会走进画面。
+
+`episode-01/project` 里有四种现成的用法：角落里说话的两个人（`commentary/perf.py`）、沙发上打招呼（`opening/act.py`）、把 Flashback 回放换成第三人称（`opening/clip3_shots.py`）、小短剧（`inserts/owner.py`、`inserts/me.py`）。
 
 ## 4. 五种引擎特效
 

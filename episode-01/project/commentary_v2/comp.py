@@ -1,6 +1,6 @@
 # picture without captions: my recording as it was played (hotbar, hearts, map; never moved, never enlarged), the friend's films, the moving line, the two people in the corners
 import sys,os,json,subprocess;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from src import *;from pace import *;import ov,trans,hud;from functools import lru_cache
+from src import *;import json,ov,trans,hud,cards;from functools import lru_cache
 W,H=1920,1080;clamp,sm=fx.clamp,fx.smooth;SC,TOP=1/1.2,144;T_=lambda t:int(round(t*FPS))
 TAG={int(k):v for k,v in json.load(open(V+'data/tag.json')).items()};TEAL=(110,235,225);AMB=(255,178,84);RED=(255,62,50)
 def pop(i,t0,dur=6,over=1.):return 0. if i<t0 else fx.back(clamp((i-t0+1)/dur),1.70158*over)
@@ -48,34 +48,49 @@ def shot(x,mode):
     if u<.06:return pic(k,mode)
     return cv2.addWeighted(pic(k,mode),1-u,pic(k+1,mode),u,0)
 def splitx(i):return -60+share(i)*2040
-DAY=(1.04,1.06,1.10);CAVE=(1.42,1.05,1.12);HOME=(1.22,1.05,1.12);NIGHT=(1.75,1.08,1.16)
-def look(n):
-    if n in('out','sheep','sheep2','vill','steal','dusk'):return NIGHT
-    if n=='dark':return (1.95,1.02,1.05)
-    if n in('coal1','coal2'):return (1.55,1.05,1.12)
-    if n in('mouth','deep','fire','dig1','dig2','dig3','dig4','dig5','room1','room2','wall','door','plank','recess','copper'):return CAVE
-    return HOME if n in('kit1','kit2','kit3','chest','stun','home','cook','nobed','home2','ready','eat','bed','lookB','lookF','lookM','look2','gape') else DAY
 YY,XX=np.mgrid[0:H,0:W].astype('f4')
+DAY=(1.04,1.06,1.10);CAVE=(1.42,1.05,1.12);HOME=(1.22,1.05,1.12);NIGHT=(1.50,1.08,1.16)
+NIGHT_=('dusk','out','out2','sheep','sheep2','vill','steal');CAVE_=('mouth','deep','fire','dig1','dig3','room1','b1','b2','b3','b4','b5','b6','room2','wall','wall2','door','door2','plank','recess');HOME_=('kit1','kit2','kit3','chest','stun','stun2','home','cook','nobed','eat','bed','lookB','lookF','lookM','look2','gape')
+def look(n):
+    if n in('coal1','coal2'):return (1.55,1.05,1.12)
+    return NIGHT if n in NIGHT_ else CAVE if n in CAVE_ else HOME if n in HOME_ else DAY
 def mine(i,X,k=None):
     """my picture at film frame i, X = where the line is ; k = clip number (a cut that takes time also asks for the clip before or after).
     The whole width of the recording, 1:1.2, only a strip of sky is left out (16:10 -> 16:9). In the split screen its middle, crosshair and hotbar, stays in the middle of my side."""
-    k=seg(i) if k is None else k;n,a,b,K=ME[k];j=min(max(i,first(a)),first(b)-1);mode='caught' if n=='caught' else 'dead' if n in('spear','dead') else 'splat' if n=='splat' else ''
+    k=seg(i) if k is None else k;n,a,b,K=ME[k];j=min(max(i,first(a)),first(b)-1);d=j-first(a);mode='caught' if n=='caught' else 'dead' if n in('spear','dead') else 'splat' if n=='splat' else ''
+    if n in INS:return scene(n,d)
     if n=='dead' and j>=first(b)-6:mode='dead!'
-    o=None
-    for c,g,kind in JUMP:                                                             # time skipped inside a clip
-        if not first(a)<=c<first(b):continue
-        A_,B_=lambda:look_(shot(g,mode),n,j,a),lambda:look_(shot(fpos(max(j,c)),mode),n,max(j,c),a)
-        if kind=='soft':
-            if c<=j<c+5:o=cv2.addWeighted(look_(shot(g+j-c,mode),n,j,a),1-sm((j-c+1)/6),B_(),sm((j-c+1)/6),0)
-        else:
-            f,q,z,_=trans.KIND[kind]
-            if c-q<=j<c+z:w=min(W,int(X)+48);o=side(A_(),X);o[:,:w]=trans.run(kind,o[:,:w].copy(),side(B_(),X)[:,:w].copy(),j,c);return o
-    if o is None:o=look_(shot(fpos(j),mode),n,j,a)
-    if n=='boss':o=boss(o,i-T_(a))
-    if n=='caught':o=caught(o,j-T_(a),np.array([[SC,0,0],[0,SC,-TOP*SC]]))
-    if n in('stun','gape'):                                                               # stunned: my colours drain away
-        q=sm((i-T_(a)-8)/30);gr=cv2.cvtColor(cv2.cvtColor(o,cv2.COLOR_BGR2GRAY),cv2.COLOR_GRAY2BGR);o=cv2.addWeighted(o,1-q*.8,gr,q*.8,0)
+    o=look_(shot(fpos(j),mode),n,j,a)
+    o=calm(o,int(fpos(j)))
+    if n=='boss':o=boss(o,d)
+    if n=='caught':o=caught(o,d,np.array([[SC,0,0],[0,SC,-TOP*SC]]))
+    if n=='flip':o=cards.flipped(o,d-T_(1.85))
+    if n=='photo':o=cards.photo(o,d)
+    if n=='ride':o=cards.toast(o,j-T_(at('ride',62.05)),72)
+    if n=='gape':                                                                        # stunned: my colours drain away
+        q=sm((d-8)/22);gr=cv2.cvtColor(cv2.cvtColor(o,cv2.COLOR_BGR2GRAY),cv2.COLOR_GRAY2BGR);o=cv2.addWeighted(o,1-q*.8,gr,q*.8,0)
     return side(o,X)
+# --- scenes of their own
+HEARD={'own1':(56,108),'own2':(112,140),'own3':(98,140),'couch':(66,112)}                 # the man says something: when (frames of the clip). Nobody ever translates it
+def scene(n,d):
+    f,f0=INS[n]
+    if f in('eyes','load','late'):I=getattr(cards,f)(d)
+    elif f=='map':t=ME[[m[0] for m in ME].index(n)-1];I=cards.map_(d,look_(shot(fpos(first(t[2])-1),''),t[0],0,0))
+    else:
+        I=cv2.imread(V+f'{f}/{f0+d:05d}.jpg')
+        if I is None:raise FileNotFoundError((f,f0+d))
+        if I.shape[1]!=W:I=cv2.resize(I,(W,H))
+        if f in FG:I=fx.grade(I,*FG[f])
+        if f=='G1':m=(np.abs(I.astype('i4')-np.array((23,134,77))).max(2)<34)[...,None];I=np.where(m,np.array((72,214,40),'u1'),I)      # lime concrete -> the green of a green screen
+    if n in HEARD:
+        a,b=HEARD[n]
+        if a<=d<b:I=cards.heard(I,'Villager mumbles',al=min(1,(d-a+1)/3,(b-d)/6))
+    return I
+CALM=np.load(S+'work/calm.npz')                                                          # calm.py: the bare arm, held down where it would flicker
+def calm(o,f):
+    if str(f) not in CALM.files:return o
+    g=CALM[str(f)]
+    return o if g.min()>250 else (o*(cv2.resize(g,(W,H),interpolation=cv2.INTER_LINEAR).astype('f4')/255)[...,None]).astype('u1')
 def look_(I,n,j,a):
     """1080p, brighter where it was dark"""
     o=cv2.resize(I[TOP:],(W,H),interpolation=cv2.INTER_AREA);g=look(n)
@@ -113,25 +128,23 @@ def his(i,X):
     I=cv2.imread(p)
     vis=(min(W,max(0,X))+W)/2;cx=np.interp(f/30,*zip(*FOC[n]));w=W-max(0,X-48);z=1.0 if n[:3]=='F_H' else 1.04;L=max(0,X-48);x0=cx-(vis-L)/z;x0=min(max(x0,0),W-w/z);y0=(H-H/z)*(.62)
     M=np.array([[z,0,L-x0*z],[0,z,-y0*z]],'f4');o=cv2.warpAffine(I,M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE);return fx.grade(o,*FG[n])
-YY,XX=np.mgrid[0:H,0:W].astype('f4')
-# --- cuts. Where time is skipped: a page turns, the picture is pulled out, chopped, broken ... (trans.py). 'soft': a short cross fade, same place a moment later. The rest are plain cuts.
-CUT={('wood2','wood3'):'chop',('wood3','wood4'):'chop2',('wood4','table'):'page',('table','walk'):'soft',('again','horse0'):'soft',('horse0','horse1'):'soft',('horse1','horse'):'soft',
-('log','trav1'):'pageR',('trav1','trav2'):'pull',('trav2','trav3'):'page',('trav3','trav4'):'pullR',('trav4','trav5'):'fade',('mouth','deep'):'shatter',('dark','fire'):'fade',('fire','dig1'):'pageR',
-('dig1','dig2'):'shatter',('dig2','dig3'):'chop3',('dig3','room1'):'pull',('room1','dig4'):'shatter',('dig4','dig5'):'chop',('dig5','room2'):'page',('room2','wall'):'pullR',('wall','view'):'pageR',
-('tree','tree2'):'chop2',('tree2','door'):'page',('door2','plank'):'pull',('plank','recess'):'shatter',('copper','kit1'):'build',('kit1','kit2'):'soft',('coal1','coal2'):'shatter',('coal2','dusk'):'fade',
-('dusk','kit3'):'pageR',('kit3','chest'):'soft',('stun','out'):'pullR',('sheep','sheep2'):'page',('sheep2','home'):'fade',('home','cook'):'soft',('cook','nobed'):'pull',('nobed','vill'):'pageR',
-('steal','home2'):'shatter',('home2','ready'):'soft',('eat','bed'):'page',('lookM','look2'):'soft'}
+# --- cuts. Plain, all but five, and those five each once: a tree is chopped, a wall is built, a photo of the moment is pulled away, the night is over, my picture breaks. An effect that says nothing is left out.
+CUT={('tree','tree2'):'chop',('wall','wall2'):'build',('sheep2','home'):'fade'}
+WHOLE=[(first(A(n)),k) for n,k in(('out','pullR'),('hero','shatter'))]                     # the same for the whole picture, his side too
 EDGE=[(k,first(ME[k][1]),CUT.get((ME[k-1][0],ME[k][0]))) for k in range(1,len(ME))]
 def me(i,X):
     """my side with the cut that is under way"""
     for k,c,kind in EDGE:
-        if kind=='soft' and c-3<=i<c+4:u=sm((i-c+4)/8);return cv2.addWeighted(mine(i,X,k-1),1-u,mine(i,X,k),u,0)
-        if kind and kind!='soft':
+        if kind:
             f,q,z,_=trans.KIND[kind]
             if c-q<=i<c+z:w=min(W,int(X)+48);o=mine(i,X,k);o[:,:w]=trans.run(kind,mine(i,X,k-1)[:,:w].copy(),o[:,:w].copy(),i,c);return o
     return mine(i,X)
-YY,XX=np.mgrid[0:H,0:W].astype('f4')
 def panels(i):
+    for c,kind in WHOLE:
+        f,q,z,_=trans.KIND[kind]
+        if c-q<=i<c+z:return trans.run(kind,panels_(c-1 if i>=c else i),panels_(max(i,c)),i,c)
+    return panels_(i)
+def panels_(i):
     X=splitx(i);A=me(i,X) if X>-40 else None;B=his(i,X) if X<W+45 else None
     if B is None:return A
     if A is None:return B
@@ -148,8 +161,8 @@ def picture(i):
     for t in PIX:                                                                       # respawn: blocks
         d=i-T_(t)
         if -4<=d<6:n=(10,20,40,72,120,96,60,36,20,10)[d+4];I=cv2.resize(cv2.resize(I,(W//n+1,H//n+1),interpolation=cv2.INTER_AREA),(W,H),interpolation=cv2.INTER_NEAREST)
-    d=i-T_(Z('gape')-.05)
-    if i>T_(Z('gape'))-1 and 0<=d<14:I=flash(I,.22*(1-d/14)**2,(255,236,200))
+    if i>END-16:I=(I*max(0.,(END-1-i)/15)).astype('u1')
+    if A('out')<=i/FPS<Z('sheep'):I=cards.badge(I,i-T_(A('out')))
     return I
 # --- the two people
 @lru_cache(8)
@@ -174,6 +187,7 @@ def people(I,i):
     """small, in the corners: about a sixth of the picture's height"""
     t=i/FPS;SP,DE,AG,FL,RZ,SA,SZ=A('spear'),Z('dead'),A('again'),at('ride',59.0),Z('ride'),A('splat'),Z('splat');q=.62
     for w,n,cx in(('me','AM2',102),('fr','AF2',1808)):
+        if w[0] in ALONE.get(ME[seg(i)][0],''):continue
         P=person(n,min(i,END-1));v,hop=talk(w,i);s=.300+.025*v;y=H+4-hop*3*v;x=cx;deg=0;red=0;sy=1.;br=.70+.30*v
         if w=='me':
             if SP<=t<DE:                                                                 # speared: keeled over, still arguing
@@ -183,7 +197,7 @@ def people(I,i):
             elif SA<=t<SZ-.1:d=i-T_(SA);sy=.30+.10*np.exp(-d/3)*np.cos(d*1.2);red=.55;br=.95;s*=1.25
             elif SZ-.1<=t<SZ+.5:y+=(1-pop(i,T_(SZ-.05),8))*260
             if t<.4:y+=(1-pop(i,2,9))*260
-        else:y+=(1-pop(i,T_(A('wood2')+.45),9))*260
+        else:y+=(1-pop(i,T_(A('wood2')-.2),9))*260
         h,wd=P.shape[:2]
         if y-h*s*1.1>H:continue
         M=cv2.getRotationMatrix2D((wd/2,h*.62),deg,1.);D=np.array([[s,0,x-s*wd/2],[0,s*sy,y-s*sy*h],[0,0,1]]);M=(D@np.vstack([M,[0,0,1]]))[:2]

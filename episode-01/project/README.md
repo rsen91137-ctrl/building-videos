@@ -5,7 +5,7 @@
 | 片子 | 文件夹 | 长度 |
 |---|---|---|
 | 实况版「我 vs 朋友」，左右下角有两个人物说话 | `commentary/` | 97.5 秒 |
-| 实况版英文长版：原画面、原速，省时间的地方用转场跳过 | `commentary_v2/` | 4 分 11 秒 |
+| 实况版英文长版（第四版）：原画面、原速，默认直接切，加插入镜头 | `commentary_v2/`、`inserts/` | 3 分 48 秒 |
 | 片头「Where would you build your base?」 | `opening/` | 英文 36.4 秒，中文 37.7 秒 |
 
 成片不在仓库里，用下面的命令可以重新生成。
@@ -41,22 +41,48 @@ BLANK=1 episode-01/project/opening/make.sh zh    # 不带台词的版本
 
 ### 英文长版（`commentary_v2/`）
 
-剪辑点写成「原片第几秒到第几秒、几倍速」，都在 `script.py` 的 `CL`；台词在 `L_`，挂在片段上（片段开始后几秒，或者 `'@原片秒数'`），所以加长、缩短某一段不用挪别的台词。每句最后一个词是人物动作（`point`、`ask`、`proud`……，全部在 `perf.py` 的 `G`）。
+现在是第四版（3 分 48 秒）；第三版在 git 历史里。剪法和理由见 [`first-person-commentary.md`](../../.claude/skills/gameplay-recording-edit/references/first-person-commentary.md)。
+
+全部写在 `script.py`：
+
+- `CL` 是片段，一行一个：`(原片第几秒, 多长)` 照原速放，`('hold', …)` 定格，`('slow', …)` 慢动作，`('ins', 影片, 第几帧开始, 多长)` 是插入镜头。时长用 0.25 秒的倍数。
+- `L_` 是台词，挂在片段上（片段开始后几秒，或者 `'@原片秒数'`），加长、缩短某一段不用挪别的台词。最后一个词是人物动作（`point`、`ask`、`proud`……，全部在 `perf.py` 的 `G`）。
+- `SHARE` 是分屏占比，`FR` 是朋友那边放哪段，`DONE` 是左上角的清单，`ALONE` 是哪些镜头里不放角落人物。
+
+其他文件：
 
 - 画面就是录像本身：物品栏、血量、准星、手、小地图都在，不缩放、不防抖、不加任何晃动。只裁掉最上面一条天空（16:10 变 16:9），小地图和聊天栏由 `hud.py` 处理：地图往下挪一点，聊天里的名字换成 Caveman 和 Friend。
-- 全部原速，一帧接一帧。`CL` 里写的倍速只表示这一段原来有多长；`pace.py` 决定放哪几段、跳过哪几段，写进 `data/pick.npy` 和 `data/jump.json`。只有被长矛刺中的那一下是慢动作。
-- 跳过时间的地方用 `trans.py` 的转场：翻页、抽出照片、淡出、碎屏、斧头劈开、方块盖满。哪个剪辑点用哪种写在 `comp.py` 的 `CUT`，音效在 `snd.py` 跟着自动放。
-- 下一版要改的地方（挖煤切屏太多等）和改法，写在 [`first-person-commentary.md`](../../.claude/skills/gameplay-recording-edit/references/first-person-commentary.md) 第 8 节。
-- 菜单打开的帧列在 `data/menu.json`，片段的头尾不要落在里面。
-- 字幕是游戏聊天那么大的字，两个人物约占画面高度的六分之一，都放在物品栏两边。
-- 朋友的皮肤前后是反的，正面看到的是头发：他转向镜头时，后脑勺朝着观众。
-- 朋友那边的画面拍完后跑一次 `films_jpg.py`：转成 jpg，顺便去掉客厅镜头里贴着镜头扫过的一根灯链。
-- 改了 `CL`：先跑 `motion.py`（只管脚步声）、`pace.py`，再跑 `perf.py` 并重拍两个人物，最后 `make.sh`。
-- 只改台词的字：删掉 `out/` 里对应的小段（每段 120 帧）再跑 `make.sh`。
+- `cards.py` 画地图、黑暗里的眼睛、假加载画面、时钟卡、照片、弹窗。`python3 commentary_v2/cards.py 样张.jpg` 一次看全。
+- 用游戏拍的插入镜头在 `inserts/`：`owner.py` 是屋主村民三场戏，要用一个有平原村庄的世界 `TV`；`me.py` 是绿幕、三个 NO、沙发上的屋主和浴室照片，用朋友的世界 `NW`。
+- 特效转场只有五个，在 `comp.py` 的 `CUT` 和 `WHOLE`。
+- `calm.py` 压住徒手挖掘时手臂的闪烁，换了那几段要重跑；`flick.py 片段名` 在渲染前量闪烁。
+- 菜单打开的帧列在 `data/menu.json`，片段不要碰到。
+
+改了片段的顺序或长短，按这个顺序重来。第三条拍角落人物，约 13 分钟；其他插入镜头不用重拍：
 
 ```bash
-cd episode-01/project && python3 commentary_v2/motion.py && python3 commentary_v2/pace.py
+cd episode-01/project && python3 commentary_v2/calm.py && python3 commentary_v2/perf.py
 ```
+
+```bash
+rm -r episode-01/project/commentary_v2/out
+```
+
+```bash
+episode-01/project/film.sh 960 720 _w2 NW
+```
+
+第一次做，或者改了插入镜头，还要拍这两组，然后转成 jpg：
+
+```bash
+cd episode-01/project && python3 inserts/owner.py && python3 inserts/me.py && ./film.sh 1920 1080 _o TV && ./film.sh 1920 1080 _i NW
+```
+
+```bash
+cd episode-01/project && python3 commentary_v2/films_jpg.py O1 O2 O3 N1 C1 G1 F_R2 F_H2
+```
+
+最后合成。只改台词的字，跑这一条就够（先删掉 `out/` 里对应的小段，每段 120 帧）：
 
 ```bash
 episode-01/project/commentary_v2/make.sh

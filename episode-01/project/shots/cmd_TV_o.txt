@@ -1,0 +1,18 @@
+rd	10
+pack	ComplementaryUnbound_r5.10.1.zip
+cmd	kill @e[type=!player]
+pup	O1	0
+shot	pre_O1	-4363.6000	112.7500	-3983.2000	116.2117	-4.0000	56	30	3200
+pup	O1
+path	O1	30	135	2	56	3200
+cmd	kill @e[type=!player]
+pup	O2	0
+shot	pre_O2	-4362.6000	112.9000	-3982.8000	117.4246	-3.6000	58	30	3200
+pup	O2
+path	O2	30	165	2	58	3200
+cmd	kill @e[type=!player]
+pup	O3	0
+shot	pre_O3	-4363.9000	112.7500	-3980.9000	138.6215	9.5000	50	30	15200
+pup	O3
+path	O3	30	165	2	50	15200
+quit

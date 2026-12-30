@@ -24,6 +24,23 @@
 | [Murch 六条准则](https://nofilmschool.com/2016/11/6-rules-good-cutting-according-oscar-winning-editor-walter-murch) | 情绪 51、故事 23、节奏 10、视线 7…… | 摘要 |
 | [Bordwell](https://www.davidbordwell.net/blog/?p=33299)、[Nedomansky](https://vashivisuals.com/?p=5288) | 视线落点和剪辑的关系 | 前者读过一部分，后者摘要 |
 
+## 实况、搞笑剪辑和梗图
+
+第四版实况片动手前查的。怎么用在片子里，见 `gameplay-recording-edit` 的 `references/first-person-commentary.md`。
+
+| 名字 | 说了什么 | 程度 |
+|---|---|---|
+| [Neebs Gaming 的剪法](https://www.creatorhandbook.net/how-neebs-gaming-edits-videos-to-make-them-funnier-and-how-you-can-too/) | 笑点前面的空白剪掉；用和画面相反的音乐；定格加唱片刮擦声；慢慢推近 | 读过 |
+| [AIR 留存文章](https://air.io/en/youtube-hacks/advanced-retention-editing-cutting-patterns-that-keep-viewers-past-minute-8) | 每两三分钟来一串 5–10 个快切，两边是 15–25 秒的平静段落；揭晓前把音乐撤掉 | 读过，营销内容 |
+| [Eklipse 说梗图](https://eklipse.gg/help/what-are-the-best-practices-for-using-text-captions-and-popular-memes-to-increase-viewer-engagement/) | 一个时机准的胜过一堆；紧跟在笑点后面，要短 | 读过，营销内容 |
+| [Descript](https://descript.com/blog/article/youtube-transitions-that-will-level-up-your-video)、[Videomaker](https://www.videomaker.com/article/c3/15373-transition-effects/)、[Adobe](https://www.adobe.com/learn/premiere-pro/web/effects-transitions-premiere-mobile)、[Storyblocks](https://www.storyblocks.com/resources/tutorials/top-5-video-transitions-effective-ways-use)、[Uppbeat](https://uppbeat.io/blog/motion-graphics/video-transitions) | 说法一致：默认直接切，特效转场留给时间、地点、话题变化 | 摘要，后几家卖软件或素材 |
+| [Edgar Wright 的喜剧手法](https://www.premiumbeat.com/blog/8-comedy-techniques-edgar-wright-does-right)、[Filmustage](https://filmustage.com/blog/edgar-wright-mastery-of-visual-comedy/) | 笑点放在画面和剪辑点上，不只放在台词里 | 摘要 |
+| [No God Please No](https://knowyourmeme.com/memes/no-god-please-no) | 《办公室》里的 Michael Scott | 摘要 |
+| [That's Quite Big](https://www.youtube.com/watch?v=sU9UmHCG3HE) | iDubbbz 的绿幕素材 | 摘要 |
+| [Record scratch, freeze frame](https://knowyourmeme.com/memes/record-scratch-freeze-frame) | 刮擦声加定格的来历 | 摘要 |
+| [Minecraft 梗合集](https://www.boredpanda.com/minecraft-memes/)、[另一份](https://vgtimes.com/top-and-the-best/124464-22-meme-minecraft.html) | 村民的“hrmm”、Dinnerbone 倒立 | 摘要 |
+| [YouTube：合理使用](https://support.google.com/youtube/answer/9783148)、[Content ID](https://support.google.com/youtube/answer/6013276) | 算不算合理使用由法院决定；比对系统可以认领、屏蔽或拿走收入 | 摘要 |
+
 ## 卡点和声音
 
 | 名字 | 说了什么 | 程度 |

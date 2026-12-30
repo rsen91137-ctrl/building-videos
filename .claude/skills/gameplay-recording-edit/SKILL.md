@@ -1,6 +1,6 @@
 ---
 name: gameplay-recording-edit
-description: 把 Minecraft 实录（用户自己录的屏）剪成有节奏的成片：哪些保留原速、哪些倍速、哪些剪掉，怎么消除快进闪烁、怎么处理聊天栏和游戏 ID、怎么写台词，以及第一人称实况版（带台词、角落人物、翻页碎屏等转场）的节奏。只要用户上传录像，或者提到实录、实况、录屏、第一人称、我建房子的过程、倍速、跳过赶路挖矿、切屏太多、剪掉卡住的部分、ME 段、节目效果，都先用这个 skill。Use for cutting raw Minecraft gameplay or screen recordings into a story, including first-person commentary films with time-skip transitions: speed ramps, highlights at normal speed, removing dead time, flicker-free timelapse, optional subtitles.
+description: 把 Minecraft 实录（用户自己录的屏）剪成有节奏的成片：哪些保留原速、哪些倍速、哪些剪掉，怎么消除快进闪烁、怎么处理聊天栏和游戏 ID、怎么写台词，以及第一人称实况版（带台词、角落人物、插入镜头、梗图人物）的剪法和节奏。只要用户上传录像，或者提到实录、实况、录屏、第一人称、我建房子的过程、倍速、跳过赶路挖矿、切屏太多、转场没意义、废话太多、剪辑要多样、梗图、剪掉卡住的部分、ME 段、节目效果，都先用这个 skill。Use for cutting raw Minecraft gameplay or screen recordings into a story, including first-person commentary films with cutaways, running gags and meme-style inserts: speed ramps, highlights at normal speed, removing dead time, flicker-free timelapse, optional subtitles.
 ---
 
 # 剪游戏实录
@@ -11,16 +11,19 @@ description: 把 Minecraft 实录（用户自己录的屏）剪成有节奏的�
 
 ## 第一人称实况：用户定下的规矩
 
-第一集的实况版改了三轮才定下来，用户认可了这个节奏。新的一集直接照做，动手前先读 `references/first-person-commentary.md`：里面有每一段多长、每种转场用在哪和怎么写、字幕与人物的尺寸、新的一集怎么做、第一集留着没改的地方。
+第一集的实况版做了四版。新的一集动手前先读 `references/first-person-commentary.md`：每一段多长、剪辑点怎么接、十二种插入镜头、梗图人物怎么用、台词怎么删、字幕与人物的尺寸。
 
 - **录像画面原样保留。** 物品栏、血量、准星、手都要在。不裁成特写，不推拉，不防抖，不加晃动。用户自己转视角的那点动作就是标准的稳定程度，防抖和忽快忽慢的抽帧反而看起来更抖。
-- **原速播放，时间靠转场跳过。** 赶路、挖方块不要快进，放一段原速，然后用翻页、抽出照片、淡出、碎屏、劈开跳到下一段。每段留下能看懂的那一下，例如木头碎掉、墙封上。
-- **同一件事里不要连着切。** 挖煤、挖洞、砍树这种重复的事，中间最多一个特效转场，每一小段至少 3 秒；还要跳就直接切。第一集挖煤 10 秒里切了 5 次，用户嫌多。
-- **好笑的地方整段放完。** 打铁傀儡、骑马、揭晓这几段 18–27 秒里一个特效转场都没有。
+- **没有意义的秒数剪掉。** 蹲起、发呆、原地转。片子从第一个有意义的动作开始。
+- **原速播放，默认直接切。** 赶路、挖方块不要快进，留下能看懂的那一下，然后直接切。特效转场一条片子最多 5 个，每个都要说得出它讲了什么；用户的原话是“很多都是无意义的专场 这个要改”。
+- **多样化靠画面的种类，不靠转场。** 地图、假加载画面、时钟卡、甩照片、换成纪录片……每种只用一次。
+- **不要废话连篇。** 每句台词要么好笑，要么垫包袱，要么推进故事；画面看得见的不用再说。
+- **梗图人物用自己的角色重演**，不剪别人的影视片段。
+- **好笑的地方整段放完。** 打铁傀儡、骑马这几段中间不切。
 - **字幕和人物要小。** 字幕和游戏聊天的字一样大，不要底板；角落里的人物约为画面高度的六分之一。它们不能挡住准星、物品栏和正在发生的事。
 - **朋友的皮肤前后是反的。** 他面对镜头时，看到的是后脑勺。
 
-做法和代码在 `episode-01/project/commentary_v2/`：`pace.py` 选帧，`trans.py` 是转场，`hud.py` 处理小地图和聊天里的名字。下面的倍速表只适用于没有台词的速览片。
+做法和代码在 `episode-01/project/commentary_v2/`：`script.py` 是片段和台词，`cards.py` 是画出来的卡片，`calm.py` 压住手臂的闪烁，`hud.py` 处理小地图和聊天里的名字；用游戏拍的插入镜头在 `episode-01/project/inserts/`。下面的倍速表只适用于没有台词的速览片。
 
 ## 三条原则
 
