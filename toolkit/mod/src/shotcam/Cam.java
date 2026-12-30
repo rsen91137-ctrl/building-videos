@@ -43,10 +43,10 @@ public class Cam{
     if(warm>0){if(--warm==0||warm>0&&!terrainDone()&&warm<3)warm=terrainDone()?0:3;fakeMs+=(long)(1000/fps);fakeNs+=(long)(1e9/fps);return;}
     if(!terrainDone()&&pend<12){pend++;return;} // wait for meshes, clock frozen
     pend=0;final int i=idx;final String n=rn;
-    Screenshot.takeScreenshot(m.gameRenderer.mainRenderTarget(),img->io.execute(()->{try{img.writeToFile(DIR.resolve(n).resolve(String.format("%05d.png",i)));}catch(Exception e){log("ERR "+e);}finally{img.close();out.incrementAndGet();}}));
+    sent++;Screenshot.takeScreenshot(m.gameRenderer.mainRenderTarget(),img->io.execute(()->{try{img.writeToFile(DIR.resolve(n).resolve(String.format("%05d.png",i)));}catch(Exception e){log("ERR "+e);}finally{img.close();out.incrementAndGet();}}));
     idx++;if(idx>=total){rec=false;build=List.of();Actor.clear(m);Puppet.clear(m);Puppet.frames.clear();log(String.format("recorded %s %d frames in %.0fs",n,total,(System.nanoTime()-t0)/1e9));cur=null;return;}
     fakeMs=(long)(baseMs+idx*1000./fps);fakeNs=(long)(baseNs+idx*1e9/fps);double t=idx/fps;pose(t);advance(m,t);Actor.apply(m,t,1/fps);Puppet.apply(m,idx,1/fps);}
-  static double baseMs,baseNs;
+  static double baseMs,baseNs;static int sent;
   public static void frame(){try{step();}catch(Throwable t){t.printStackTrace();log("ERR "+t);cur=null;}}
   static void step()throws Exception{
     Minecraft m=Minecraft.getInstance();
@@ -67,7 +67,7 @@ public class Cam{
         case "pack":pack(cur[1]);log("pack "+cur[1]);cur=null;return;
         case "cmd":cmd(m,cur[1]);cur=null;return;
         case "rd":m.options.renderDistance().set(Integer.parseInt(cur[1]));cur=null;return;
-        case "quit":io.shutdown();try{io.awaitTermination(10,java.util.concurrent.TimeUnit.MINUTES);}catch(InterruptedException e){}m.stop();return;     // the last pictures are still being written
+        case "quit":if(out.get()<sent){q.addFirst(l);cur=null;return;}m.stop();return;     // not before the last picture is written
         case "shot":fovX=0;x=Double.parseDouble(cur[2]);y=Double.parseDouble(cur[3]);z=Double.parseDouble(cur[4]);yaw=Float.parseFloat(cur[5]);pitch=Float.parseFloat(cur[6]);m.options.fov().set(Integer.parseInt(cur[7]));active=true;cmd(m,"time set "+cur[9]);cmd(m,"tp @a "+x+" "+(y-1.62)+" "+z);return;
         case "box":{int[] b=new int[6];for(int i=0;i<6;i++)b[i]=Integer.parseInt(cur[1+i]);loadBuild(m,b,Double.parseDouble(cur[7]),Double.parseDouble(cur[8]),cur.length>9?cur[9]:"");cur=null;return;}
         case "cut":{int[] b=new int[6];for(int i=0;i<6;i++)b[i]=Integer.parseInt(cur[1+i]);int c=0;var air=net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();for(int Y=b[3];Y>=b[2];Y--)for(int Z=b[4];Z<=b[5];Z++)for(int X=b[0];X<=b[1];X++){var p=new net.minecraft.core.BlockPos(X,Y,Z);if(!m.level.getBlockState(p).isAir()){m.level.setBlock(p,air,2|16|32,0);c++;}}log("cut "+c);cur=null;return;}
