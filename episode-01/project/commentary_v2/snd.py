@@ -219,6 +219,7 @@ for L,D,TT in zip(LINES,caps.LAY,caps.TMS):
 def wind(a,z,g):
     n=int((z-a)*R);y=np.fft.irfft(np.fft.rfft(rg.normal(size=n))*np.exp(-(np.fft.rfftfreq(n,1/R)/420.)**1.1)*(np.fft.rfftfreq(n,1/R)>70),n);y/=np.sqrt((y**2).mean());t=np.arange(n)/R
     y*=(.65+.35*np.sin(2*np.pi*t/3.1+.6))*np.clip(t/.5,0,1)*np.clip((z-a-t)/.35,0,1);y=y.astype("f4");add(np.stack([y,np.roll(y,900)],1),a,g)
+wind(0.,END/30,.0032)                                                                 # never quite nothing
 wind(A('caught')+.4,Z('dead')+.1,.011)
 for n,g in(('own1',.008),('own2',.008),('own3',.009),('eyes',.006),('quite',.004),('stun2',.004),('noo',.005),('couch',.004)):wind(A(n)-.05,Z(n)+.05,g)
 # ================= mix

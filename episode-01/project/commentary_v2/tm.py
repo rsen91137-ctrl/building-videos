@@ -30,7 +30,7 @@ def fpos(i):
 def share(i):
     v=1.
     for (t,s,n) in SHARE:
-        f=int(round(t*FPS))
+        f=first(t) if n==0 else int(round(t*FPS))                    # a jump has to fall on the very picture where the cut is
         if i<f:break
         if n==0:v=s;continue
         u=fx.clamp((i-f+1)/n);v=v+(s-v)*fx.smoother(u)
