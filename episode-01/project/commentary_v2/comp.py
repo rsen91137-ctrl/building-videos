@@ -96,7 +96,10 @@ def look_(I,n,j,a):
     o=cv2.resize(I[TOP:],(W,H),interpolation=cv2.INTER_AREA);g=look(n)
     if n=='caught':g=(1.14,1.12,1.05)
     if n=='fire':q=sm((src(j)-153.05)/.25);g=(1.95-.45*q,1.05,1.05+.10*q)                    # dark until the torch burns
-    return fx.grade(o,*g)
+    o=fx.grade(o,*g)
+    if n in('sheep','sheep2'):                                                             # the hurt sheep fills the picture bright red, again and again: keep the red, take the glare out
+        q=o.astype('f4');p=cv2.blur(q,(9,9));r=np.clip((p[...,2]-1.6*p[...,1]-1.2*(p[...,1]-p[...,0])-12)/26,0,1);r[950:,640:1280]=r[905:945,640:1280].mean(0);r=cv2.blur(r,(5,5))[...,None];o=(q*(1-.45*r)).astype('u1')
+    return o
 def side(o,X):
     d=int(round(W/2-min(max(X,40),W+0)/2))
     if d<=0 or X>=W-2:return o
