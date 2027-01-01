@@ -64,9 +64,12 @@ def icon(n):
     a=a[:a.shape[1]];a=np.pad(a,((1,1),(1,1),(0,0)));e=cv2.dilate((a[...,3]>40).astype('u1'),np.ones((3,3),'u1'));o=np.zeros((*a.shape[:2],4),'f4');o[e>0]=(20,15,12,255);o[a[...,3]>40]=a[a[...,3]>40];o[...,3][a[...,3]>40]=255
     return np.repeat(np.repeat(o,4,0),4,1)
 SP={}
+LONG=dict(fence1='fence2')                                                               # the first shot is too short to read its label: it stays over the cut
 def label(I,n,t):
+    for a,b in LONG.items():
+        if n==b:n=a;t+=(SH[b]['b0']-SH[a]['b0'])*T
     if n not in NAME:return I
-    t-=WHEN.get(n,.45);L=SH[n]['b1']*T-SH[n]['b0']*T-WHEN.get(n,.45);out=min(2.9,L-.25)
+    t-=WHEN.get(n,.45);L=SH[LONG.get(n,n)]['b1']*T-SH[n]['b0']*T-WHEN.get(n,.45);out=min(2.9,L-.25)
     if t<0 or t>out:return I
     ic,tx=NAME[n];x,y,s=100,968,5;al=clamp((out-t)/.3)
     if ic not in SP:SP[ic]=icon(ic)
