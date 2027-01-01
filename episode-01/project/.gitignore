@@ -142,3 +142,6 @@ __pycache__/
 /shots/up.pup
 /shots/well.key
 /shots/well.pup
+/shots/bam*.key
+/shots/bam*.pup
+/showcase/fb*.txt
