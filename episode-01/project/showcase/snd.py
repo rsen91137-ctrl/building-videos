@@ -26,7 +26,7 @@ def bed(n,t0,t1,g,fi=.4,fo=.4,cut=None,sp=1.):
 T0=lambda n,t=0:BT(SH[n]['b0'])+t
 T1=lambda n,t=0:BT(SH[n]['b1'])+t
 # steps of everybody who walks: one each 1.55 blocks, as loud as he is near
-GROUND=dict(hall='sand',gate='sand',liv1='stone',liv2='stone',lib='stone',kit2='sand',bed2='wood',off1='stone',up='sand')
+GROUND=dict(hall='sand',gate='sand',liv1='stone',liv2='stone',lib='stone',kit2='sand',bam='wood',off1='stone',up='sand')
 for n,s in SH.items():
     if n not in GROUND:continue
     L=(s['b1']-s['b0'])*T
@@ -49,7 +49,7 @@ add(mc('item/book/open_flip1') if 'minecraft/sounds/item/book/open_flip1.ogg' in
 for t,g in((.25,.5),(1.,.5)):add(mc('entity/player/attack/sweep2',1.1),T0('fence1',t),g*.3)
 for t,n,g in((.30,'entity/player/attack/sweep1',.45),(.45,'entity/player/attack/weak1',.4),(.72,'block/anvil/land' if 'minecraft/sounds/block/anvil/land.ogg' in IX else 'random/anvil_land',.10),(1.2,'entity/player/attack/crit1',.6),(1.22,'damage/hit1',.5)):add(mc(n,1.25 if 'anvil' in n else 1.),T0('fence2',t),g*.34)
 bed('ambient/underwater/underwater_ambience',T0('bath1'),T1('bath2'),.10,.3,.3,cut=1200)
-for k,t in enumerate((.5,1.7,2.9,4.6,6.1,7.2)):add(mc(f'liquid/swim{k%4+5}',.9),T0('bath1',t),.10,(-1)**k*.3)
+for k,t in enumerate((.5,1.7,2.9,4.2,5.4,6.4)):add(mc(f'liquid/swim{k%4+5}',.9),T0('bath1',t),.10,(-1)**k*.3)
 bed('fire/fire',T0('kit1'),T1('kit1'),.2,.1,.1)
 for t in(.5,1.3,2.1,2.9):add(mc(f'random/eat{rng.integers(1,4)}'),T0('kit1',t)-.02,.0)
 for n,o in(('rest2',0),('rest4',0)):

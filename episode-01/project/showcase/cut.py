@@ -47,7 +47,7 @@ def screen(I,n,t):
     glow=cv2.GaussianBlur(cv2.resize(S_,(w//8,h//8),interpolation=cv2.INTER_AREA),(0,0),h/8/14);glow=cv2.resize(glow,(w,h));far=clamp((t-B(4))/2.)
     return np.clip(J*(1-a)+S_*a*(1-.06*far)+glow*(1-a)*.34,0,255).astype('u1')
 # ---------------------------------------------------------------- place names: the thing of the place pops up, the name is typed beside it
-NAME=dict(well=('candle','HIS FRONT DOOR'),liv1=('sea_lantern','LIVING ROOM'),lib=('book','LIBRARY'),ench=('enchanted_book','ENCHANTING ROOM'),fence1=('iron_sword','FENCING HALL'),bath1=('water_bucket','BATH'),bed2=('clock_00','BEDROOM'),kit1=('cooked_beef','KITCHEN'),
+NAME=dict(well=('candle','HIS FRONT DOOR'),liv1=('sea_lantern','LIVING ROOM'),lib=('book','LIBRARY'),ench=('enchanted_book','ENCHANTING ROOM'),fence1=('iron_sword','FENCING HALL'),bath1=('water_bucket','BATH'),bam=('bamboo','BAMBOO STAIRS'),bed1=('clock_00','BEDROOM'),kit1=('cooked_beef','KITCHEN'),
     mich1=('cookie','MICHAEL\'S HOME'),rest1=('cake','RESTAURANT'),film1=('spyglass','CINEMA'),deep2=('tropical_fish','HIS BACKYARD'),lift=('bubble_coral','ELEVATOR'),lake1=('heart_of_the_sea','WATER PYRAMID'))
 WHEN=dict(film1=B(8.2),well=B(3.5))
 _z=None
