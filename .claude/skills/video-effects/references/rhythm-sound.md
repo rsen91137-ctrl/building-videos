@@ -114,3 +114,13 @@
 - 简体中文字幕每行最多 16 字，每秒最多 9 字，最多两行 [Netflix]。
 - 文字离画面边缘至少 5%，1080p 就是左右 96、上下 54 像素 [EBU R95]。
 - 画面底部有游戏快捷栏时，把字抬到快捷栏上面。
+
+## 配乐版权
+
+以下是 2027 年 1 月查到的，Mojang 和 C418 的原网页当时打不开，内容来自搜索摘录。**发布前请人点开核对一次。**
+
+- Mojang 的[音乐说明](https://www.minecraft.net/en-us/article/can-i-use-minecraft-music-)：开收益的实况里可以带着游戏音乐；正常游玩之外另外使用，可能受限，C418 的曲子看他自己的规定。Spotify 上“Minecraft Creator-Safe”歌单里的曲子，商用的 Minecraft 视频也能用。建议署名，平台不能标注时写“Music courtesy of Mojang Studios”。
+- 后期铺在展示片下面的整首曲子不是“正常游玩”，属于灰色地带。Haggstrom 在不在那个歌单里没有查到。
+- [YouTube 的认领](https://support.google.com/youtube/answer/6013276?hl=en)不是警告，最常见的结果是广告收入归对方；有依据才申诉，[5 天内申诉收入会先冻结](https://support.google.com/youtube/answer/7000961?hl=en)，乱申诉可能变成警告。
+
+**做法**：先传成“不公开”，在 YouTube Studio 的“限制”一栏看有没有认领，再决定发不发。同时备一条自己写的同速度、同段落的配乐（例子是 `episode-01/project/showcase/score.py`），剪辑点都用拍号写，换曲子时画面不用动。配乐文件和带配乐的成片不放进公开仓库。
