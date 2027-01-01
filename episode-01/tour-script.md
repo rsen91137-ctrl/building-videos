@@ -1,297 +1,340 @@
-# 第四幕 · 实况参观 · 配音台词（第一稿）
+# 第四幕 · 实况参观 · 英文配音台词（第二稿）
 
-接在三分钟无声展示后面。展示的最后一句是“Mine's cozier.”，然后直接切到矿车。
+接在三分钟无声展示后面。念英文那一栏，中文只是意思。画面里的事都是回放里真有的，台词是新写的，随便改。加起来约 8 分钟。
 
-- **我**：嘴硬，手欠。**他**：话少，语气永远平静，越离谱越平静。
-- 画面里发生的事都是回放里真有的，台词是新写的，随便改。
-- 一句一行，别赶。标了 **【自由发挥】** 的地方不用照稿，你们怎么喊怎么来。
-- “回放”是原始回放里的时间，“成片”是大概会用多长。加起来约 6 分钟。
+## 怎么演
+
+**我（Peter 那种口吻）**：嗓门大、自信、全错。
+- 开口先来一个 “Oh my God” “Holy crap” “Okay, so…”，再说正事。吞掉词尾的 g：doin', lookin', nothin'。
+- 乱打比方，抓错重点，被骂了就找小孩子的借口，上一秒感动，下一秒被别的东西吸走。
+- 会突然想起往事，然后**画面真的切过去**（全片两次，标了【切走】，我来拍）。
+- 用你自己的声音演，别用 AI 克隆原声，也别剪动画片的原声。
+
+**他**：YouTube 上那种很稳的建筑大佬。句子短，不解释，越离谱越平静。笑点大多在他停的那一下。
+
+**两个人像真的在录视频**
+- 可以抢话、重复对方的词（“He's running.” “He's *running*.”）、说一半改口。
+- 偶尔转头跟观众说话：“you guys”。只有“我”会这样。
+- 念错、笑场都留着，往往比稿子好。**【自由发挥】** 的地方不用看稿。
 
 ## 贯穿全片的四条线
 
-1. **他说“别乱动东西”，你一路在动。** 画面角落有个计数器：HEADS BURNED，从 28 涨到 51。
-2. **他也慢慢被带坏。** 先在厨房摆了一个头，再拆牌子，最后亲手给你“上菜”。
-3. **Michael 的牌子。** 他 17:55 把“WELCOME BACK MICHAEL”敲了下来，19:55 丢进了火里。结尾把它还回去。
-4. **餐厅没有客人。** 第二幕里你问“谁会来”，他说“还没人”。最后你摆了九个头，客人到齐。
+1. 他说“别乱动”，你一路在动。角落计数器 HEADS BURNED：28 → 36 → 43 → 51。
+2. 他也慢慢被带坏：摆头、拆牌子、烧牌子、给你“上菜”。
+3. Michael 的牌子：被拆，被烧，结尾还回去。
+4. 餐厅没有客人：第二幕他说 “Nobody yet”，最后你摆了九个头，客人到齐。
 
 ---
 
-## 1 · 坐矿车进洞　回放 0:08–0:42　成片 14 秒
+## 0 · 先剧透　打斗、烧头、摔死各闪一下　成片 14 秒
 
-| 谁 | 中文 | English |
+| 谁 | English | 意思 |
 |---|---|---|
-| 他 | 坐好，手别伸出去。 | Keep your hands inside. |
-| 我 | 你给自己家……修了条铁路？ | You built a railway. To your house. |
-| 他 | 这不是家，是山洞。 | It's not a house. It's a cave. |
-| 我 | 我那个也是山洞。 | Mine's a cave too. |
-| 他 | 你那个是坑。 | Yours is a hole. |
+| 我 | Okay, so my buddy invited me to see his cave. | 我哥们请我去看他的山洞 |
+| 我 | By the end of this video I'm dead, he's a criminal, and there's fifty-one heads on fire. | 看到最后：我死了，他成了罪犯，还烧了 51 个头 |
+| 他 | ...Fifty-one? | 五十一个？ |
+| 我 | I counted. | 我数了 |
 
-## 2 · 立规矩　回放 3:27–3:37　成片 9 秒
+## 1 · 坐矿车　回放 0:08–0:42　成片 21 秒
+
+| 谁 | English | 意思 |
+|---|---|---|
+| 他 | Keep your hands inside the ride. | 手别伸出去 |
+| 我 | Oh my God, he's got a train. You guys, he's got a *train*. | 天哪，他有火车 |
+| 我 | I walk to my house. Like an animal. | 我回家都是走路，跟动物一样 |
+| 他 | It's not a house. It's a cave. | 这不是家，是山洞 |
+| 我 | Hey, mine's a cave too! | 我的也是山洞啊 |
+| 他 | Yours is a hole. | 你那个是坑 |
+| 我 | It's a *starter* cave! | 是入门款山洞！ |
+
+## 2 · 立规矩　回放 3:27–3:37　成片 13 秒
 
 画面：两个人面对面站着不动。
 
-| 谁 | 中文 | English |
+| 谁 | English | 意思 |
 |---|---|---|
-| 他 | 就一条规矩：别乱动东西。 | One rule. Don't touch anything. |
-| 我 | 我像那种人吗？ | Do I look like that guy? |
-| 他 | …… | ... |
-| 我 | 我保证。 | I promise. |
+| 他 | Okay. One rule. Don't touch anything. | 一条规矩，别乱动 |
+| 我 | Pfft. What am I, five? | 我是五岁小孩吗 |
+| 他 | ... | （看着你） |
+| 我 | Fine. I swear on my house. | 我拿我家发誓 |
+| 他 | Your hole. | 你那个坑 |
+| 我 | I swear on my— hey! | 我拿我的坑——喂！ |
 
-## 3 · 大厅　回放 4:04–4:24　成片 10 秒
+## 3 · 大厅　回放 4:04–4:24　成片 23 秒（含切走 7 秒）
 
-| 谁 | 中文 | English |
+| 谁 | English | 意思 |
 |---|---|---|
-| 我 | （愣住）……洞呢？ | ...Where's the cave? |
-| 他 | 你就在洞里。 | You're in it. |
-| 我 | 这是机场吧。 | This is an airport. |
+| 我 | Holy crap. Where's the cave? | 洞呢？ |
+| 他 | You're in it. | 你就在洞里 |
+| 我 | No, no, no. This is an airport. I've been thrown out of one of these. | 这是机场，我被机场赶出来过 |
+| 我 | This is worse than the time I tried sellin' houses. | 比我当年卖房子那次还丢人 |
+| | **【切走】** *一个土坑，插着 FOR SALE，对面站着村民* | |
+| 我 | Two bedrooms. No beds. No rooms. | 两室，没床，也没室 |
+| 村民 | Hrrm. | |
+| 我 | I'll throw in the dirt! | 土也送你！ |
 
-## 4 · 蜡烛餐厅和铜傀儡服务员　回放 4:35–5:20　成片 30 秒　★重点
+## 4 · 蜡烛餐厅和铜傀儡服务员　回放 4:35–5:20　成片 28 秒　★重点
 
 画面：4:47 你正好贴到一个铜傀儡脸前。它们是雕像，姿势是“跑步”。
 
-| 谁 | 中文 | English |
+| 谁 | English | 意思 |
 |---|---|---|
-| 我 | 你在山洞里开了个餐厅？ | You opened a restaurant. In a cave. |
-| 他 | 还请了服务员。 | With waiters. |
-| 我 | （凑到铜傀儡脸前）你好，点菜。 | Hi. Can I order? |
-| 我 | ……你好？ | ...Hello? |
-| 他 | 他忙着呢。 | He's busy. |
-| 我 | 他一动不动啊。 | He's not moving. |
-| 他 | 他在跑。 | He's running. |
-| 我 | 跑多久了？ | Since when? |
-| 他 | 开业那天。 | Opening day. |
-| 我 | 那客人呢？ | And the customers? |
-| 他 | ……还没有。 | ...Not yet. |
+| 我 | Wait, wait, wait. You got a restaurant? In a *cave*? | 山洞里有餐厅？ |
+| 他 | With waiters. | 还有服务员 |
+| 我 | Oh, sweet! Hey, buddy. What's good here? | （对铜傀儡）哥们，什么好吃？ |
+| 我 | ...Buddy? | 哥们？ |
+| 他 | He's busy. | 他忙着呢 |
+| 我 | He's not doin' anything! | 他什么都没干！ |
+| 他 | He's running. | 他在跑 |
+| 我 | He's *running*. | 他在“跑” |
+| 他 | Since opening day. | 从开业那天起 |
+| 我 | Well, he's not gettin' a tip. | 那他别想要小费 |
+| 我 | So where are all the customers? | 客人呢？ |
+| 他 | ...Not yet. | 还没有 |
 
-## 5 · 客厅和珊瑚鱼缸　回放 6:54–7:28、7:45–7:59　成片 18 秒
+## 5 · 客厅和珊瑚鱼缸　回放 6:54–7:28、7:45–7:59　成片 22 秒
 
-| 谁 | 中文 | English |
+后半段在水里，声音我会加闷。
+
+| 谁 | English | 意思 |
 |---|---|---|
-| 我 | 这就是你说的那个沙发。 | So that's the couch. |
-| 他 | 坐。 | Sit. |
-| 我 | 不坐。坐了就不想走了。 | No. I'd never leave. |
-| | *切到水里，两个人在珊瑚中间游* | |
-| 我 | 这是你家鱼缸？ | Is this your fish tank? |
-| 他 | 嗯。 | Yeah. |
-| 我 | 我们现在……在鱼缸里？ | Are we IN the fish tank? |
-| 他 | 嗯。 | Yeah. |
+| 我 | Oh, so this is the famous couch. | 这就是那个沙发 |
+| 他 | Sit down. | 坐 |
+| 我 | No way. I sit down, I live here. That's how they get ya. | 坐下就走不了了，他们就是这么套路人的 |
+| | *切到水里* | |
+| 我 | Is this a fish tank? | 这是鱼缸？ |
+| 他 | Yeah. | |
+| 我 | Are we *in* the fish tank? | 我们在鱼缸里？ |
+| 他 | Yeah. | |
+| 我 | ...Am I the fish? | 我是鱼？ |
+| 他 | Yeah. | |
 
-## 6 · 岩浆垃圾桶　回放 8:23–8:28、8:54–8:59　成片 16 秒
+## 6 · 岩浆垃圾桶　回放 8:23–8:28、8:54–8:59　成片 26 秒
 
-画面：他先往岩浆里丢了安山岩、船、铁轨、砂岩、矿车，都是杂物。然后你连丢 28 个头。
+画面：他先丢了五样杂物，然后你连丢 28 个头。
 
-| 谁 | 中文 | English |
+| 谁 | English | 意思 |
 |---|---|---|
-| 他 | 这个是垃圾桶。 | This is the trash can. |
-| 我 | 这是岩浆。 | That's lava. |
-| 他 | 丢进去就没了。 | Things go in. They don't come out. |
-| 我 | 什么都能丢？ | Anything? |
-| 他 | 垃圾就行。 | Any trash. |
-| | *直接切：你一秒几个，往里丢头。计数器出现，一路跳到 28* | |
-| 他 | ……那是谁的头？ | ...Whose heads are those? |
-| 我 | 不知道。 | No idea. |
-| 他 | 那你怎么有二十八个？ | Why do you have twenty-eight? |
-| 我 | 物品栏里有。 | They were in the menu. |
+| 他 | This is the trash. | 这是垃圾桶 |
+| 我 | Buddy, that's lava. | 哥们，这是岩浆 |
+| 他 | Things go in. They don't come out. | 进去就出不来 |
+| 我 | Oh, like my uncle's garage. | 哦，跟我舅的车库一样 |
+| 他 | Just trash, okay? | 只能丢垃圾 |
+| 我 | Just trash. Got it. | 明白 |
+| | *直接切：你一秒几个往里丢头，计数器跳到 28* | |
+| 我 | Heheheheh! Best day of my life! | 我这辈子最开心的一天 |
+| 他 | ...Whose heads are those? | 那是谁的头？ |
+| 我 | I dunno! | 不知道！ |
+| 他 | Why do you have twenty-eight? | 你怎么有二十八个？ |
+| 我 | They were free! | 免费的！ |
 
-## 7 · 图书馆　回放 9:28–9:48　成片 6 秒
+## 7 · 图书馆　回放 9:28–9:48　成片 8 秒
 
-| 谁 | 中文 | English |
+| 谁 | English | 意思 |
 |---|---|---|
-| 我 | 你还看书？ | You read? |
-| 他 | 附魔用的。 | It's for enchanting. |
-| 我 | 那就是没看。 | So, no. |
+| 我 | You read *books*? | 你还看书？ |
+| 他 | It's for enchanting. | 附魔用的 |
+| 我 | Oh, thank God. I thought you were better than me. | 吓死我了，还以为你比我强 |
 
-## 8 · 水窗餐厅和厨房　回放 10:23–10:48、11:40–11:54　成片 26 秒　★重点
+## 8 · 水窗餐厅和厨房　回放 10:23–10:48、11:40–11:54　成片 29 秒　★重点
 
-| 谁 | 中文 | English |
+| 谁 | English | 意思 |
 |---|---|---|
-| 我 | 怎么又一个餐厅？ | Another restaurant? |
-| 他 | 这个能看海。 | This one has a view. |
-| 我 | 那边那个呢？ | And the other one? |
-| 他 | 那个有服务员。 | That one has waiters. |
-| | *厨房，你往灶火里丢了 8 个头。计数器 36* | |
-| 我 | 今天我下厨。 | Tonight, I'm cooking. |
-| 他 | 你在煮什么？ | What is that? |
-| 我 | 头。 | Head. |
+| 我 | *Another* restaurant? What's wrong with the first one? | 又一个？第一个怎么了？ |
+| 他 | This one has a view. | 这个有风景 |
+| 我 | I got a view. It's a wall. His name's Gary. | 我也有，是一面墙，叫 Gary |
+| | *厨房，你往灶火里丢了 8 个头，计数器 36* | |
+| 我 | Okay, you guys, welcome to my cooking show. | 欢迎收看我的做菜节目 |
+| 他 | What is that? | 那是什么 |
+| 我 | It's a head. | 是个头 |
+| 他 | *Whose?* | 谁的？ |
+| 我 | A chef never tells. | 厨师从不透露 |
 | | *他停了一下，自己也掏出一个头，摆在台面上* | |
-| 他 | ……摆这儿好看。 | ...Looks better here. |
-| 我 | 你看，你也喜欢。 | See? You like it. |
+| 他 | ...Looks better there. | 摆这儿好看 |
+| 我 | Oh my God. He's doin' it. He's one of us! | 他也开始了！自己人！ |
 
-## 9 · 楼上卧室　回放 14:14、14:33–14:38　成片 14 秒
+## 9 · 楼上卧室　回放 14:14、14:33–14:38　成片 15 秒
 
-| 谁 | 中文 | English |
+| 谁 | English | 意思 |
 |---|---|---|
-| 他 | 睡吧。 | Get some sleep. |
+| 他 | Go to sleep. | 睡觉 |
 | | *黑屏，天亮。床边整整齐齐三个头* | |
-| 我 | 早。 | Morning. |
-| 他 | ……这是什么？ | ...What is that? |
-| 我 | 他们看了你一晚上。 | They watched you sleep. |
-| 他 | 拿走。 | Take them away. |
-| | *你一个一个收走* | |
-| 我 | 他们会想你的。 | They'll miss you. |
+| 我 | Mornin'! | 早！ |
+| 他 | What... is that? | 那是什么 |
+| 我 | That's Doug, that's other Doug, and that's Karen. | 这是道格，另一个道格，还有凯伦 |
+| 他 | Take them away. | 拿走 |
+| 我 | C'mon, kids. He said no. | 走吧孩子们，他不同意 |
 
-## 10 · Michael 的家　回放 15:37–16:00　成片 17 秒
+## 10 · Michael 的家　回放 15:37–16:00　成片 25 秒
 
-前五句认真说，不要搞笑，后面才好笑。
+前五句认真说，别搞笑。
 
-| 谁 | 中文 | English |
+| 谁 | English | 意思 |
 |---|---|---|
-| 我 | “Michael 的家”？ | "Michael's home"? |
-| 他 | 我们一个朋友，好久没上线了。 | A friend of ours. He hasn't been on in a while. |
-| 我 | 你给他留了一整间？ | You kept a whole house for him? |
-| 他 | 万一他回来呢。 | In case he comes back. |
-| 我 | ……你这人还行。 | ...That's actually really nice. |
-| | *安静两秒。你往壁炉里丢了 7 个头。计数器 43* | |
-| 他 | 你干嘛？ | What are you doing? |
-| 我 | 帮他把屋子烧暖和点。 | Warming it up for him. |
+| 我 | "Michael's Home." Oh! You guys, Michael's our buddy. | Michael 是我们哥们 |
+| 他 | He hasn't been on in a while. | 他好久没上线了 |
+| 我 | You built him a whole *house*? | 你给他建了一整个家？ |
+| 他 | In case he comes back. | 万一他回来呢 |
+| 我 | ...Wow. That's... that's actually really nice, man. | 说真的，挺暖的 |
+| | *安静两秒。你往壁炉里丢了 7 个头，计数器 43* | |
+| 他 | What are you doing? | 你干嘛 |
+| 我 | I'm warmin' it up for him! | 帮他把屋子烧暖和！ |
 
-## 11 · 给 Michael 的礼物　回放 17:45–18:06　成片 22 秒　★重点
+## 11 · 给 Michael 的礼物　回放 17:45–18:06　成片 29 秒　★重点
 
-画面：你在看牌子，他一拳一拳把牌子敲了下来；然后你去翻礼物箱。
-
-| 谁 | 中文 | English |
+| 谁 | English | 意思 |
 |---|---|---|
-| 我 | “欢迎回来 Michael，这是给你的礼物。” | "Welcome back, Michael. Here's a gift for you." |
-| 我 | 太感人了—— | That's so swee— |
-| | *咚、咚、咚，牌子掉了* | |
-| 我 | 你在干嘛？！ | What are you DOING?! |
-| 他 | 借点木头。 | Borrowing some wood. |
-| 我 | 那是 Michael 的牌子！ | That's MICHAEL'S sign! |
-| 他 | 他又不在。 | He's not here. |
+| 我 | "Welcome back, Michael. Here's a gift for you." | 念牌子 |
+| 我 | Aw, you guys, I'm gonna cr— | 我要哭—— |
+| | *咚、咚、咚，他把牌子敲下来了* | |
+| 我 | WHAT ARE YOU DOIN'?! | 你干嘛？！ |
+| 他 | Borrowing some wood. | 借点木头 |
+| 我 | That's *Michael's sign*! | 那是 Michael 的牌子！ |
+| 他 | He's not here. | 他又不在 |
+| 我 | That is the most messed up thing I ever— ooh, presents. | 这是我见过最过分的——哦，礼物 |
 | | *你打开礼物箱* | |
-| 他 | 你在干嘛？ | What are YOU doing? |
-| 我 | 看看。 | Just looking. |
-| 他 | 那是 Michael 的礼物。 | That's Michael's gift. |
-| 我 | 他又不在。 | He's not here. |
+| 他 | That's Michael's gift. | 那是 Michael 的礼物 |
+| 我 | Well, he's not here. | 他又不在 |
+| 他 | Put it back. | 放回去 |
+| 我 | I'm just lookin'! With my hands! | 我就看看！用手看！ |
 
-“借点木头”是第二幕你拆村民房子时说的那句，这次轮到他说。
+“Borrowing” 是第二幕你拆村民房子时说的，这次轮到他。
 
-## 12 · 工坊　回放 19:53–19:57　成片 12 秒
+## 12 · 工坊　回放 19:53–19:57　成片 15 秒
 
-| 谁 | 中文 | English |
+| 谁 | English | 意思 |
 |---|---|---|
-| 我 | 四十九，五十，五十一。 | Forty-nine, fifty, fifty-one. |
-| | *他走过来，把牌子也丢进火里。计数器下面多出一行：SIGNS BURNED 1* | |
-| 我 | ……那是 Michael 的牌子？ | ...Was that Michael's sign? |
-| 他 | 不是。 | No. |
-| 我 | 上面写着 Michael。 | It said "Michael." |
-| 他 | 现在没写了。 | Not anymore. |
+| 我 | Forty-nine. Fifty. Fifty-one! New record! | 新纪录！ |
+| | *他走过来，把牌子丢进火里。计数器多一行：SIGNS BURNED 1* | |
+| 我 | ...Was that Michael's sign? | 那是 Michael 的牌子？ |
+| 他 | No. | 不是 |
+| 我 | It said "Michael" on it. | 上面写着 Michael |
+| 他 | Not anymore. | 现在没写了 |
+| 我 | ...You're a monster. I'm so proud. | 你是魔鬼，我好骄傲 |
 
-## 13 · 竹林楼梯和海底温泉　回放 20:48–21:30　成片 36 秒　★★最重点
+## 13 · 竹林楼梯和海底温泉　回放 20:48–21:30　成片 45 秒　★★最重点
 
-全片最慢的一段，只留音乐。前面越吵，这里越安静越好。
+全片最慢的一段。前面越吵，这里越安静越好，停顿都留够。
 
-| 谁 | 中文 | English |
+| 谁 | English | 意思 |
 |---|---|---|
-| 我 | 等一下。 | Wait. |
-| | *走上竹林楼梯，抬头，五秒不说话* | |
-| 我 | ……好吧。 | ...Okay. |
-| 他 | 好看？ | You like it? |
-| 我 | 一般。 | It's fine. |
+| 我 | Okay, so what's in h— | 这里面是什—— |
+| | *停住，抬头，五秒不说话，只有音乐* | |
+| 我 | ...Oh. | 哦 |
+| 他 | You like it? | 喜欢吗 |
+| 我 | It's okay. | 一般 |
 | | *又看了三秒* | |
-| 我 | ……这个建了多久？ | ...How long did this take? |
-| 他 | 竹子是自己长的。 | The bamboo grew itself. |
-| 我 | 连竹子都比我会建。 | So bamboo builds better than me. |
+| 我 | ...I hate you so much. | 我好恨你 |
+| 他 | The bamboo grew by itself. | 竹子是自己长的 |
+| 我 | So a *plant* is better at this than me. | 所以一棵植物都比我会建 |
+| 他 | ...It's a good plant. | 是棵好植物 |
 | | *你跑去点床* | |
-| 我 | 这张床归我了。 | This bed's mine now. |
-| 他 | 现在是白天。 | It's daytime. |
-| 我 | 先占着。 | I'm calling it. |
+| 我 | This is my bed now. I called it. You guys heard me. | 这床归我了，你们都听见了 |
+| 他 | It's daytime. | 现在是白天 |
 | | *下楼，水面，窗外是海* | |
-| 我 | 海底下……泡温泉。 | A hot spring. Under the sea. |
-| 他 | 你那边不是也有水吗？ | Doesn't yours have water? |
-| 我 | 那是漏的。 | That's a leak. |
+| 我 | Is that a hot tub? Under the *ocean*? | 海底下的温泉？ |
+| 他 | Don't you have water at your place? | 你那儿不是也有水吗 |
+| 我 | That's a leak. I have a leak. | 那是漏水 |
 
-## 14 · 两个坐垫　回放 21:44–21:50　成片 6 秒
+## 14 · 两个坐垫　回放 21:44–21:50　成片 8 秒
 
-画面：你在两个坐垫之间来回跳。
-
-| 谁 | 中文 | English |
+| 谁 | English | 意思 |
 |---|---|---|
-| 我 | 这个软。不，这个。不，这个！ | This one. No, this one. This one! |
-| 他 | 它俩一样。 | They're the same. |
-| 我 | 你不懂。 | You wouldn't get it. |
+| 我 | This one's comfy. No, this one. Wait— this one! | 这个软，不，这个 |
+| 他 | They're the same. | 它俩一样 |
+| 我 | That's why you live alone. | 怪不得你一个人住 |
 
-## 15 · 击剑馆　回放 22:25–22:56　成片 34 秒　★重点，几乎不剪
+## 15 · 击剑馆　回放 22:25–22:56　成片 40 秒　★重点，几乎不剪
 
-画面：他先动的手。角落出现击剑比分，最后他 16，你 10。
+画面：他先动的手。角落有击剑比分，最后他 16，你 10。
 
-| 谁 | 中文 | English |
+| 谁 | English | 意思 |
 |---|---|---|
-| 我 | 这间是干嘛的？ | What's this room for? |
-| 他 | 击剑。 | Fencing. |
-| 我 | 那剑呢？ | So where are the swor— |
-| | *他直接一拳* | |
-| 两人 | **【自由发挥】** 对打 14 秒 | **[improvise]** |
-| 我 | 暂停！暂停！ | Time out! Time out! |
-| 他 | 你在打什么字？ | What are you typing? |
-| 我 | 没什么。 | Nothing. |
+| 我 | Okay, what's this room? | 这间是干嘛的 |
+| 他 | Fencing. | 击剑 |
+| 我 | Oh, cool, so where are the swor— OW! | 那剑呢——哎哟！ |
+| 两人 | **【自由发挥】** 对打 14 秒，可以喊 *Not the face! It's all I got!* | 别打脸！我就剩这张脸了！ |
+| 我 | Time out! Time out! Shoelace! | 暂停！鞋带！ |
+| 他 | What are you typing? | 你在打什么字 |
+| 我 | Nothin'. I'm textin' my mom. | 没什么，给我妈发消息 |
 | | *钻石斧到手，慢动作* | |
-| 我 | 哈——哈——哈—— | HA. HA. HA. |
+| 我 | SAY HI TO MY MOM! | 跟我妈问好吧！ |
 | | *一秒后，斧子掉在地上* | |
-| 我 | ……掉了。 | ...I dropped it. |
-| 他 | 继续？ | Ready? |
+| 我 | ...I dropped my mom. | 我妈掉了 |
+| 他 | Ready? | 继续？ |
+| 我 | No. | 不 |
 | | *又是两拳* | |
 
-## 16 · 最底层和电梯　回放 28:04–28:45、29:12–29:32　成片 30 秒
+## 16 · 最底层和电梯　回放 28:04–28:45、29:12–29:32　成片 38 秒（含切走 7 秒）
 
-画面：旁观镜头拉远，两个人变成两个小点。电梯 18 秒升了 37 格，你们一路在打：他打中你 26 下，你打中他 9 下。
+画面：旁观镜头拉远，两个人变成两个小点。电梯 18 秒升了 37 格，你们一路在打。
 
-| 谁 | 中文 | English |
+| 谁 | English | 意思 |
 |---|---|---|
-| 我 | 这是什么地方？ | What is this place? |
-| 他 | 仓库。 | Storage. |
-| 我 | 装什么的？ | For what? |
-| 他 | 还没想好。 | Haven't decided. |
+| 我 | HELLOOO? | （回声） |
+| 我 | What is this, a basement? | 地下室？ |
+| 他 | Storage. | 仓库 |
+| 我 | For *what*?! | 装什么的？！ |
+| 他 | I haven't decided. | 还没想好 |
 | | *进电梯，轻松的电梯音乐* | |
-| 我 | 停战啊，坐电梯呢。 | Truce. We're in an elevator. |
+| 我 | Okay, truce. You can't fight in an elevator. It's the law. | 电梯里不能打架，法律规定的 |
 | | *他一拳* | |
-| 两人 | **【自由发挥】** 边升边打 | **[improvise]** |
-| 我 | 还——没——到——吗！ | ARE. WE. THERE. YET?! |
-| | *叮* | |
-| 他 | 到了。 | We're here. |
+| 我 | OW! That's illegal! | 你犯法了！ |
+| 两人 | **【自由发挥】** 边升边打 | |
+| 我 | This is worse than the time with the horse! | 比跟马那次还糟！ |
+| | **【切走】** *小电梯里，你和一匹马肩并肩站着，音乐照放，安静三秒* | |
+| 我 | ...So. Which floor? | 你去几楼？ |
+| | *马打了个响鼻。切回来，叮* | |
+| 他 | We're here. | 到了 |
 
-## 17 · 失足　回放 31:36–31:48　成片 18 秒
+## 17 · 失足　回放 31:36–31:48　成片 20 秒
 
 画面：你从地面一个洞口掉进了洞里，然后在竹林房间那张床上醒来。
 
-| 谁 | 中文 | English |
+| 谁 | English | 意思 |
 |---|---|---|
-| 我 | 看完了。说实话，我也能建。 | Okay, seen it all. Honestly? I could build this. |
-| 他 | 小心那个—— | Watch out for the— |
-| 我 | **【自由发挥】** 啊啊啊啊—— | AAAAAAH— |
+| 我 | Okay, you know what? I've seen it. It's fine. I could build this. | 看完了，还行，我也能建 |
+| 他 | Watch out for the— | 小心那个—— |
+| 我 | I could build this in, like, a week*ENNNNND*— | 我一个周末就——啊啊啊（话没说完就掉下去） |
 | | *黑屏。睁眼，竹林房间* | |
-| 他 | （远远地）你掉进我家了。 | *(far away)* You fell into my house. |
-| 我 | ……说了这张床归我。 | ...Told you it was mine. |
+| 他 | *(far away)* You fell into my house. | （远远地）你掉进我家了 |
+| 我 | ...See? I *called* this bed. | 看吧，这床是我的 |
 
 ## 18 · 回到餐厅　回放 32:34、32:48–33:00　成片 24 秒　★重点
 
-画面：他真的往地上丢了四个头，你真的摆了九个。
+画面：他真的往地上丢了四个头，你真的摆了九个。离你点菜正好过了快三十分钟。
 
-| 谁 | 中文 | English |
+| 谁 | English | 意思 |
 |---|---|---|
-| 我 | （看铜傀儡）他还在跑？ | Is he still running? |
-| 他 | 快到了。 | Almost there. |
-| 我 | 我点的菜呢？ | Where's my order? |
+| 我 | Is he still runnin'? | 他还在跑？ |
+| 他 | Almost there. | 快到了 |
+| 我 | I've been waitin' thirty minutes! Where's my food? | 我等了三十分钟了！ |
 | | *他往地上丢了四个头* | |
-| 他 | 上菜。 | Enjoy. |
-| 我 | 那我把客人也请来。 | Then I'll bring the customers. |
+| 他 | Enjoy. | 请慢用 |
+| 我 | Ew. ...You got ketchup? | 呃……有番茄酱吗？ |
+| 我 | You know what this place needs? People. | 这儿缺的是人 |
 | | *你一个接一个，摆了九个头* | |
-| 他 | ……终于有客人了。 | ...Finally. Customers. |
+| 我 | Table for nine! | 九位！ |
+| 他 | ...Finally. Customers. | 终于有客人了 |
 
-## 19 · 结尾　旁观镜头　成片 24 秒
+## 19 · 结尾　旁观镜头　成片 32 秒
 
-| 谁 | 中文 | English |
+| 谁 | English | 意思 |
 |---|---|---|
-| 我 | 行吧。你的比较大。 | Fine. Yours is bigger. |
-| 他 | 就只是大？ | Just bigger? |
-| 我 | 我的比较温馨。 | Mine's cozier. |
-| 他 | 你的床是偷的。 | Your bed is stolen. |
-| 我 | 借的。 | Borrowed. |
-| 我 | ……我今晚能住这儿吗？ | ...Can I stay tonight? |
-| 他 | Michael 那间空着。 | Michael's room is free. |
-| 我 | 他要是回来呢？ | What if he comes back? |
-| 他 | 那你得先赔他一块牌子。 | Then you owe him a sign. |
-| 我 | 那是你烧的！ | YOU burned it! |
+| 我 | Okay. Fine. Yours is bigger. | 行吧，你的大 |
+| 他 | Just bigger? | 就只是大？ |
+| 我 | Mine's cozier. | 我的温馨 |
+| 他 | You stole your bed. | 你的床是偷的 |
+| 我 | I *borrowed* it! | 借的！ |
+| | *安静一下* | |
+| 我 | ...Can I sleep here tonight? | 我今晚能睡这儿吗 |
+| 他 | Michael's room is free. | Michael 那间空着 |
+| 我 | What if he comes back? | 他要是回来呢 |
+| 他 | Then you owe him a sign. | 那你得赔他块牌子 |
+| 我 | YOU burned it! | 是你烧的！ |
+| 我 | Okay, you guys, tell us in the comments who won. | 评论区说说谁赢了 |
+| 他 | I won. | 我赢了 |
+| 我 | Don't *tell* 'em! | 别告诉他们！ |
 
 最后一镜（我来补拍，不动存档）：Michael 的房间，壁炉亮着，没有人。牌子插回去了，多了一行小字：
 
