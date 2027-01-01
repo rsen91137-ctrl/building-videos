@@ -47,6 +47,10 @@ public class Cam{
     idx++;if(idx>=total){rec=false;build=List.of();Actor.clear(m);Puppet.clear(m);Puppet.frames.clear();log(String.format("recorded %s %d frames in %.0fs",n,total,(System.nanoTime()-t0)/1e9));cur=null;return;}
     fakeMs=(long)(baseMs+idx*1000./fps);fakeNs=(long)(baseNs+idx*1e9/fps);double t=idx/fps;pose(t);advance(m,t);Actor.apply(m,t,1/fps);Puppet.apply(m,idx,1/fps);}
   static double baseMs,baseNs;static int sent;
+  // a beacon looks at its base only when game time % 80 == 0 ; with one picture a second the client can miss that for minutes and the beam never shows. So ask for it here, with the game's own check
+  static void beacons(Minecraft m){try{var c=net.minecraft.world.level.block.entity.BeaconBlockEntity.class;var f=c.getDeclaredField("levels");f.setAccessible(true);var u=c.getDeclaredMethod("updateBase",net.minecraft.world.level.Level.class,int.class,int.class,int.class);u.setAccessible(true);
+    int cx=(int)Math.floor(x)>>4,cz=(int)Math.floor(z)>>4,r=m.options.renderDistance().get();for(int i=-r;i<=r;i++)for(int j=-r;j<=r;j++){var ch=m.level.getChunkSource().getChunkNow(cx+i,cz+j);if(ch==null)continue;
+      for(var e:ch.getBlockEntities().values())if(c.isInstance(e)&&f.getInt(e)==0){var p=e.getBlockPos();int n=(Integer)u.invoke(null,m.level,p.getX(),p.getY(),p.getZ());if(n>0){f.setInt(e,n);log("beacon "+p.toShortString()+" levels "+n);}}}}catch(Throwable t){log("ERR beacons "+t);}}
   public static void frame(){try{step();}catch(Throwable t){t.printStackTrace();log("ERR "+t);cur=null;}}
   static void step()throws Exception{
     Minecraft m=Minecraft.getInstance();
@@ -58,6 +62,7 @@ public class Cam{
     if(m.gui.screen()!=null)m.gui.setScreen(null);
     place();
     if(saving)return;
+    if(!rec&&cur!=null&&frames%8==7)beacons(m);
     if(rec){if(idx==0&&warm==1){baseMs=fakeMs;baseNs=fakeNs;}recStep(m);if(warm==0&&idx==0){baseMs=fakeMs;baseNs=fakeNs;}return;}
     if(cur==null){
       Path f=DIR.resolve("cmd.txt");

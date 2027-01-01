@@ -90,11 +90,11 @@ shot('dawn3',328,345,[v,v.go(-2.4,.2,1.0)],time=23530,rd=22,each=clock(23530,239
 SOFT=('off4','lake3','deep4');TAIL=float(os.environ.get('TAIL',H))                        # the full half second after the cut only where two pictures overlap ; TAIL=.1 saves a tenth of the filming
 def write(H_,fps,name,only=None,stills=None):
     """only = names ; stills = list of fractions of the shot: single pictures instead of the take"""
-    dt=1/fps;C=['pack\tComplementaryUnbound_r5.10.1.zip'];rd=None;tot=0
+    dt=1/fps;C=['pack\tComplementaryUnbound_r5.10.1.zip'];rd=was=None;tot=0
     for n,s in SH.items():
         if only and n not in only:continue
         L=(s['b1']-s['b0'])*T+2*H;N=int(round((L-(0 if n in SOFT else H-TAIL))*fps));tot+=N
-        if s['rd']!=rd:rd=s['rd'];C.append(f'rd\t{rd}')
+        if s['rd']!=rd:rd=s['rd'];was=None;C.append(f'rd\t{rd}')
         K=keys(s['views'],L,fps,s['mode']);open(D+f'shots/{n}.key','w').write('\n'.join(K)+'\n');R=list(SK)
         ev={};[ev.setdefault(int(np.clip(round((e[0]+H)*fps),0,N-1)),[]).append(f's {e[1]} {e[2]} {e[3]} {e[4]}') for e in s['lamp']]
         back={(e[1],e[2],e[3]):e[5] for e in s['lamp']}
@@ -105,10 +105,11 @@ def write(H_,fps,name,only=None,stills=None):
         R+=[f'{N} s {x} {y} {z} {a}' for (x,y,z),a in back.items()]+[f'{N} n']          # afterwards everything as it was
         open(D+f'shots/{n}.pup','w').write('\n'.join(R)+'\n');X=np.array([[float(c) for c in k.split()] for k in K])
         cam=lambda i:'\t'.join(f'{v:.3f}' for v in X[i][1:6])
+        far=was is None or np.abs(X[0][1:4]-was).max()>60;was=X[0][1:4];pre=(150 if far else 40) if rd>12 else 40 if far else 14          # pictures thrown away first: one wait per picture, so in full HD the far chunks need many of them
         if stills:
             for j,u in enumerate(stills):i=int(u*(N-1));k=int(u*(len(X)-1));C+=[f'pup\t{n}\t{i}',f'shot\tq_{n}{j}\t{cam(k)}\t{X[k][6]:.0f}\t14\t{s["time"]}']
             C+=[f'pup\t{n}\t{N}']
-        else:C+=[f'pup\t{n}\t0',f'shot\tpre\t{cam(0)}\t{X[0][6]:.0f}\t{40 if rd>12 else 14}\t{s["time"]}',f'pup\t{n}',f'path\t{n}\t{fps}\t{N}\t4\t{X[0][6]:.0f}\t{s["time"]}',f'pup\t{n}\t{N}']
+        else:C+=[f'pup\t{n}\t0',f'shot\tpre\t{cam(0)}\t{X[0][6]:.0f}\t{pre}\t{s["time"]}',f'pup\t{n}',f'path\t{n}\t{fps}\t{N}\t4\t{X[0][6]:.0f}\t{s["time"]}',f'pup\t{n}\t{N}']
     open(D+f'showcase/{name}.txt','w').write('\n'.join(C+['pup\toff','quit'])+'\n');print(name,len(C),'lines',tot,'frames')
 if __name__=='__main__':
     st=[float(x) for x in os.environ['STILLS'].split()] if 'STILLS' in os.environ else None
