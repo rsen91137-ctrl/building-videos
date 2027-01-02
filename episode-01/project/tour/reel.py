@@ -5,14 +5,14 @@ import numpy as np,cv2
 import film,scene,mic,say
 from film import W,H,F,TK,RAW
 film.SAY.clear()                                                                            # the words of the film stay out: the reel has its own
-# (beats, kind, what, from second): F = the finished film, R = the recording, T = a showcase shot, B = black
-SEG=[(4,'F',None,144.95),(2,'F',None,24.2),(1,'R','tab',0),(1,'R','tab',1),(1,'R','tab',2),(1,'R','tab',3),(2,'T','bam',2.6),(3,'F',None,510.25),(4,'R',None,1837.02),(2,'T','bath2',1.6),(3,'T','rod',2.44),(6,'F',None,556.86),(.6,'B',None,0)]
+# (beats, kind, what, from second): F = the finished film, R = the recording, Z = one picture of it, the camera goes up to the words, T = a showcase shot, B = black
+SEG=[(4,'F',None,144.95),(2,'F',None,24.2),(1,'R','tab',0),(1,'R','tab',1),(1,'R','tab',2),(1,'R','tab',3),(2,'T','bam',2.6),(3,'Z',None,1835.9),(4,'R',None,1837.02),(2,'T','bath2',1.6),(3,'T','rod',2.27),(6,'F',None,556.86),(.6,'B',None,0)]
 HIT=[t-.06 for t in(635.0,635.3,635.75,636.45)]                                            # the four blows at the table, a little before each
 T0=np.r_[0,np.cumsum([int(s[0]*15) for s in SEG])].astype(int);N=int(T0[-1])
 S=[(k,x,HIT[int(a)] if x=='tab' else a) for _,k,x,a in SEG]
 # second, who, line of act 4, from, to (seconds in the spoken line), faster, the words
 SAY=[(.02,'me','06_06_me',0,None,1.10,'Heheheheh! Best day of my life!'),(3.0,'fr','09_09_fr',0,None,1,'Get.'),(3.5,'fr','09_10_fr',0,None,1,'Off.'),(4.0,'fr','09_11_fr',0,None,1,'My.'),(4.5,'fr','09_12_fr',0,None,1,'Table.'),
- (6.0,'me','21_07_me',.69,2.42,1.16,'Two hundred and fifty-five.'),(8.32,'me','21_12_me',.78,None,1,"Okay. It's a lot."),(10.62,'me','16_06_me',0,None,1.12,'You STOPPED lightning?!'),(12.0,'me','23_02_me',0,None,1.10,'I could build this in, like, a weekENNNNND-')]
+ (6.0,'me','21_07_me',.69,2.42,1.16,'Two hundred and fifty-five.'),(8.32,'me','21_12_me',.78,None,1,"Okay. It's a lot."),(10.72,'me','16_06_me',0,None,1.2,'You STOPPED lightning?!'),(12.0,'me','23_02_me',0,None,1.10,'I could build this in, like, a weekENNNNND-')]
 def spoken():
     o=[]
     for t,w,i,a,b,f,s in SAY:
@@ -34,8 +34,13 @@ def pictures(A=0,B=N):
         if u>=v:continue
         if k=='F':f0=int(round(a*F));g=(I for _,I in film.frames(f0+u-T0[j],f0+v-T0[j]))
         elif k=='B':g=(np.zeros((H,W,3),'u1') for _ in range(u,v))
+        elif k=='Z':I0=next(raw(x,'R',a,0,1));g=(near(I0,m) for m in range(u-T0[j],v-T0[j]))
         else:g=raw(x,k,a,u-T0[j],v-T0[j])
-        for i,I in zip(range(u,v),g):yield i,over(I if j<len(S)-2 else cv2.LUT(I,NIGHT),i) if k in 'FR' or x=='rod' else I
+        for i,I in zip(range(u,v),g):yield i,over(I if j<len(S)-2 else cv2.LUT(I,NIGHT),i) if k in 'FRZ' or x=='rod' else I
+def near(I,m):
+    """the axe and what is written on it: up to it, then on, slowly"""
+    p=film.lay.sm((m-5)/11);z=1+.72*p+.0035*max(0,m-16);w,h=W/z,H/z;cx=W/2+(1500-W/2)*p;cy=H/2+(840-H/2)*p;x=min(max(cx-w/2,0),W-w);y=min(max(cy-h/2,0),H-h)
+    return cv2.warpAffine(I,np.array([[z,0,-x*z],[0,z,-y*z]],'f4'),(W,H),flags=cv2.INTER_CUBIC)
 def raw(x,k,a,m0,m1):
     c=dict(k='i',name=x,a=a) if k=='T' else dict(k='v',a=a,speed=1);q=film.pipe(c,m0,m1-m0);last=None
     for m in range(m0,m1):
@@ -49,7 +54,7 @@ def sound(out):
     exec(a.replace("LEN=CL[-1]['i1']/30",f'LEN={N/30}'),g);exec(s[s.index('def box('):s.index('B=(M*.60')],g)
     R,mc,add,fxs,note,walk,tip,GA=[g[k] for k in('R','mc','add','fxs','note','walk','tip','GA')];import ears;beat=lambda b:b/2
     for j,(k,x,a) in enumerate(S):
-        if k=='B':continue
+        if k in 'BZ':continue
         t=T0[j]/30;d=(T0[j+1]-T0[j])/30
         if k=='F':c=next(c for c in film.C if c['at']<=a<c['at']+c['len']);a=c['a']+a-c['at'] if c['k']=='v' else None
         if k=='T' or a is None:continue
@@ -58,7 +63,7 @@ def sound(out):
     for j in range(4):note('bd',3+.5*j,12,.9);note('bass',3+.5*j,(1,1,1,-4)[j],.6);fxs('thud',3+.5*j,.45)
     for t,n in((2.,13),(5.,18),(9.5,13)):note('bell',t,n,.3);note('bell',t,n+5,.2);fxs('whoosh',t,.22,d=.25,peak=.7)
     fxs('impact',8.0,1.);add(mc('random/break',.7),8.0,.5)
-    walk(9.5,13.3,(6,11),.75,drum=2,dens=2);fxs('impact',10.53,.7);fxs('rumble',10.6,.5)
+    walk(9.5,13.3,(6,11),.75,drum=2,dens=2);fxs('impact',10.7,.8);add(mc('random/break',.6),10.7,.4);fxs('rumble',10.75,.5)
     u=np.arange(int(1.55*R))/R;f=1500*(160/1500)**(u/1.55);y=np.sin(2*np.pi*np.cumsum(f)/R)*np.minimum(1,u/.05)*.10;add(np.stack([y,y],1).astype('f4'),13.42,1.);fxs('impact',15.0,1.1);fxs('thud',15.0,1.);add(mc('damage/fallbig'),15.0,1.)
     n=int(N/30*R);X=[(t,x,-.16 if w=='me' else .16) for t,w,x,_ in SP];V=say.bus(X,n);M,MU=g['M'],g['MU'];comp=g['comp']
     B=(M*.60+GA+MU*.85)[:n];B*=10**(-19/20)/np.sqrt((B**2).mean());B=comp(B,-21,2.2,.12);dk=say.duck(V[:,0]+V[:,1],-6)[:,None];x=B*dk*.85+V;x*=10**(-17.2/20)/np.sqrt((x**2).mean());x=np.tanh(x*1.05)*.92
