@@ -1,6 +1,6 @@
-# 第四幕 · 实况参观 · 英文配音台词（第五稿）
+# 第四幕 · 实况参观 · 英文配音台词（第六稿）
 
-接在三分钟无声展示后面：第三幕是“广告片”，这一幕是“真实情况”。念英文那一栏，中文只是意思。画面里的事都是回放里真有的，台词是新写的，随便改。加起来约 8 分半，念稿的时候慢一点没关系。
+接在三分钟无声展示后面：第三幕是“广告片”，这一幕是“真实情况”。念英文那一栏，中文只是意思。画面里的事都是回放里真有的，台词是新写的，随便改。加起来约 12 分钟，念稿的时候慢一点没关系。
 
 ## 怎么演
 
@@ -17,13 +17,16 @@
 - 偶尔转头跟观众说话：“you guys”。只有“我”会这样。
 - 念错、笑场都留着，往往比稿子好。**【自由发挥】** 的地方不用看稿。
 
-## 贯穿全片的五条线
+## 贯穿全片的八条线
 
 1. 他说“别乱动”，你一路在动。角落计数器 HEADS BURNED：28 → 36 → 43 → 51。
 2. 他也慢慢被带坏：摆头、拆牌子、烧牌子、给你“上菜”。
 3. Michael 的牌子：被拆，被烧，结尾还回去。
 4. 餐厅没有客人：第二幕他说 “Nobody yet”，最后你摆了九个头，客人到齐。
-5. **Road House**：在水窗餐厅被他从桌上打下来，你学到了这招；到了击剑馆，你每打中一拳就说一句，不管合不合适。他一直不懂，电梯里突然自己用上了，结尾再用它收场。用你自己的声音说，别剪原片。
+5. **Road House**：在水窗餐厅被他从桌上打下来，你学到了这招；到了击剑馆，你每打中一拳就说一句，不管合不合适。他一直不懂，电梯里突然自己用上了，决斗时你用它打死他，结尾他再用它收场。
+6. **会咬人的“沙拉”**：甜浆果丛扎了你三回（4:44、8:12、32:27，一共十下），你一直以为是沙拉。
+7. **那把 255 的斧子**：刷铁机下面翻出来，打死他一次，说“什么斧子”，结尾决斗再掏出来。
+8. **“这是什么？”**：你一路问，他一句话答。灯、栏杆、台面、香皂、潮涌核心、避雷针，每样出一张小卡片写清用的什么方块，给以后的建筑教程铺路，清单见 [`tutorials.md`](../tutorials.md)。用你自己的声音说，别剪原片。
 
 ---
 
@@ -34,9 +37,9 @@
 | 我 | Okay, you guys, so that was the commercial. | 刚才那段是广告 |
 | 他 | It's a showcase. | 那叫展示片 |
 | 我 | Here's what *really* happened. | 真实情况是这样的 |
-| 我 | By the end of this video I'm dead, he's a criminal, and there's fifty-one heads on fire. | 看到最后：我死了，他成了罪犯，还烧了 51 个头 |
+| 我 | By the end of this video I'm dead, he's dead *twice*, and there's fifty-one heads on fire. | 看到最后：我死一次，他死两次，还烧了 51 个头 |
 | 他 | ...Fifty-one? | 五十一个？ |
-| 我 | I counted. | 我数了 |
+| 我 | *That's* the part that bothers you? | 你就关心这个？ |
 
 ## 1 · 坐矿车　回放 0:08–0:42　成片 21 秒
 
@@ -98,7 +101,7 @@
 | 我 | So where are all the customers? | 客人呢？ |
 | 他 | ...Not yet. | 还没有 |
 
-## 5 · 客厅和珊瑚鱼缸　回放 6:54–7:28、7:45–7:59　成片 22 秒
+## 5 · 客厅和珊瑚鱼缸　回放 6:54–7:28、7:45–7:59、8:11–8:15　成片 38 秒
 
 后半段在水里，声音我会加闷。
 
@@ -107,6 +110,11 @@
 | 我 | Oh, so this is the famous couch. | 这就是那个沙发 |
 | 他 | Sit down. | 坐 |
 | 我 | No way. I sit down, I live here. That's how they get ya. | 坐下就走不了了，他们就是这么套路人的 |
+| | *7:11 你抬头看吊灯，看了两秒* | |
+| 我 | Ooh, nice lamp. What's it made of? | 灯不错，什么做的 |
+| 他 | A fence. And tripwire hooks. | 栅栏，加绊线钩 |
+| 我 | Tripwire?! It's a *trap*?! | 绊线？！是陷阱？！ |
+| 他 | It's a lamp. | 是灯 |
 | | *切到水里* | |
 | 我 | Is this a fish tank? | 这是鱼缸？ |
 | 他 | Yeah. | |
@@ -114,6 +122,10 @@
 | 他 | Yeah. | |
 | 我 | ...Am I the fish? | 我是鱼？ |
 | 他 | Yeah. | |
+| | *8:12 回到客厅，你又踩进浆果丛，连扎三下* | |
+| 我 | OW! Ow! You got salad in the *livin' room*?! | 客厅里也有沙拉？！ |
+| 他 | It's a plant. | 那是盆栽 |
+| 我 | It's a *guard dog*! | 那是看门狗！ |
 
 ## 6 · 岩浆垃圾桶　回放 8:23–8:28、8:54–8:59　成片 26 秒
 
@@ -142,7 +154,18 @@
 | 他 | It's for enchanting. | 附魔用的 |
 | 我 | Oh, thank God. I thought you were better than me. | 吓死我了，还以为你比我强 |
 
-## 8 · 水窗餐厅和厨房　回放 10:23–10:48、11:40–11:54　成片 48 秒　★重点
+## 8 · 栏杆　回放 9:59–10:03　成片 10 秒
+
+| 谁 | English | 意思 |
+|---|---|---|
+| 我 | I like the railing. | 栏杆不错 |
+| 他 | It's piston heads. | 是活塞头 |
+| 我 | ...Did you say *heads*? | 你是说“头”吗？ |
+| 他 | No. | 没有 |
+| 我 | You said *heads*. | 你说了“头” |
+| 他 | Don't burn my railing. | 别烧我的栏杆 |
+
+## 9 · 水窗餐厅和厨房　回放 10:23–10:48、11:10–11:20、11:40–11:54　成片 58 秒　★重点
 
 | 谁 | English | 意思 |
 |---|---|---|
@@ -161,7 +184,13 @@
 | 我 | *(on the floor)* ...Whoa. That was so *Road House*. | （趴在地上，佩服）哇，太 Road House 了 |
 | 他 | What? | 什么？ |
 | 我 | Nothin'. I'm usin' that. | 没什么，这招我学走了 |
-| | *厨房，你往灶火里丢了 8 个头，计数器 36* | |
+| | *11:10 厨房，你绕着台面看了一圈* | |
+| 我 | How come your counter's so smooth? Mine's all bumpy. | 你这台面怎么这么平？我的坑坑洼洼 |
+| 他 | It's walls. I took the posts out. | 是石墙，我把柱子去掉了 |
+| 我 | So what's holdin' it up? | 那靠什么撑着？ |
+| 他 | Nothing. | 什么都没有 |
+| | *你慢慢往后退了两步* | |
+| | *11:40 你往灶火里丢了 8 个头，计数器 36* | |
 | 我 | Okay, you guys, welcome to my cooking show. | 欢迎收看我的做菜节目 |
 | 他 | What is that? | 那是什么 |
 | 我 | It's a head. | 是个头 |
@@ -171,7 +200,19 @@
 | 他 | ...Looks better there. | 摆这儿好看 |
 | 我 | Oh my God. He's doin' it. He's one of us! | 他也开始了！自己人！ |
 
-## 9 · 楼上卧室　回放 14:14、14:33–14:38　成片 15 秒
+## 10 · 浴室　回放 12:10–12:21　成片 13 秒
+
+| 谁 | English | 意思 |
+|---|---|---|
+| 我 | Ooh, an egg! | 哦，有个蛋！ |
+| 他 | That's soap. | 那是香皂 |
+| 我 | It's a *turtle egg*. | 这是海龟蛋 |
+| 他 | It's soap. | 是香皂 |
+| 我 | Well, if my soap hatches, I'm keepin' it. | 要是香皂孵出来了，归我 |
+| 他 | It's not gonna hatch. | 孵不出来的 |
+| 我 | *(whispering to the egg)* Don't listen to him. | （小声对蛋说）别听他的 |
+
+## 11 · 楼上卧室　回放 14:14、14:33–14:38　成片 15 秒
 
 | 谁 | English | 意思 |
 |---|---|---|
@@ -183,7 +224,7 @@
 | 他 | Take them away. | 拿走 |
 | 我 | C'mon, kids. He said no. | 走吧孩子们，他不同意 |
 
-## 10 · Michael 的家　回放 15:37–16:00　成片 25 秒
+## 12 · Michael 的家　回放 15:37–16:00　成片 25 秒
 
 前五句认真说，别搞笑。
 
@@ -198,7 +239,19 @@
 | 他 | What are you doing? | 你干嘛 |
 | 我 | I'm warmin' it up for him! | 帮他把屋子烧暖和！ |
 
-## 11 · 给 Michael 的礼物　回放 17:45–18:06　成片 29 秒　★重点
+## 13 · 海带缸　回放 17:02–17:16　成片 12 秒
+
+在水里，声音我会加闷。
+
+| 谁 | English | 意思 |
+|---|---|---|
+| 我 | Who are all these little square guys? | 这些小方块是谁啊 |
+| 他 | Conduits. | 潮涌核心 |
+| 我 | Hey, buddy! | 嘿，哥们！ |
+| 他 | They're not alive. | 它们不是活的 |
+| 我 | ...He blinked. | 他眨眼了 |
+
+## 14 · 给 Michael 的礼物　回放 17:45–18:06　成片 29 秒　★重点
 
 | 谁 | English | 意思 |
 |---|---|---|
@@ -218,7 +271,7 @@
 
 “Borrowing” 是第二幕你拆村民房子时说的，这次轮到他。
 
-## 12 · 工坊　回放 19:53–19:57　成片 15 秒
+## 15 · 工坊　回放 19:53–19:57　成片 15 秒
 
 | 谁 | English | 意思 |
 |---|---|---|
@@ -230,7 +283,27 @@
 | 他 | Not anymore. | 现在没写了 |
 | 我 | ...You're a monster. I'm so proud. | 你是魔鬼，我好骄傲 |
 
-## 13 · 竹林楼梯和海底温泉　回放 20:48–21:30　成片 45 秒　★★最重点
+## 16 · 白色的避雷针　回放 20:08–20:16　成片 30 秒　★重点
+
+画面：你抬着头绕着它看了整整 8 秒。这是全片讲得最细的一样东西。
+
+| 谁 | English | 意思 |
+|---|---|---|
+| 我 | Hey, what's that white thing? | 那个白的是什么 |
+| 他 | A lightning rod. | 避雷针 |
+| 我 | No, it's not. Lightnin' rods are *orange*. | 不可能，避雷针是橙色的 |
+| 他 | They turn white when they get hit. For, like, half a second. | 被雷劈中会变白，就半秒 |
+| 我 | ...It's *still* white. | 它一直是白的啊 |
+| 他 | I stopped it there. | 我让它停在那一刻了 |
+| | *音乐停一拍。小卡片：POWERED = TRUE* | |
+| 我 | You stopped *lightning*?! | 你把闪电停住了？！ |
+| 他 | With a debug stick. | 用调试棒 |
+| 我 | I got a stick! | 我也有棍子！ |
+| 他 | Not that stick. | 不是那种棍子 |
+| 我 | ...It's a good stick. | ……我这根挺好的 |
+| 我 | You guys want him to teach you that? Tell us in the comments. | 想让他教你们吗？评论区告诉我们 |
+
+## 17 · 竹林楼梯和海底温泉　回放 20:48–21:30　成片 45 秒　★★最重点
 
 全片最慢的一段。前面越吵，这里越安静越好，停顿都留够。
 
@@ -254,7 +327,7 @@
 | 他 | Don't you have water at your place? | 你那儿不是也有水吗 |
 | 我 | That's a leak. I have a leak. | 那是漏水 |
 
-## 14 · 两个坐垫　回放 21:44–21:50　成片 8 秒
+## 18 · 两个坐垫　回放 21:44–21:50　成片 8 秒
 
 | 谁 | English | 意思 |
 |---|---|---|
@@ -262,7 +335,7 @@
 | 他 | They're the same. | 它俩一样 |
 | 我 | That's why you live alone. | 怪不得你一个人住 |
 
-## 15 · 击剑馆　回放 22:25–22:56　成片 40 秒　★重点，几乎不剪
+## 19 · 击剑馆　回放 22:25–22:56　成片 40 秒　★重点，几乎不剪
 
 画面：他先动的手。角落有击剑比分，最后他 16，你 10。
 
@@ -291,7 +364,7 @@
 | 我 | No. | 不 |
 | | *又是两拳* | |
 
-## 16 · 最底层和电梯　回放 28:04–28:45、29:12–29:32　成片 38 秒（含切走 7 秒）
+## 20 · 最底层和电梯　回放 28:04–28:45、29:12–29:32　成片 38 秒（含切走 7 秒）
 
 画面：旁观镜头拉远，两个人变成两个小点。电梯 18 秒升了 37 格，你们一路在打。
 
@@ -316,7 +389,37 @@
 | | *马打了个响鼻。切回来，叮* | |
 | 他 | We're here. | 到了 |
 
-## 17 · 失足　回放 31:36–31:48　成片 20 秒
+## 21 · 刷铁机　回放 30:29–30:48　成片 36 秒　★重点
+
+画面：箱子里 455 个铁块，混着一把锋利 255 的下界合金斧。他先打了你一拳，你一下就把他打死了。
+
+| 谁 | English | 意思 |
+|---|---|---|
+| 他 | Iron farm. | 刷铁机 |
+| 我 | You *grow* iron? | 你种铁？ |
+| 他 | The golems drop it. | 铁傀儡掉的 |
+| 我 | When? | 什么时候掉？ |
+| 他 | When they die. | 死的时候 |
+| 我 | ...And *I'm* the bad guy? | 合着我才是坏人？ |
+| | *你翻箱子* | |
+| 我 | Iron, iron, iron, iron... *ooh*. | 铁，铁，铁，铁……哦？ |
+| | *30:33.8 你拿出那把斧子* | |
+| 我 | "Sharpness two hundred and fifty-five." Is that a lot? | “锋利 255”，这算多吗 |
+| 他 | The max is five. | 最高是 5 |
+| 我 | So it's... more than five. | 所以……比 5 多 |
+| 他 | Put it back. | 放回去 |
+| | *30:36.4 他一拳* | |
+| 我 | OW! Okay, okay! I'm puttin' it b— | 好好好，我放回—— |
+| | *30:37.5 一斧子，他没了。安静三秒* | |
+| 我 | ...Okay. It's a lot. | 好吧，挺多的 |
+| | *旁观镜头：楼上卧室，他在自己床上睁眼* | |
+| 他 | *(far away)* Did you just *kill* me? | （远远地）你刚把我打死了？ |
+| 我 | No! You fell! | 没有！你摔的！ |
+| | *30:47 他跑回来了* | |
+| 他 | Where's the axe? | 斧子呢 |
+| 我 | What axe? | 什么斧子？ |
+
+## 22 · 失足　回放 31:36–31:48　成片 20 秒
 
 画面：你从地面一个洞口掉进了洞里，然后在竹林房间那张床上醒来。
 
@@ -326,17 +429,19 @@
 | 他 | Watch out for the— | 小心那个—— |
 | 我 | I could build this in, like, a week*ENNNNND*— | 我一个周末就——啊啊啊（话没说完就掉下去） |
 | | *黑屏。睁眼，竹林房间* | |
-| 他 | *(far away)* You fell into my house. | （远远地）你掉进我家了 |
+| 他 | *(far away)* ...You *actually* fell. | （远远地）你是真摔了 |
 | 我 | ...See? I *called* this bed. | 看吧，这床是我的 |
 
-## 18 · 回到餐厅　回放 32:26–32:34、32:48–33:00　成片 28 秒　★重点
+## 23 · 回到餐厅　回放 32:26–32:34、32:48–33:00　成片 31 秒　★重点
 
 画面：他真的往地上丢了四个头，你真的摆了九个。离你点菜正好过了快三十分钟。
 
 | 谁 | English | 意思 |
 |---|---|---|
 | | *32:27 你又踩进同一种浆果丛，扎了四下* | |
-| 我 | OW! Okay, salad's still fresh. | 哎哟！行，沙拉还挺新鲜 |
+| 我 | OW! Ow! It got me *again*! | 又扎我！ |
+| 他 | *(far away)* Stop stepping on it. | （远远地）别踩它 |
+| 我 | *It* stepped on *me*! | 是它踩我！ |
 | 我 | Is he still runnin'? | 他还在跑？ |
 | 他 | Almost there. | 快到了 |
 | 我 | I've been waitin' thirty minutes! Where's my food? | 我等了三十分钟了！ |
@@ -348,7 +453,9 @@
 | 我 | Table for nine! | 九位！ |
 | 他 | ...Finally. Customers. | 终于有客人了 |
 
-## 19 · 结尾　旁观镜头　成片 38 秒
+## 24 · 决斗　回放 35:18–35:45　成片 44 秒　★重点
+
+画面：基地顶上的沙漠。他连打你 15 拳，你一下都没打中，最后一下用的是那把 255 的斧子。角落比分 0–0 跳到 15–1。
 
 | 谁 | English | 意思 |
 |---|---|---|
@@ -357,6 +464,45 @@
 | 我 | Mine's easier to clean. | 我的好打扫 |
 | 他 | It's one room. | 你就一间屋 |
 | 我 | *Exactly!* | 就是啊！ |
+| 我 | Okay, you guys, tell us in the comments who won. | 评论区说说谁赢了 |
+| 他 | I won. | 我赢了 |
+| 我 | Don't *tell* 'em! ...And *I* won. | 别告诉他们！……再说是我赢了 |
+| | *35:20.2 他一拳* | |
+| 我 | OW! I won! OW! I *won*! | 挨一拳喊一次，越喊越虚 |
+| 他 | Who won? | 每隔几拳问一次，面无表情：谁赢了？ |
+| 我 | Me! OW! ...Mostly me! OW! | 我！……大部分是我！ |
+| | *35:42，15–0* | |
+| 我 | Okay! Okay! You w— hey, what's that behind you? | 行行行，你赢——诶，你后面是什么？ |
+| 他 | What? | 什么？ |
+| | *35:42.5 慢动作，还是那把斧子。一下。15–1* | |
+| 我 | ***Road House.*** | |
+| | *他没了。沙漠，只有风声* | |
+| 我 | ...*I* won. | ……我赢了 |
+
+## 25 · X 光　回放 35:48–37:42　成片 85 秒　★★最重点
+
+画面：你开了旁观模式，先飞上天，再钻进石头里。石头全变透明，整座基地悬在黑暗里：瀑布一样的海带、紫水晶洞、倒挂的金字塔。这段你飞得太快，我会在同一条路线上放慢了重拍，跟你的原画面接着用。
+
+| 谁 | English | 意思 |
+|---|---|---|
+| 我 | Okay, while he's walkin' back, lemme show you guys somethin'. | 趁他走回来，给你们看个东西 |
+| | *从天上往下看，沙漠上只有一座黑金字塔* | |
+| 我 | See, from up here? It's a pyramid. Big deal. | 从上面看，就一金字塔，有什么了不起 |
+| | *钻进石头。声音全没了，音乐慢慢起来* | |
+| 我 | ...Oh my God. | |
+| | *六秒不说话* | |
+| 我 | That's the restaurant. ...That's the *other* restaurant. | 那是餐厅……那是另一个餐厅 |
+| 我 | And the pyramid goes *down*. Who builds a pyramid *down*?! | 金字塔还往下长，谁往下建金字塔啊 |
+| | *再停四秒* | |
+| 我 | We walked around for half an hour, and we saw, like... *that* bit. | 逛了半个小时，就看了那么一小块 |
+| 他 | *(far away)* You done? | （远远地）看完了吗 |
+| 我 | How long did this take you? | 你建了多久 |
+| 他 | A while. | 挺久的 |
+| 我 | Mine took an afternoon. I had a nap in the middle. | 我建了一下午，中间还睡了一觉 |
+| 他 | ...I could tell. | 看得出来 |
+| 我 | ...Okay. You win. | 行，你赢了 |
+| 他 | Thank you. | 谢谢 |
+| 我 | Don't make it weird. | 别肉麻 |
 | | *安静一下* | |
 | 我 | ...Can I sleep here tonight? | 我今晚能睡这儿吗 |
 | 他 | You have a bed. | 你有床啊 |
@@ -365,10 +511,7 @@
 | 我 | What if he comes back? | 他要是回来呢 |
 | 他 | Then you owe him a sign. | 那你得赔他块牌子 |
 | 我 | YOU burned it! | 是你烧的！ |
-| 我 | Okay, you guys, tell us in the comments who won. | 评论区说说谁赢了 |
-| 他 | I won. | 我赢了 |
-| 我 | Don't *tell* 'em! | 别告诉他们！ |
-| | *他一拳，画面直接切黑* | |
+| | *一拳，画面直接切黑* | |
 | 他 | Road House. | |
 
 最后一镜（我来补拍，不动存档）：Michael 的房间，壁炉亮着，没有人。牌子插回去了，多了一行小字：
@@ -378,4 +521,4 @@
 > (sorry about
 > the sign)
 
-停两秒，出统计：HEADS BURNED 51 · SIGNS BURNED 1 · CUSTOMERS 9。完。
+停两秒，出统计：HEADS BURNED 51 · SIGNS BURNED 1 · CUSTOMERS 9 · SALAD BITES 10 · LANDLORDS 2。完。
