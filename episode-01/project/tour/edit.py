@@ -18,7 +18,7 @@ EDIT={
 6:dict(clips=[V(500.8,506.4),I('lava',None,tail=.15),V(530.8,544.7)],lead=.6,at={"Buddy, that's":505.0,'Things go':('#1',.12),'Just trash. Got':530.95,'Heheheheh':534.3,'...Whose':('+',.2)}),      # 'just trash' - and his bag shows 64 heads
 7:dict(clips=[V(567.4,569.4,1,1.5),V(571.4,577.0,1,1.5)]),
 8:dict(clips=[V(599.4,602.7),I('rail')],at={"It's piston":'#1'}),
-9:dict(clips=[V(617.6,624.4),I('win',None),V(624.4,647.2),V(669.4,682.2),V(695.4,715.2)],lead=.3,over=1,at={'I got a view':('#1',.2),'Lemme':'#2','What about now':633.2,'...Whoa':637.8,'How come':('#3',.4),'Okay, you guys':695.6,'...Looks better':706}),
+9:dict(clips=[V(617.6,624.4),I('win',None),V(624.4,647.2),V(670.4,679.2),V(695.4,715.2)],lead=.3,over=1,at={'I got a view':('#1',.2),'Lemme':'#2','What about now':633.2,'...Whoa':637.8,'How come':('#3',.4),'Okay, you guys':695.6,'...Looks better':706}),
 10:dict(clips=[V(729.6,732.4),I('egg',None,.2),V(735.4,740.2),I('wc'),V(741.2,747.6)],at={'Ooh, an egg':('#1',.1),"...You're just":('#3',.5),'...Ooh':'#4','Don\'t listen':745.2}),
 11:dict(clips=[V(850.6,853.9,1,1.35),B(1.5,'sleep'),V(874.3,876.4,1,1.35),F(876.2,gamma=1.7),V(876.3,879.6,1,1.35)],at={"Mornin'":('#2',.2),"That's Doug":('#3',.25),"C'mon, kids":('#4',.3)}),
 12:dict(clips=[V(935,960.2)],at={'What are you doing':953.0}),
