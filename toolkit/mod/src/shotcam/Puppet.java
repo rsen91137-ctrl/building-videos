@@ -3,6 +3,7 @@ import net.minecraft.client.Minecraft;import net.minecraft.client.multiplayer.Cl
 /** Stand-in players driven by a file: one line per frame and figure. Client side only.
  *  skin N file wide|slim
  *  f m id villager|iron_golem x y z body head pitch hurt · f e id byte (entity event) · f c x y z stage (cracks) · f b x y z (break) · f s x y z state (set) · f w command without the slash (time set 23000) · f p particle x y z n spread speed
+ *  f m also takes any animal: horse:white:none:saddle:flip (colour, markings ; flip = upside down) · f h id eat|stand|mouth 0|1 (what a horse does) · f t x y z state colour glow line_1|line_2|.. (a sign with text, _ = space)
  *  villager:PROFESSION:TYPE:sleep lies on its back, feet at x y z, head away from the body yaw + 90 · f k id x y z state|@x,y,z (a loose block, anywhere, for falling and flying pieces; @ = what stands there now; gone in frames without its line)
  *  crouch: 0 stands · 1 crouches · 2 lies on its back (feet at x y z, head away from body yaw + 90) · 3 sits (y = seat - 0.6) · 4 swims (head pitch tilts it)
  *  f id x y z body head pitch crouch swing hurt walk arms raX raY raZ laX laY laZ roll skin parts item     (parts: a = all, r / l = only that arm; arms 1 = use the arm angles, radians) */
@@ -23,7 +24,7 @@ public class Puppet extends RemotePlayer{
         skins.put(n,PlayerSkin.insecure(new ClientAsset.ResourceTexture(id,id),null,null,w[3].equals("slim")?PlayerModelType.SLIM:PlayerModelType.WIDE));continue;}
       int i=Integer.parseInt(w[0]);while(frames.size()<=i)frames.add(new ArrayList<>());frames.get(i).add(w);}
     apply(m,0,1/24.);Cam.log("puppets "+live.size()+" frames "+frames.size());}
-  static void apply(Minecraft m,int i,double dt){if(frames.isEmpty())return;while(last<Math.min(i,frames.size()-1)){last++;for(String[] w:frames.get(last))if("ecbspw".contains(w[1]))try{event(m,w);}catch(Exception e){Cam.log("ERR "+String.join(" ",w)+" "+e);}}
+  static void apply(Minecraft m,int i,double dt){if(frames.isEmpty())return;while(last<Math.min(i,frames.size()-1)){last++;for(String[] w:frames.get(last))if("ecbspwht".contains(w[1]))try{event(m,w);}catch(Exception e){Cam.log("ERR "+String.join(" ",w)+" "+e);}}
     var seen=new HashSet<Integer>();for(String[] w:frames.get(Math.min(i,frames.size()-1))){if(w[1].equals("m")){mob(m,w,i);continue;}if(w[1].equals("k")){seen.add(Integer.parseInt(w[2]));try{loose(m,w);}catch(Exception e){Cam.log("ERR "+String.join(" ",w)+" "+e);}continue;}if(!Character.isDigit(w[1].charAt(0)))continue;int n=Integer.parseInt(w[1]);Puppet a=live.get(-900-n);boolean first=a==null;if(first){a=new Puppet(m.level,n);live.put(-900-n,a);}
       float[] v=new float[22];for(int k=2;k<21;k++)v[k]=k==20?0:Float.parseFloat(w[k]);double x=Double.parseDouble(w[2]),y=Double.parseDouble(w[3]),z=Double.parseDouble(w[4]);
       a.setPos(x,y,z);a.xo=a.xOld=x;a.yo=a.yOld=y;a.zo=a.zOld=z;a.yBodyRot=a.yBodyRotO=v[5];a.setYRot(v[6]);a.yRotO=a.yHeadRot=a.yHeadRotO=v[6];a.setXRot(v[7]);a.xRotO=v[7];
@@ -33,6 +34,9 @@ public class Puppet extends RemotePlayer{
   static BlockPos at(String[] w,int k){return new BlockPos(Integer.parseInt(w[k]),Integer.parseInt(w[k+1]),Integer.parseInt(w[k+2]));}
   static void event(Minecraft m,String[] w)throws Exception{var l=m.level;switch(w[1]){
     case "e":mobs.get(Integer.parseInt(w[2])).handleEntityEvent(Byte.parseByte(w[3]));break;
+    case "h":{var F=net.minecraft.world.entity.animal.equine.AbstractHorse.class.getDeclaredMethod("setFlag",int.class,boolean.class);F.setAccessible(true);F.invoke(mobs.get(Integer.parseInt(w[2])),w[3].equals("eat")?16:w[3].equals("stand")?32:64,w[4].equals("1"));break;}
+    case "t":{var p=at(w,2);put(l,p,net.minecraft.commands.arguments.blocks.BlockStateParser.parseForBlock(net.minecraft.core.registries.BuiltInRegistries.BLOCK,w[5],false).blockState());var L=new ArrayList<net.minecraft.network.chat.Component>();String[] q=(w.length>8?w[8]:"").split("[|]",-1);for(int k=0;k<4;k++)L.add(net.minecraft.network.chat.Component.literal(k<q.length?q[k].replace('_',' '):""));
+      ((net.minecraft.world.level.block.entity.SignBlockEntity)l.getBlockEntity(p)).setText(new net.minecraft.world.level.block.entity.SignText(L,L,net.minecraft.world.item.DyeColor.valueOf(w[6].toUpperCase()),w[7].equals("1")),net.minecraft.world.level.block.entity.SignTextSlot.FRONT);break;}
     case "c":{var p=at(w,2);l.destroyBlockProgress(p.hashCode(),p,Integer.parseInt(w[5]));break;}
     case "w":Cam.cmd(m,String.join(" ",Arrays.copyOfRange(w,2,w.length)));break;
     case "b":{var p=at(w,2);l.destroyBlockProgress(p.hashCode(),p,-1);l.addDestroyBlockEffect(p,l.getBlockState(p));put(l,p,net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());break;}
@@ -43,7 +47,10 @@ public class Puppet extends RemotePlayer{
       else s=net.minecraft.commands.arguments.blocks.BlockStateParser.parseForBlock(net.minecraft.core.registries.BuiltInRegistries.BLOCK,w[6],false).blockState();
       var c=net.minecraft.world.entity.item.FallingBlockEntity.class.getDeclaredConstructor(net.minecraft.world.level.Level.class,double.class,double.class,double.class,BlockState.class);c.setAccessible(true);a=c.newInstance(m.level,x,y,z,s);a.setId(-2000-n);a.setNoGravity(true);a.noPhysics=true;loose.put(n,a);m.level.addEntity(a);}
     a.setPos(x,y,z);a.xo=a.xOld=x;a.yo=a.yOld=y;a.zo=a.zOld=z;a.setDeltaMovement(0,0,0);}
-  static void mob(Minecraft m,String[] w,int i){int n=Integer.parseInt(w[2]);var a=mobs.get(n);if(a==null){var c=net.minecraft.world.entity.EntitySpawnReason.COMMAND;a=w[3].equals("iron_golem")?net.minecraft.world.entity.EntityTypes.IRON_GOLEM.create(m.level,c):net.minecraft.world.entity.EntityTypes.VILLAGER.create(m.level,c);a.setId(-950-n);
+  static void mob(Minecraft m,String[] w,int i){int n=Integer.parseInt(w[2]);var a=mobs.get(n);if(a==null){var c=net.minecraft.world.entity.EntitySpawnReason.COMMAND;a=w[3].equals("iron_golem")?net.minecraft.world.entity.EntityTypes.IRON_GOLEM.create(m.level,c):w[3].startsWith("villager")?net.minecraft.world.entity.EntityTypes.VILLAGER.create(m.level,c):(net.minecraft.world.entity.Mob)net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.parse(w[3].split(":")[0])).create(m.level,c);a.setId(-950-n);
+      if((":"+w[3]+":").contains(":flip:")){a.setCustomName(net.minecraft.network.chat.Component.literal("Dinnerbone"));a.setCustomNameVisible(false);}
+      if((":"+w[3]+":").contains(":saddle:"))a.setItemSlot(net.minecraft.world.entity.EquipmentSlot.SADDLE,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.SADDLE));
+      if(a instanceof net.minecraft.world.entity.animal.equine.Horse h)try{String[] q=w[3].split(":");var V=net.minecraft.world.entity.animal.equine.Variant.valueOf(q[1].toUpperCase());var K=net.minecraft.world.entity.animal.equine.Markings.valueOf(q[2].toUpperCase());var F=h.getClass().getDeclaredMethod("setVariantAndMarkings",V.getClass(),K.getClass());F.setAccessible(true);F.invoke(h,V,K);}catch(Exception e){Cam.log("ERR horse "+e);}
       if(a instanceof net.minecraft.world.entity.npc.villager.Villager v){String[] q=w[3].split("[:]");var R=net.minecraft.core.registries.BuiltInRegistries.VILLAGER_PROFESSION;var D=net.minecraft.core.registries.BuiltInRegistries.VILLAGER_TYPE;
         if(q.length>1)v.setVillagerData(v.getVillagerData().withProfession(R.getOrThrow(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.VILLAGER_PROFESSION,Identifier.parse(q[1])))));
         if(q.length>2)v.setVillagerData(v.getVillagerData().withType(D.getOrThrow(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.VILLAGER_TYPE,Identifier.parse(q[2])))));}}
