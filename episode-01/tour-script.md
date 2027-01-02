@@ -1,6 +1,6 @@
-# 第四幕 · 实况参观 · 英文配音台词（第二稿）
+# 第四幕 · 实况参观 · 英文配音台词（第三稿）
 
-接在三分钟无声展示后面。念英文那一栏，中文只是意思。画面里的事都是回放里真有的，台词是新写的，随便改。加起来约 8 分钟。
+接在三分钟无声展示后面：第三幕是“广告片”，这一幕是“真实情况”。念英文那一栏，中文只是意思。画面里的事都是回放里真有的，台词是新写的，随便改。加起来约 8 分钟，念稿的时候慢一点没关系。
 
 ## 怎么演
 
@@ -26,11 +26,13 @@
 
 ---
 
-## 0 · 先剧透　打斗、烧头、摔死各闪一下　成片 14 秒
+## 0 · 先剧透　打斗、烧头、摔死各闪一下　成片 18 秒
 
 | 谁 | English | 意思 |
 |---|---|---|
-| 我 | Okay, so my buddy invited me to see his cave. | 我哥们请我去看他的山洞 |
+| 我 | Okay, you guys, so that was the commercial. | 刚才那段是广告 |
+| 他 | It's a showcase. | 那叫展示片 |
+| 我 | Here's what *really* happened. | 真实情况是这样的 |
 | 我 | By the end of this video I'm dead, he's a criminal, and there's fifty-one heads on fire. | 看到最后：我死了，他成了罪犯，还烧了 51 个头 |
 | 他 | ...Fifty-one? | 五十一个？ |
 | 我 | I counted. | 我数了 |
@@ -317,17 +319,19 @@
 | 我 | Table for nine! | 九位！ |
 | 他 | ...Finally. Customers. | 终于有客人了 |
 
-## 19 · 结尾　旁观镜头　成片 32 秒
+## 19 · 结尾　旁观镜头　成片 35 秒
 
 | 谁 | English | 意思 |
 |---|---|---|
 | 我 | Okay. Fine. Yours is bigger. | 行吧，你的大 |
 | 他 | Just bigger? | 就只是大？ |
-| 我 | Mine's cozier. | 我的温馨 |
-| 他 | You stole your bed. | 你的床是偷的 |
-| 我 | I *borrowed* it! | 借的！ |
+| 我 | Mine's easier to clean. | 我的好打扫 |
+| 他 | It's one room. | 你就一间屋 |
+| 我 | *Exactly!* | 就是啊！ |
 | | *安静一下* | |
 | 我 | ...Can I sleep here tonight? | 我今晚能睡这儿吗 |
+| 他 | You have a bed. | 你有床啊 |
+| 我 | I *borrowed* it. They want it back. | 那是借的，人家要我还 |
 | 他 | Michael's room is free. | Michael 那间空着 |
 | 我 | What if he comes back? | 他要是回来呢 |
 | 他 | Then you owe him a sign. | 那你得赔他块牌子 |
