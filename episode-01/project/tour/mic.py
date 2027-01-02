@@ -27,13 +27,15 @@ def rows(t,s,most):
         if width(y,s)>most and R[-1]:R.append(x)
         else:R[-1]=y
     return R
-XM,YM,MOST=52,1022,466                                                                       # middle of my icon ; the hotbar begins at 596
+XM,YM,MOST=52,dict(me=1022,fr=1022),466                                                                       # middle of my icon ; the hotbar begins at 596
 def draw(I,i,who,level=0.,text='',done=1.,buzz=0.,since=99,s=2):
     """level 0..1 loudness now ; done 0..1 share of the text already said, whole words at a time ; buzz = the laugh: it trembles ; since = pictures since he began: a small hop"""
     on=level>.02 or bool(text);x=XM if who=='me' else W-XM;dx=buzz*6*np.sin(i*2.6);dy=-8*max(0,np.sin(np.pi*min(1,since/5)));hh=7
-    I=ov.put(I,icon(who,int(round(min(1,level)*hh)),on),x+dx,YM+dy,1,buzz*7*np.sin(i*2.1),1. if on else .42)
+    I=ov.put(I,icon(who,int(round(min(1,level)*hh)),on),x+dx,YM[who]+dy,1,buzz*7*np.sin(i*2.1),1. if on else .42)
     if text:
-        R=rows(text,s,MOST);n=int(np.ceil(len(text)*done));n=len(text) if ' ' not in text[n:] else n+text[n:].index(' ');LH=10*s+6;y=YM-LH*(len(R)-1)/2
+        R=rows(text,s,MOST)
+        if len(R)>3:s=2;R=rows(text,s,MOST)                                              # long sentences: smaller, so that they stay under the sounds
+        n=int(np.ceil(len(text)*done));n=len(text) if ' ' not in text[n:] else n+text[n:].index(' ');LH=10*s+6;y=YM[who]-LH*(len(R)-1)/2
         for r in R:
             a=words(r,s,(255,255,255),max(0,n));n-=len(r)+1;w=a.shape[1];I=ov.put(I,a,x+(40+w/2 if who=='me' else -40-w/2),y,1);y+=LH
     return I

@@ -26,7 +26,7 @@ v=V(91.1,57.05,-35.1,0,0,72).to(92.7,55.6,-37.3);ins('wc',6,[v,v.go(.25,.1)],fig
 fr=Fig(FR,(55.2,33,40.0),60,turn((0,60),(3.0,60),(3.4,85),(5.5,85),(6,55)),8,item='spruce_sign');me_=Fig(ME,(53.3,33,38.6),-50,sway(-50,5,.4),4,arms=lambda t:[-1.5-.25*abs(np.sin(5*t)) if t<2.2 else -.3,-.3,0,-1.5-.25*abs(np.sin(5*t+1)) if t<2.2 else -.3,.3,0])
 v=V(52.3,34.9,41.6,0,0,56).to(54.4,34.3,39.3);ins('steal',10,[v,v.go(.5,.2)],fig=[fr,me_],lamp=[(-9,54,33,40,'air','spruce_sign[rotation=6]')]+light(-9,(54,35,39),level=12))
 v=V(65.6,54.9,-55.2,0,0,54).to(62.8,53.9,-58.3)
-ins('wake',5.5,[v,v.go(.5,0)],fig=[Fig(FR,lambda t:(62.6,53.56,-57.3) if t<1.0 else (64.2,53,-57.2),lambda t:90 if t<1 else -40,lambda t:90 if t<1 else turn((1.2,-40),(1.8,-85),(2.6,-85),(3.1,-5))(t),lambda t:0 if t<1 else 4,pose=lambda t:2 if t<1 else 0)],lamp=light(-9,(64,55,-56),level=11))
+ins('wake',5.5,[v,v.go(.5,0)],fig=[Fig(FR,lambda t:(63.4,53.69,-57.05) if t<1.0 else (64.2,53,-57.2),lambda t:-90 if t<1 else -40,lambda t:-90 if t<1 else turn((1.2,-40),(1.8,-85),(2.6,-85),(3.1,-5))(t),lambda t:0 if t<1 else 4,pose=lambda t:2 if t<1 else 0)],lamp=light(-9,(64,55,-56),level=11))
 v=V(53.7,45.45,45.9,44,8,50)
 ins('bedup',7,[v,v.go(.6,-.1)],fig=[Fig(ME,lambda t:(50.4,43.56,51.1) if t<1.3 else (50.4,43.56,51.1),90,pose=2)],lamp=light(-9,(51,46,49),level=11))
 v=V(50.5,54.5,-139.8,180,0,62);ins('farm',9,[v,v.go(1.2,0)],rd=10)

@@ -1,0 +1,9 @@
+pack	ComplementaryUnbound_r5.10.1.zip
+rd	10
+pup	wake	0
+shot	pre	65.600	54.900	-55.200	137.911	13.463	54	40	6000
+pup	wake
+path	wake	30	195	4	54	6000
+pup	wake	195
+pup	off
+quit

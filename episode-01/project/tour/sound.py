@@ -14,8 +14,10 @@ at=lambda n,x,k=0:say_at(n,x,k)
 def end(n,x,k=0):l=[l for p in film() if p['n']==n for l in p['lines'] if l['text'].startswith(x)][k];return l['at']+l['len']
 PA={p['n']:(p['at'],p['at']+p['len']) for p in film()};A=lambda n:PA[n][0];Z=lambda n:PA[n][1];ca=lambda n,j:clip(n,j)['at'];cz=lambda n,j:clip(n,j)['at']+clip(n,j)['len']
 # --- the recording's own sound
-RAW=os.environ['TOUR'];HAS=subprocess.run(['ffprobe','-v','error','-select_streams','a','-show_entries','stream=index','-of','csv=p=0',RAW],capture_output=True,text=True).stdout.strip()!=''
-def raw(a,d):return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-ss',f'{a:.4f}','-i',RAW,'-t',f'{d:.4f}','-vn','-f','f32le','-ar','48000','-ac','2','-'],capture_output=True,check=True).stdout,'<f4').reshape(-1,2).copy()
+RAW=os.environ['TOUR'];HAS='film' if subprocess.run(['ffprobe','-v','error','-select_streams','a','-show_entries','stream=index','-of','csv=p=0',RAW],capture_output=True,text=True).stdout.strip() else 'replay' if os.path.exists(P+'replay/data/ears.pkl') else ''
+def raw(a,d):
+    if HAS=='replay':import ears;return ears.heard(a,d)                                            # an export without sound: the sounds themselves out of the replay
+    return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-ss',f'{a:.4f}','-i',RAW,'-t',f'{d:.4f}','-vn','-f','f32le','-ar','48000','-ac','2','-'],capture_output=True,check=True).stdout,'<f4').reshape(-1,2).copy()
 def even(y,want=-29,most=14):
     """quiet places a little nearer, loud ones a little farther"""
     w=int(.05*R);e=np.sqrt((y[:max(w,len(y)//w*w)].reshape(-1,w,2)**2).mean((1,2)));return 10**(min(most,max(-10,want-20*np.log10(np.percentile(e,94)+1e-6)))/20)
@@ -26,7 +28,8 @@ if HAS:
         sp=c['speed'];e=EAR if sp==1 and c['a']>EAR else 0;y=raw(c['a']-e*sp,(c['len']+e)*sp+.05)
         if len(y)<500:continue
         if abs(sp-1)>.02:y=rs(y,sp) if sp<.6 else stretch(y,sp)
-        y*=even(y);m=min(2400,len(y)//4);y=y[:int((c['len']+e)*R)];y[:m]*=np.linspace(0,1,m)[:,None];y[-m:]*=np.linspace(1,0,m)[:,None];add(y,c['at']-e,1.,bus=GA)
+        if HAS=='film':y*=even(y)
+        m=min(2400,len(y)//4);y=y[:int((c['len']+e)*R)];y[:m]*=np.linspace(0,1,m)[:,None];y[-m:]*=np.linspace(1,0,m)[:,None];add(y,c['at']-e,1.,bus=GA)
 else:
     for c in CL:                                                                          # no sound in the recording: at least the steps of a walk and the fists
         if c['k']=='v' and c['part'] not in(1,5,13,26):
@@ -46,6 +49,7 @@ def zap(t,g=.5):fxs('switch',t,g);tone(5200,60,.22,.10*g,t,.6)
 # 0 the advertisement is over
 k=ca(0,1);arp(0.,k-.25,CH,.85,'harp');zap(k-.1);walk(k+.35,at(0,'...Fifty')-.05,(1,4,6,9),.75,drum=2,dens=2)
 # 1 the train ; 2 the rule
+if HAS!='film':loop(ld(_d+'/snd/minecart_inside.ogg') if os.path.exists(_d+'/snd/minecart_inside.ogg') else np.zeros((R,2),'f4'),A(1)+.02,Z(1),.20)
 walk(A(1)+.1,end(1,'Yours is')-.3,(6,1,3,1),.55);chord(at(2,'Fine')+.75,(6,10,13,18),.45)
 # 3 the hall
 arp(A(3)+.1,end(3,'Holy')+.1,CH,.9);walk(at(3,'No, no'),Z(3)-.1,(6,9),.45)

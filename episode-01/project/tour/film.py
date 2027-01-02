@@ -91,8 +91,8 @@ def finish(I,i):
         n=len(lv);hold=10
         if a<=i<a+n+hold:
             d=i-a;s=l['text'];big=sum(ch.isupper() for ch in s)>.55*max(1,sum(ch.isalpha() for ch in s)) and len(s)>6;lol=s.lower().startswith(HA)
-            st[l['who']]=(lv[d] if d<n else 0.,s,w[min(d,len(w)-1)] if d<n else 1.,1. if lol and d<n and lv[d]>.25 else 0.,d,3 if big else 2)
-    u=t-TYPE[0] if TYPE else -1;mic.YM=1022-int(62*lay.sm((u+.2)/.25)*(1-lay.sm((u-TYPE[1])/.25))) if TYPE and -.3<u<TYPE[1]+.3 else 1022   # the line in which he types stands there
+            st[l['who']]=(lv[d] if d<n else 0.,s,w[min(d,len(w)-1)] if d<n else 1.,1. if lol and d<n and lv[d]>.25 else 0.,d,3)
+    u=t-TYPE[0] if TYPE else -1;mic.YM['me']=1022-int(62*lay.sm((u+.2)/.25)*(1-lay.sm((u-TYPE[1])/.25))) if TYPE and -.3<u<TYPE[1]+.3 else 1022   # the line in which he types stands there
     for who,(lv,s,w,b,d,z) in st.items():I=mic.draw(I,i,who,lv,s,w,b,d,z)
     return I
 def frames(A,B):
