@@ -21,6 +21,9 @@
 /commentary_v2/*.jpg
 /opening/snd/
 /opening/tex/
+/tour/tex/
+/tour/out*/
+/tour/chat/
 /opening/data/uni.pkl
 /opening/o1*/
 /opening/o2*/

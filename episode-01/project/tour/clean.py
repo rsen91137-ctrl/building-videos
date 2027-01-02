@@ -84,13 +84,13 @@ def chain(F):
             k=q+.001;u=lambda a:cv2.cvtColor(cv2.GaussianBlur(a,(7,7),0),cv2.COLOR_BGR2YCrCb).astype('f4');e=np.abs(u(Wp)-u(C));e=np.maximum(e[...,0],2.*np.maximum(e[...,1],e[...,2])-4);d=bl(e*k)/bl(k);a=np.exp(-(d/12)**2);a=a*Qw/(a*Qw+q)*B;C=(C*(1-a[...,None])+Wp*a[...,None]+.5).astype(np.uint8);q=np.where(B,np.maximum(q*(1-a),a*Qw),1).astype('f4')
         P,Q,Gp=C,q,cv2.cvtColor(C,cv2.COLOR_BGR2GRAY);O.append((C,q))
     return O
-def piece(f,a,l,fps=30,twice=True):
+def piece(f,a,l,fps=30,twice=True,box=True):
     """seconds a .. a+l of film f -> for every frame what has to be put in (put). twice: looks at 60 pictures a second, so that less moves between two"""
     k=2 if twice else 1;p=subprocess.Popen(['ffmpeg','-v','error','-ss',f'{a:.4f}','-i',f,'-t',f'{l:.4f}','-vf',f'fps={fps*k}','-f','rawvideo','-pix_fmt','bgr24','-'],stdout=subprocess.PIPE);F=[];E=[]
     while True:
         b=p.stdout.read(1920*1080*3)
         if len(b)<1920*1080*3:break
-        I=np.frombuffer(b,np.uint8).reshape(1080,1920,3);F.append(frame(I));E.append(chat(I))
+        I=np.frombuffer(b,np.uint8).reshape(1080,1920,3);F.append(frame(I) if box else (None,None,None,0));E.append(chat(I))
     o=[[] for _ in F[::k]]
     for L,x,y in((F,X0,Y0),(E,CX,CY)):
         if not any(z[3] for z in L):continue
@@ -102,7 +102,18 @@ def put(I,z):
     """in place"""
     for x,y,B,c in z:I[y:y+B.shape[0],x:x+B.shape[1]][B]=c[B]
     return I
-if __name__=='__main__':                                                                     # clean.py IN FROM SECONDS OUT : the piece without the writing
+T0=1344.4+684/30;_K={}                                                                         # act 4: the list with the commands stands from 22:47.3 to 22:52 ; the pictures of the film fall on 1344.4 + k/30
+def chat_files(f,D):
+    import os;os.makedirs(D,exist_ok=True);L=piece(f,T0,5.2,30,True,False)
+    for k,z in enumerate(L):
+        for x,y,B,c in z:cv2.imwrite(f'{D}/{k:03d}.jpg',c,[1,93]);ys,xs=np.where(B);open(f'{D}/{k:03d}.txt','w').write(f'{x} {y} {xs.min()} {ys.min()} {xs.max()+1} {ys.max()+1}')
+    print(sum(bool(z) for z in L),'of',len(L),'pictures had the list')
+def put_at(I,t,D):
+    import os;k=int(round((t-T0)*30));p=f'{D}/{k:03d}'
+    if not 0<=k<156 or not os.path.exists(p+'.jpg'):return I
+    x,y,a,b,c,d=map(int,open(p+'.txt').read().split());I=I.copy();I[y+b:y+d,x+a:x+c]=cv2.imread(p+'.jpg')[b:d,a:c];return I
+if __name__=='__main__' and len(__import__('sys').argv)==3:chat_files(*__import__('sys').argv[1:])      # clean.py RECORDING DIR
+elif __name__=='__main__':                                                                     # clean.py IN FROM SECONDS OUT : the piece without the writing
     import sys,time
     f,a,l,o=sys.argv[1:5];a,l=float(a),float(l);t=time.time();L=piece(f,a,l);t=time.time()-t
     p=subprocess.Popen(['ffmpeg','-v','error','-ss',f'{a:.4f}','-i',f,'-t',f'{l:.4f}','-vf','fps=30','-f','rawvideo','-pix_fmt','bgr24','-'],stdout=subprocess.PIPE);w=cv2.VideoWriter(o,cv2.VideoWriter_fourcc(*'mp4v'),30,(1920,1080))

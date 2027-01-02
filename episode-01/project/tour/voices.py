@@ -85,5 +85,8 @@ if __name__=='__main__':
     print(len(J),'lines,',len(T),'to make',flush=True)
     for i,j in enumerate(T):
         t=time.time();r=make(j);print(f'{i+1}/{len(T)}',j['id'],r,j['text'][:50],flush=True)
-        if r=='ok':made[j['id']]=hashlib.md5((j['text']+j['style']+j['voice']).encode()).hexdigest();json.dump(made,open(M,'w'))
+        if r=='ok':
+            import fcntl                                                                    # two queues may run side by side, each with parts of its own
+            with open(M+'.lock','w') as L:
+                fcntl.flock(L,fcntl.LOCK_EX);made=json.load(open(M)) if os.path.exists(M) else {};made[j['id']]=hashlib.md5((j['text']+j['style']+j['voice']).encode()).hexdigest();json.dump(made,open(M,'w'))
         time.sleep(max(0,10.1-(time.time()-t)))
