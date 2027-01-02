@@ -45,6 +45,6 @@ def build_marks():
     mark(a,(e-a)*F,guests)
     M.sort(key=lambda m:m[0]);return M
 sm_=lambda x:min(1,max(0,x))
-DOUG=(('Doug',1215,1180,0),('other Doug',1035,1020,18),('Karen',920,930,40))
+DOUG=(('Doug',1243,482,6),('other Doug',1064,402,36),('Karen',905,352,72))                 # over the three heads in the frozen picture of 14:36.2
 if __name__=='__main__':
     for a,n,f in build_marks():print(f'{a/F:7.2f} {n/F:.2f}')

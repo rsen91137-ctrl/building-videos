@@ -9,18 +9,18 @@ K11=np.ones((13,13),np.uint8)
 def setup(**k):
     """another recording: R1 BOT ROW X0 Y0 W H (and AL) of its box, in its own pixels"""
     globals().update(k)
+NR=10                                                                                       # most lines that are looked for
 def rows(I):
-    """lines in the sound box: at the right edge a box is suddenly five times darker"""
-    a=I[BOT-10*ROW:BOT,R1-5:R1-1].astype('f4').mean((1,2));b=I[BOT-10*ROW:BOT,R1+1:R1+4].astype('f4').mean((1,2));n=0;dark=0
-    for k in range(10):
-        s=slice((9-k)*ROW+4,(10-k)*ROW-4);q=np.median(a[s]);w=np.median(b[s])
-        if w>9:
-            if q<.5*w+1.5:n=k+1
-            else:break
+    """lines in the sound box: at the right edge a box is suddenly five times darker ; where it is dark anyway, by the letters"""
+    a=I[BOT-NR*ROW:BOT,R1-5:R1-1].astype('f4').mean((1,2));b=I[BOT-NR*ROW:BOT,R1+1:R1+4].astype('f4').mean((1,2));n=0;miss=0
+    for k in range(NR):
+        s=slice((NR-1-k)*ROW+4,(NR-k)*ROW-4);q=np.median(a[s]);w=np.median(b[s]);yes=w>9 and q<.5*w+1.5
+        if not yes and w<34 and q<.25*w+2.5:
+            V=I[BOT-(k+1)*ROW:BOT-k*ROW,R1-416:R1-4].max(2);T=cv2.morphologyEx(V,cv2.MORPH_TOPHAT,K11);yes=(T>14).sum()>90 and np.percentile(V[:,-190:],50)<46
+        if yes:n=k+1;miss=0
         else:
-            V=I[BOT-(k+1)*ROW:BOT-k*ROW,R1-416:R1-4].max(2);T=cv2.morphologyEx(V,cv2.MORPH_TOPHAT,K11)
-            if (T>14).sum()>90:n=k+1
-            else:break
+            miss+=1
+            if miss>1:break
     return n
 def left(I,n):
     """left edge of the box"""
@@ -43,7 +43,8 @@ def light(V,m,al):
     f=np.full_like(y,y[w>0].mean() if w.any() else 0)
     for k in(40.,16.,6.,2.4,1.):b=g(w,k);f=np.where(b>.1,g(y*w,k)/np.maximum(b,1e-3),f)
     d=y-f;o=np.empty_like(Y);o[...,0]=np.where(m,f,f+np.sign(d)*np.maximum(np.abs(d)-5,0))
-    for c in(1,2):o[...,c]=guided(o[...,0],(Y[...,c]-128)/al,w,14,60.)
+    wc=(cv2.erode((~m).astype(np.uint8),np.ones((7,7),np.uint8))+.02).astype('f4')
+    for c in(1,2):o[...,c]=guided(o[...,0],np.clip((Y[...,c]-128)/al,-70,70),wc,20,90.)
     return o
 def seam(C,o,box,g=6):
     """the piece fitted to its surroundings: what differs along its edges is taken off, less and less towards the middle"""
@@ -56,11 +57,11 @@ def seam(C,o,box,g=6):
     for s,d in E:
         d=np.clip(d,-22,22);r=dict(t=yy,b=h-1-yy,l=xx)[s]+3;k_=(1/r**1.5)[...,None];N+=k_*(d[None] if s in 'tb' else d[:,None]);D+=k_
     return o+N/(D+.004) if E else o
-def frame(I):
+def frame(I,box=None):
     """one picture -> the watched part without the box, how far each pixel can be trusted (1 seen openly, .3 through the box, .02 invented), where the box was"""
-    n=rows(I);C=I[Y0:Y0+H,X0:X0+W].copy();q=np.ones((H,W),'f4');B=np.zeros((H,W),bool)
+    n=rows(I) if box is None else box[0];C=I[Y0:Y0+H,X0:X0+W].copy();q=np.ones((H,W),'f4');B=np.zeros((H,W),bool)
     if n:
-        xl=left(I,n);y0=BOT-n*ROW-Y0;y1=BOT-Y0;x0=xl-X0;x1=R1-X0;V=C[y0:y1,x0:x1];m=glyphs(V.max(2));YC=cv2.cvtColor(C,cv2.COLOR_BGR2YCrCb).astype('f4');YC[...,1:]-=128
+        xl=left(I,n) if box is None else box[1];y0=BOT-n*ROW-Y0;y1=BOT-Y0;x0=xl-X0;x1=R1-X0;V=C[y0:y1,x0:x1];m=glyphs(V.max(2));YC=cv2.cvtColor(C,cv2.COLOR_BGR2YCrCb).astype('f4');YC[...,1:]-=128
         o=seam(YC,light(V,m,AL),(x0,y0,x1,y1));o[...,1:]+=128;C[y0:y1,x0:x1]=cv2.cvtColor(np.clip(o,0,255).astype(np.uint8),cv2.COLOR_YCrCb2BGR)
         q[y0:y1,x0:x1]=np.where(m,.02,.3);e=4;f=3;B[y0-e:y1+e,x0-e:x1+e]=True;M=B.copy();M[y0+f:y1-f,x0+f:x1-f]=False
         a,b_=max(0,y0-24),min(H,y1+24);l=max(0,x0-24);Z=C[a:b_,l:].astype('f4');w=(~M[a:b_,l:]).astype('f4');g=lambda u:cv2.GaussianBlur(u,(0,0),2.6);Z=g(Z*w[...,None])/np.maximum(g(w),1e-4)[...,None];C[a:b_,l:]=np.where(M[a:b_,l:][...,None],np.clip(Z,0,255).astype(np.uint8),C[a:b_,l:]);q[M]=.02

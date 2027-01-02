@@ -3,7 +3,7 @@ the pop-up "new recipe" and the four letters round the map are written again in 
 python3 nosub.py [PART OF] : for every picture of the recording that the film uses, ns/NUMBER_X_Y.jpg (pieces that belong into it). put(I,number) lays them in. PART/OF: a share of the work, for several at a time"""
 import sys,os;HERE=os.path.dirname(os.path.abspath(__file__));sys.path[:0]=[HERE,HERE+'/../tour']
 import numpy as np,cv2,glob,clean
-OUT=HERE+'/ns/';clean.setup(R1=2300,BOT=1332,ROW=36,X0=1744,Y0=940,W=560,H=440)
+OUT=os.environ.get('NS',HERE+'/ns/');clean.setup(R1=2300,BOT=1332,ROW=36,X0=1744,Y0=840,W=560,H=540,NR=13)
 LX,LY,LW,LH=780,1166,744,104                                                                # the strip over the hearts where names of things and hints appear, centred on 1152
 def used():
     """numbers of the recording's pictures that are shown, in runs without a gap"""
@@ -71,13 +71,37 @@ def both(L):
     return o
 def save(k,x,y,B,c):
     r=np.where(B.any(1))[0];s=np.where(B.any(0))[0];a,b,e,f=r[0],r[-1]+1,s[0],s[-1]+1;cv2.imwrite(OUT+f'{k:05d}_{x+e}_{y+a}.jpg',c[a:b,e:f],[cv2.IMWRITE_JPEG_QUALITY,97])
+_f=((np.arange(1440)+.5)/1440)[:,None,None];RB=(0x60+0x40*_f)/255;RC=np.concatenate([0x30*_f,0x30*_f,0x50+0x30*_f],2)     # the red over everything when I am dead: how much of it, and which red
+def dead(I):c=I[1340:1420,905:1400].reshape(-1,3).mean(0);return c[2]-c[0]>40 and c[1]-c[0]<20
+def boxes(Q,T):
+    """(lines, left edge) picture after picture: a box stands for seconds, so a gap of a few pictures is a mistake, if there are letters in it. T: how many dots of letters in each line"""
+    o=[]
+    for i,(m,x) in enumerate(Q):
+        N=[Q[j] for j in range(max(0,i-8),min(len(Q),i+9))];L=max([q[0] for q in Q[max(0,i-8):i+1]]);R=max([q[0] for q in Q[i:i+9]]);n=m
+        while n<min(L,R) and T[i][n]>420:n+=1
+        if n!=m:z=[q for q in N if q[0]>=n];x=int(np.median([q[1] for q in z]))
+        o.append((n,x))
+    for i in range(len(o)):                                                                # the edge itself: the same as in most of the pictures with as many lines around it
+        z=[o[j][1] for j in range(max(0,i-4),min(len(o),i+5)) if o[j][0]==o[i][0]];m=int(np.median(z))
+        if o[i][0] and abs(o[i][1]-m)>3:o[i]=(o[i][0],m)
+    return o
 def run(a,b,K,RAW):
-    F=[];L=[];N=range(max(0,a-8),b+9)
-    for k in N:I=RAW.get(k);F.append(clean.frame(I));L.append(I[LY:LY+LH,LX:LX+LW].copy())
+    F=[];L=[];N=range(max(0,a-8),b+9);J=[];RED=[]
+    for k in N:
+        I=RAW.get(k);RED.append(dead(I));L.append(I[LY:LY+LH,LX:LX+LW].copy());I=I[:,clean.X0-60:clean.R1+4] if not RED[-1] else np.clip((I[:,clean.X0-60:clean.R1+4]-RC*RB)/(1-RB)+.5,0,255).astype(np.uint8);J.append(I.copy())
+    full=lambda c:np.pad(c,((0,0),(clean.X0-60,0),(0,0)));Q=[]
+    T=[]
+    for I in map(full,J):
+        n=clean.rows(I);Q.append((n,clean.left(I,n) if n else clean.R1-184));V=I[clean.BOT-clean.NR*clean.ROW:clean.BOT,clean.R1-416:clean.R1-4].max(2);t_=(cv2.morphologyEx(V,cv2.MORPH_TOPHAT,clean.K11)>14)&(cv2.erode(V,np.ones((9,9),np.uint8))<54)
+        T.append([int(t_[(clean.NR-1-j)*clean.ROW:(clean.NR-j)*clean.ROW].sum()) for j in range(clean.NR)])
+    for I,q in zip(map(full,J),boxes(Q,T)):F.append(clean.frame(I,q))
+    del J
     M=names(L);G=[label(c,m) for c,m in zip(L,M)];t=[0,0]
     for S,x,y,j in((F,clean.X0,clean.Y0,0),(G,LX,LY,1)):
         for k,z,c in zip(N,S,both(S)):
-            if c is not None and k in K and a<=k<=b:save(k,x,y,z[2],c);t[j]+=1
+            if c is not None and k in K and a<=k<=b:
+                if j==0 and RED[k-N[0]]:u=slice(y,y+c.shape[0]);c=(c*(1-RB[u])+RC[u]*RB[u]+.5).astype(np.uint8)
+                save(k,x,y,z[2],c);t[j]+=1
     return t
 _files=None
 def put(I,k):
@@ -95,4 +119,5 @@ if __name__=='__main__':
     only=[int(v) for v in sys.argv[3:]]                                                      # only runs that hold these pictures
     for a,b in R:
         if only and not any(a<=v<=b for v in only):continue
+        for k in range(a,b+1):[os.remove(p) for p in glob.glob(OUT+f'{k:05d}_*.jpg')]
         t=time.time();c=run(a,b,K,r);print(a,b,'box',c[0],'names',c[1],'of',b-a+1,'%.0f s'%(time.time()-t),flush=True)

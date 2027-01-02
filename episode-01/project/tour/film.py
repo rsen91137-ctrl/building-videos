@@ -5,7 +5,7 @@ import numpy as np,cv2
 from functools import lru_cache
 import scene,mic,lay,marks
 from scene import F
-W,H=1920,1080;RAW=os.environ['TOUR'];P=_d+'/../';TK=P+'showcase/takes_1080/';ACT2=os.environ.get('ACT2',P+'res/me_vs_friend_commentary_en_v5_voice.mp4');ACT2_AT=float(os.environ.get('ACT2_AT','2.0'));cv2.setNumThreads(1)
+W,H=1920,1080;RAW=os.environ['TOUR'];P=_d+'/../';TK=P+'showcase/takes_1080/';ACT2=os.environ.get('ACT2',P+'res/me_vs_friend_commentary_en_v5_voice.mp4');ACT2_AT=float(os.environ.get('ACT2_AT','2.5'));cv2.setNumThreads(1)
 C=scene.clips();L=scene.lines();N=C[-1]['i1']
 # --- pictures of one clip
 def src(c):return (RAW,c['a'],c.get('speed',1)) if c['k'] in 'vf' else (TK+c['name']+'.mp4',c['a'],c.get('speed',1)) if c['k']=='i' else (ACT2,ACT2_AT if c['a'] is None else c['a'],1)
