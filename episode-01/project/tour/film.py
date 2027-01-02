@@ -22,7 +22,8 @@ def dress(I,c,m):
     if c['k']=='v' and c['part']==19:
         import clean;I=clean.put_at(I,c['a']+m/F*c['speed'],CHAT) if hasattr(clean,'put_at') else I
     g=c.get('gamma',1)
-    if g!=1:I=cv2.LUT(I,(255*(np.arange(256)/255)**(1/g)+.5).astype('u1'))
+    if g!=1:                                                                                # lighter, and the colours as strong as before
+        k=1+.55*(g-1);w=np.array([.114,.587,.299]);I=cv2.transform(cv2.LUT(I,(255*(np.arange(256)/255)**(1/g)+.5).astype('u1')),k*np.eye(3)+(1-k)*np.tile(w,(3,1)))
     if c['k']=='x':I=memory(I,m)
     return I
 Y_,X_=np.mgrid[0:H,0:W].astype('f4');VG=np.clip(1.15-.75*(((X_-W/2)/(W*.62))**2+((Y_-H/2)/(H*.62))**2),.25,1)[...,None]

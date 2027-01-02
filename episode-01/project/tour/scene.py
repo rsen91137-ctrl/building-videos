@@ -3,7 +3,7 @@ import sys,os,re,json,hashlib;sys.path.insert(0,os.path.dirname(os.path.abspath(
 import numpy as np
 import say
 from lines import read,speak
-from edit import EDIT
+import edit;from edit import EDIT
 F=30;Z=os.path.dirname(os.path.abspath(__file__))+'/';VO=Z+'voice/';PRE=Z+'voice/ready/'
 plain=lambda t:re.sub(r'\(.*?\)\s*','',t).replace('\u2014','-').replace('\u2019',"'").replace('\u201c','"').replace('\u201d','"').strip()
 # lines that must not be longer than this (they are hit by a fist, or the next one interrupts them)
@@ -87,7 +87,9 @@ def film():
 def clips():
     """all clips of the film one after the other, with their first and last picture"""
     C=[dict(c,part=p['n'],no=j) for p in film() for j,c in enumerate(p['clips'])]
-    for c in C:c['i0']=round(c['at']*F);c['i1']=round((c['at']+c['len'])*F)
+    for c in C:
+        c['i0']=round(c['at']*F);c['i1']=round((c['at']+c['len'])*F);g=edit.LIGHT.get((c['part'],c['no']),edit.LIGHT.get(c['part']))
+        if g and c['k'] in 'vf' and c['gamma']==1:c['gamma']=g
     return C
 def lines():return [l for p in film() for l in p['lines']]
 def clip(n,j):return [p for p in film() if p['n']==n][0]['clips'][j]
