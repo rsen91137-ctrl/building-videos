@@ -17,7 +17,7 @@ Minecraft「山顶洞人」系列：看谁更会在洞穴里建家。
 | 幕 | 进度 |
 |---|---|
 | 第三幕 · 他洞里的一个晚上 | **定稿**，3 分 05 秒，43 镜，1920×1080，30 fps。[怎么做的](.claude/skills/build-showcase/references/episode-01-act3.md)，代码在 `project/showcase/` |
-| 第四幕 · 实况参观 | [英文配音台词第六稿](episode-01/tour-script.md)写好，等第一人称画面导出 |
+| 第四幕 · 实况参观 | [英文配音台词第七稿](episode-01/tour-script.md)写好，等第一人称画面导出 |
 | 以后的建筑教程 | [题目清单](tutorials.md)：避雷针吊灯、活塞头栏杆、石墙台面等，第四幕里先埋下 |
 
 | 文件 | 内容 |
