@@ -86,7 +86,7 @@ scratch(k+.3,.35);fxs('whoosh',ca(14,4)-.1,.35,d=.35);fxs('whoosh',ca(14,5)-.1,.
 # 15 a record ; the sign
 k=ca(15,1);walk(A(15)+.1,end(15,'Forty'),(6,9,11,13),.8,drum=2);chord(end(15,'Forty')-.35,(6,10,13,18),.8);add(mc('fire/ignite'),k+.1,.8);fxs('rumble',k,.35);tip(at(15,'No.')-.1,Z(15)-.5,.55)
 # 16 the white rod
-walk(A(16)+.2,at(16,'I stopped')-.2,(6,1),.42);k=ca(16,1);[(fxs('impact',k+t,.6),add(mc('random/break',.6),k+t,.35),fxs('rumble',k+t+.1,.5)) for t in(1.9,4.5) if k+t<cz(16,1)];k=ca(16,2)+.05+14/30;add(mc('random/click',1.3),k,.7);note('pling',k,25,.3);note('pling',k+.08,30-12,.2);walk(at(16,'I got a stick'),Z(16)-.05,(6,9,4,1),.55,drum=1)
+walk(A(16)+.2,at(16,'I stopped')-.2,(6,1),.42);k=ca(16,1);[(fxs('impact',k+t,.6),add(mc('random/break',.6),k+t,.35),fxs('rumble',k+t+.1,.5)) for t in(2.47,5.07) if k+t<cz(16,1)];k=ca(16,2)+.05+14/30;add(mc('random/click',1.3),k,.7);note('pling',k,25,.3);note('pling',k+.08,30-12,.2);walk(at(16,'I got a stick'),Z(16)-.05,(6,9,4,1),.55,drum=1)
 # 17 the house with the bamboo: the one place where nothing is funny for a while
 k=at(17,'...Oh');arp(A(17)+.9,Z(17)-.6,((6,10,13,18),(4,8,11,16),(9,13,16,21),(1,5,8,13)),.95,'harp');pad(k,Z(17)-.2,((6,13,18,22),(4,11,20,23),(9,13,16,25),(1,13,17,20)),.55)
 for d,n in((0.,18),(1.,22),(2.,25),(3.5,23),(4.,22),(6.,20),(8.,18),(9.,13),(10.,16),(12.,18),(14.,25),(16.,22),(18.,20),(20.,18)):
@@ -149,6 +149,9 @@ if x is not None:
     y=x[g[0][1] if g else int(.55*len(x)):];y=y[:int(1.15*R)].copy();m=int(.02*R);y[-m:]*=np.linspace(1,0,m);X.append((ca(26,-1)+.1,y,-.1))
 # ================= mix
 n=int(LEN*R);V=say.bus(X,n)
+if HAS=='replay':                                                                               # the game's steps are very soft beside its blows: soft ones up to 9 dB louder, blows up to 5 dB softer
+    w=R//50;e_=np.abs(GA[:len(GA)//w*w]).reshape(-1,w*2).max(1);e_=np.array([e_[max(0,i-6):i+20].max() for i in range(len(e_))]);k_=np.convolve(np.pad(np.clip((.12/np.maximum(e_,1e-4))**.45,.56,2.8),8,'edge'),np.hanning(17)/np.hanning(17).sum(),'valid')
+    GA*=np.interp(np.arange(len(GA)),np.arange(len(k_))*w+w/2,k_)[:,None]
 def box(v,w):c=np.cumsum(np.pad(v.astype('f8'),(w//2+1,w-w//2)));return (c[w:]-c[:-w])[:len(v)]/w                # running mean, as quick for a wide window as for a narrow one
 def comp(x,th,ratio,win=.06):p=np.maximum(0,box((x**2).mean(1),int(win*R)));l=10*np.log10(p+1e-9);g=np.minimum(0,(th-l)*(1-1/ratio));g=box(g,int(.03*R));return x*(10**(g/20))[:,None].astype('f4')
 B=(M*.60+GA*1.0+MU*.80)[:n];B*=10**(-21/20)/np.sqrt((B**2).mean());B=comp(B,-23,2.4,.12);duck=say.duck(V[:,0]+V[:,1],-7)[:,None];x=B*duck*.8+V;x*=10**(-16.5/20)/np.sqrt((x[np.abs(x).max(1)>.01]**2).mean());x=np.tanh(x*1.05)*.92;m=int(.3*R);x[-m:]*=np.linspace(1,0,m)[:,None]

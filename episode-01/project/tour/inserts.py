@@ -27,8 +27,11 @@ fr=Fig(FR,(55.2,33,40.0),60,turn((0,60),(3.0,60),(3.4,85),(5.5,85),(6,55)),8,ite
 v=V(52.3,34.9,41.6,0,0,56).to(54.4,34.3,39.3);ins('steal',10,[v,v.go(.5,.2)],fig=[fr,me_],lamp=[(-9,54,33,40,'air','spruce_sign[rotation=6]')]+light(-9,(54,35,39),level=12))
 v=V(65.6,54.9,-55.2,0,0,54).to(62.8,53.9,-58.3)
 ins('wake',5.5,[v,v.go(.5,0)],fig=[Fig(FR,lambda t:(63.4,53.69,-57.05) if t<1.0 else (64.2,53,-57.2),lambda t:-90 if t<1 else -40,lambda t:-90 if t<1 else turn((1.2,-40),(1.8,-85),(2.6,-85),(3.1,-5))(t),lambda t:0 if t<1 else 4,pose=lambda t:2 if t<1 else 0)],lamp=light(-9,(64,55,-56),level=11))
-v=V(53.7,45.45,45.9,44,8,50)
-ins('bedup',7,[v,v.go(.6,-.1)],fig=[Fig(ME,lambda t:(50.4,43.56,51.1) if t<1.3 else (50.4,43.56,51.1),90,pose=2)],lamp=light(-9,(51,46,49),level=11))
+bx=lambda t:t<1.15                                                                        # he lies there, then he sits up against the board and has always known it
+me_=Fig(ME,lambda t:(50.5,43.69,52.0) if bx(t) else (50.5,42.98,53.15),lambda t:90 if bx(t) else 180,lambda t:90 if bx(t) else turn((1.15,180),(1.45,215),(2.2,215),(2.6,135))(t),lambda t:0 if bx(t) else 2,pose=lambda t:2 if bx(t) else 3)
+fr=Fig(FR,(52.5,43,50.5),33,turn((0,33),(2.65,33),(3.1,75)),lambda t:24 if t<2.65 else 6)
+v=V(47.55,45.55,50.9,0,0,56).to(51.0,44.0,52.5)
+ins('bedup',7,[v,v.go(.45,0,-.05)],fig=[fr,me_],lamp=light(-9,(49,45,50),(52,45,50),level=10))
 v=V(50.5,54.5,-139.8,180,0,62);ins('farm',9,[v,v.go(1.2,0)],rd=10)
 G=(1,48,-22)                                                                                # in the save he is not there yet: put him where he stands in the recording, a tray on his head, running since opening day
 v=V(-.75,48.95,-21.2,0,0,40).to(1.5,48.66,-21.5);ins('golem',13,[v,v.go(.75,0,-.05)],lamp=[(-9,*G,'copper_golem_statue[copper_golem_pose=running,facing=west]','air'),(-9,G[0],G[1]+1,G[2],'spruce_trapdoor[facing=south,half=bottom,open=false]','air')]+light(-9,(-1,50,-22),level=12))

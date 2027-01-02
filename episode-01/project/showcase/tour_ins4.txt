@@ -1,0 +1,9 @@
+pack	ComplementaryUnbound_r5.10.1.zip
+rd	10
+pup	bedup	0
+shot	pre	47.550	45.550	50.900	-65.120	22.175	56	40	6000
+pup	bedup
+path	bedup	30	240	4	56	6000
+pup	bedup	240
+pup	off
+quit

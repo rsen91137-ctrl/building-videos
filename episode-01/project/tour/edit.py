@@ -1,9 +1,9 @@
 """act 4, the cut with the recorded voices: which picture is seen when, and what each line falls on. The words decide how long a close-up stays.
 V(from, to, speed, gamma)  the recording ; I(name, seconds, from)  a close-up of inserts.py ; F(moment, seconds)  one picture of the recording, held ; B(seconds)  black ; X(from, seconds)  a piece of act 2
-seconds None = as long as somebody talks over it. tr = how the picture comes in (None: a plain cut)
+seconds None = as long as somebody talks over it ; what inserts.py does at its time t is seen t+.5 s after the start of the take. tr = how the picture comes in (None: a plain cut)
 at: beginning of a line -> its second in the recording | '#k' start of clip k | ('#k', s) s seconds into it | ('+', s) s seconds of silence before it | None = right after the line before
 off: lines that wait for a shot that is not filmed yet"""
-LIGHT={3:1.3,4:1.25,12:1.12,14:1.1,17:1.2,18:1.15,24:1.2,25:1.15,(0,2):1.2,(5,2):1.15,(9,5):1.15,(15,2):1.4,(16,3):1.4,(17,4):1.38,(19,2):1.15,(22,1):1.2,(22,3):1.2}       # rooms that are too dark for a telephone: how much lighter (part, or part and clip)
+LIGHT={23:1.22,3:1.3,4:1.25,12:1.12,14:1.1,17:1.2,18:1.15,24:1.2,25:1.15,(0,2):1.2,(5,2):1.15,(9,5):1.15,(15,2):1.4,(16,3):1.4,(17,4):1.38,(19,2):1.15,(22,1):1.2,(22,3):1.2}       # rooms that are too dark for a telephone: how much lighter (part, or part and clip)
 def V(a,b,speed=1,gamma=1,tr=None):return dict(k='v',a=a,b=b,len=(b-a)/speed,speed=speed,gamma=gamma,tr=tr)
 def I(name,len=None,a=0,tr=None,tail=.35,least=1.6,gamma=1,speed=1):return dict(k='i',name=name,a=a,len=len,tr=tr,tail=tail,least=least,speed=speed,gamma=gamma)
 def F(t,len=None,tr=None,tail=.35,least=1.2,gamma=1):return dict(k='f',a=t,b=t,len=len,tr=tr,tail=tail,least=least,gamma=gamma)

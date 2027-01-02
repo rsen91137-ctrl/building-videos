@@ -1,5 +1,13 @@
 pack	ComplementaryUnbound_r5.10.1.zip
 rd	10
+pup	bedup	23
+shot	q_bedup0	47.585	45.546	50.916	-65.120	22.175	56	14	6000
+pup	bedup	71
+shot	q_bedup1	47.672	45.535	50.956	-65.120	22.175	56	14	6000
+pup	bedup	148
+shot	q_bedup2	47.802	45.519	51.017	-65.120	22.175	56	14	6000
+pup	bedup	240
+pup	off
 pup	wake	0
 shot	pre	65.600	54.900	-55.200	137.911	13.463	54	40	6000
 pup	wake
