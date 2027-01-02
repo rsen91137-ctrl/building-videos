@@ -375,7 +375,8 @@
 | 他 | 22:40.0–22:42.8 连打你五拳　It's not a bar. | 这不是酒吧 |
 | 我 | 22:43.3　OW! Not the face! It's all I got! | 别打脸！我就剩这张脸了！ |
 | 我 | 22:46.4 最后一拳，喘着气　...Road House. | |
-| 我 | Time out! Time out! Shoelace! | 暂停！鞋带！ |
+| 我 | Time out! Time out! I'm starving! | 暂停！暂停！我饿死了！ |
+| 我 | (whispering, typing) How about a little cheat? | 要不……作个小弊？ |
 | 他 | What are you typing? | 你在打什么字 |
 | 我 | Nothin'. I'm textin' my mom. | 没什么，给我妈发消息 |
 | | *钻石斧到手，慢动作* | |

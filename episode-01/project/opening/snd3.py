@@ -60,9 +60,21 @@ for k in range(7):note('snare' if k%2 else 'bd',t+(6+4.3*k)/30,12,.34+.02*k)
 v=t+Q.VS/30;fxs('impact',v,1.);add(mc('entity/player/attack/strong1',.7),v,.8);add(mc('random/break',.6),v,.4);chord(v,(6,13,18,22),1.2);note('bd',v,12,.8);note('bass',v,6,.6)
 for k in range(6):add(mc('random/click',.7+.06*k),t+(40+1.3*k)/30,.45);                      # his neck
 add(mc('random/pop',.6),t+50/30,.7);chord(t+50/30,(11,18,23,25),.8)
-# ---- the words
+# ---- the words. DUB=1: spoken (tour/voices.py me open), the little clicks of the letters stay away
+DUB=os.environ.get('DUB')=='1';SAY=[]
+if DUB:
+    sys.path.append(S+'tour');import say
+    st=[c['t'][0]/30 for c in Q.CAP];J=[(0,.25,2.05,'me'),(1,2.55,.95,'me'),(4,T('jh')+.08,.95,'me')]+[(c+(2 if c<2 else 3),st[c],(st[c+1] if c+1<len(st) else st[c]+1.6)-st[c]+.06,Q.CAP[c]['who']) for c in range(len(st))]
+    for k,t0,room,w in J:
+        p_=say.V+f'open_{k:03d}_{w}.wav'
+        if not os.path.exists(p_):print('--',k,w);continue
+        y,f_,o_=say.fit(say.load(p_),room);SAY.append((t0,y,k,w));print(f'{k:2d} {w} at {t0:5.2f} room {room:.2f} len {len(y)/R:.2f} speed {f_:.2f} over {o_:.2f}')
+BEEP=0
+for t0,y,k,w in SAY:
+    if k==14:g_=max(say.gaps(y,.04),key=lambda q:q[1]-q[0],default=(int(.8*R),)*2);BEEP=t0+(g_[0]+g_[1])/2/R-.18
 for c in Q.CAP:
     for j_,t in enumerate(LN.beats(c['t'])):
+        if DUB and c['ein'] in('pop','turn','ego','type'):continue
         e=c['ein'];r=1.05 if c['who']=='me' else 1.5
         if e in('pop','turn','ego'):add(mc('random/click',r*(1.6+.04*(j_%3))),F(t),.10)
         elif e=='stone':add(mc(f'dig/stone{j_%3+1}',1.1+.04*j_),F(t+4),.28)
@@ -70,9 +82,11 @@ for c in Q.CAP:
         elif e=='clash' and j_==0:fxs('thud',F(t+7),.6);add(mc('random/break',.9),F(t+7),.25)
         elif e in('yell','scream'):fxs('thud',F(t),.8);add(mc('random/break',1.6),F(t),.07)
     k=[q for q,w in enumerate(c['txt']) if w=='§']
-    if k:l=int(.36*R);y=.3*np.sin(2*np.pi*1000*np.arange(l)/R);m=240;y[:m]*=np.linspace(0,1,m);y[-m:]*=np.linspace(1,0,m);add(np.stack([y,y],1).astype('f4'),F(c['t'][k[0]]),1.)
+    if k:l=int(.36*R);y=.3*np.sin(2*np.pi*1000*np.arange(l)/R);m=240;y[:m]*=np.linspace(0,1,m);y[-m:]*=np.linspace(1,0,m);add(np.stack([y,y],1).astype('f4'),(F(c['t'][k[0]]) if not BEEP else BEEP),1.)
 # ---- never digital silence
 n=int(Q.END/30*R);g=np.random.default_rng(2);y=np.fft.irfft(np.fft.rfft(g.normal(size=n))*np.exp(-(np.fft.rfftfreq(n,1/R)/420.)**1.1)*(np.fft.rfftfreq(n,1/R)>70),n);y/=np.sqrt((y**2).mean());add(np.stack([y,np.roll(y,900)],1).astype('f4'),0,.006)
-x=(M+.85*MU)[:n];x*=10**(-15/20)/np.sqrt((x**2).mean());x=np.tanh(x*1.05)*.92;m=int(.25*R);x[-m:]*=np.linspace(1,0,m)[:,None]
+x=(M+.85*MU)[:n];x*=10**(-15/20)/np.sqrt((x**2).mean());
+if DUB:v=say.bus([(t0,say.level(y,-15. if k in(14,16) else -16.5),.16 if w=='fr' else -.1) for t0,y,k,w in SAY],len(x));x=x*.72*say.duck(v[:,0]+v[:,1],-8)[:,None]+v
+x=np.tanh(x*1.05)*.92;m=int(.25*R);x[-m:]*=np.linspace(1,0,m)[:,None]
 w=wave.open(S+'opening/open3.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(R);w.writeframes((x*32767).astype('<i2').tobytes());w.close();x=x[:len(x)//24000*24000]
 print('half-second dB',(20*np.log10(np.sqrt((x.reshape(-1,R//2,2)**2).mean((1,2)))+1e-6)).round().astype(int).tolist(),'peak',round(float(abs(x).max()),3))

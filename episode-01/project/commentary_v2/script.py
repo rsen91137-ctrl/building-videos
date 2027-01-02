@@ -169,6 +169,11 @@ def lines():
     for w,c,x,d,t,g in L_:a=T(c,x);L.append((w,round(a*FPS)/FPS,round((a+d)*FPS)/FPS,t,g))
     return sorted(L,key=lambda q:q[1])
 LINES=lines()
+DUB={}                                                                                      # DUB=1: spoken lines (dub.py). A caption then lasts as long as its sentence
+if __import__('os').environ.get('DUB')=='1':
+    import json,os
+    DUB={int(k):v for k,v in json.load(open(os.path.dirname(os.path.abspath(__file__))+'/data/voice.json')).items()}
+    LINES=[(w,a,round((a+DUB[k]['len'])*FPS)/FPS if k in DUB else b,t,g) for k,(w,a,b,t,g) in enumerate(LINES)]
 # --- share of the screen that is mine: (time, share, frames of the move)
 SHARE=[(0,1.,0),(at('fire',154.8),.55,14),(Z('dig1')-.02,1.,0),(A('dig3'),.50,0),(A('room1')-.1,.72,14),(A('b1'),1.,0),(A('kit1')-.1,.60,14),(A('coal1'),1.,0),(A('chest')+.4,.5,14),(A('stun')+.1,.24,16),(A('quite'),1.,0),(A('stun2'),.24,0),(A('out'),1.,0),
 (A('cook')-.2,.42,14),(A('nobed')+1.6,1.,14),(A('eat')+1.7,.55,14),(A('bed'),1.,0),(A('gape')+.1,.70,14),(A('hero'),1.,0)]

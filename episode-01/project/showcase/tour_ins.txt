@@ -1,0 +1,76 @@
+pack	ComplementaryUnbound_r5.10.1.zip
+rd	10
+pup	lava	0
+shot	pre	69.620	50.100	-58.620	6.115	77.778	66	40	6000
+pup	lava
+path	lava	30	213	4	66	6000
+pup	lava	213
+pup	rail	0
+shot	pre	77.200	52.150	-46.900	-113.025	10.430	46	14	6000
+pup	rail
+path	rail	30	213	4	46	6000
+pup	rail	213
+pup	win	0
+shot	pre	85.000	57.000	-50.200	32.828	3.103	60	14	6000
+pup	win
+path	win	30	198	4	60	6000
+pup	win	198
+pup	egg	0
+shot	pre	92.350	56.950	-35.600	138.180	28.772	44	14	6000
+pup	egg
+path	egg	30	438	4	44	6000
+pup	egg	438
+pup	sign	0
+shot	pre	53.200	34.250	38.700	-35.838	19.814	44	40	6000
+pup	sign
+path	sign	30	273	4	44	6000
+pup	sign	273
+pup	rod	0
+shot	pre	49.900	39.300	17.300	142.125	-28.730	44	14	6000
+pup	rod
+path	rod	30	378	4	44	6000
+pup	rod	378
+pup	bamw	0
+shot	pre	49.500	40.300	52.200	26.000	-6.000	66	14	6000
+pup	bamw
+path	bamw	30	348	4	66	6000
+pup	bamw	348
+rd	12
+pup	btn	0
+shot	pre	23.300	65.750	-145.400	-149.421	14.271	46	40	6000
+pup	btn
+path	btn	30	378	4	46	6000
+pup	btn	378
+rd	10
+pup	wc	0
+shot	pre	91.100	57.050	-35.100	-143.973	28.059	72	40	6000
+pup	wc
+path	wc	30	198	4	72	6000
+pup	wc	198
+pup	steal	0
+shot	pre	52.300	34.900	41.600	-137.603	10.904	56	40	6000
+pup	steal
+path	steal	30	318	4	56	6000
+pup	steal	318
+pup	wake	0
+shot	pre	65.600	54.900	-55.200	137.911	13.463	54	40	6000
+pup	wake
+path	wake	30	183	4	54	6000
+pup	wake	183
+pup	bedup	0
+shot	pre	53.700	45.450	45.900	44.000	8.000	50	40	6000
+pup	bedup
+path	bedup	30	228	4	50	6000
+pup	bedup	228
+pup	farm	0
+shot	pre	50.500	54.500	-139.800	180.000	0.000	62	40	6000
+pup	farm
+path	farm	30	288	4	62	6000
+pup	farm	288
+pup	golem	0
+shot	pre	-0.750	48.950	-21.200	-97.595	7.281	40	40	6000
+pup	golem
+path	golem	30	408	4	40	6000
+pup	golem	408
+pup	off
+quit

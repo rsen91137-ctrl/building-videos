@@ -1,6 +1,6 @@
 # the lines, beside whoever speaks + the card on the golem + the list, top left
 import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from comp import *;import subs as SB
+from comp import *;import subs as SB;from script import DUB
 spr,glyph=SB.spr,SB.glyph;WHITE=(250,250,250);GAP=0
 WT={'Table. Table. Table.':[A('dig3')+v for v in(.2,.75,1.3)],'Bed. Fire. Meat.':[A(n)+.05 for n in('lookB','lookF','lookM')]}      # on the action
 def parse(m):
@@ -46,7 +46,7 @@ def times(L,D):
     if n==1:return [a]*len(t)
     ln=[0]*n
     for c,q in zip(t,u):ln[q]+=1.6 if c==',' else 2.2 if c in '.?!—' else 1 if c!=' ' else .4
-    c=np.cumsum([0]+ln[:-1])/sum(ln);return [a+c[q]*(b-a)*.72 for q in u]
+    c=np.cumsum([0]+ln[:-1])/sum(ln);return [a+c[q]*(b-a)*(.92 if DUB else .72) for q in u]
 TMS=[times(L,D) for L,D in zip(LINES,LAY)]
 def caption(I,i):
     I=I.copy()

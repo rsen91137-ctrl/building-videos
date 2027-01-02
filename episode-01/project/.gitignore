@@ -11,7 +11,7 @@
 /commentary/*.wav
 /commentary/*.jpg
 /commentary/data/word.txt
-/commentary_v2/out/
+/commentary_v2/out*/
 /commentary_v2/F_*/
 /commentary_v2/A[FM]*/
 /commentary_v2/[ONCG][0-9]/
@@ -145,3 +145,4 @@ __pycache__/
 /shots/bam*.key
 /shots/bam*.pup
 /showcase/fb*.txt
+/tour/voice/

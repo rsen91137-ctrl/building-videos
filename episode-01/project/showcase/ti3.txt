@@ -1,0 +1,14 @@
+pack	ComplementaryUnbound_r5.10.1.zip
+rd	10
+pup	lava	19
+shot	q_lava0	69.617	50.100	-58.592	6.115	77.778	66	14	6000
+pup	lava	171
+shot	q_lava1	69.587	50.100	-58.310	6.115	77.778	66	14	6000
+pup	lava	192
+pup	wake	16
+shot	q_wake0	65.569	54.900	-55.235	137.911	13.463	54	14	6000
+pup	wake	150
+shot	q_wake1	65.307	54.900	-55.525	137.911	13.463	54	14	6000
+pup	wake	168
+pup	off
+quit

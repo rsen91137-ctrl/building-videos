@@ -213,8 +213,10 @@ def busy(a,z,rate,k,g):
 for a,z,rate,k,g in((at('fire',155.),Z('dig1'),3.,('stone',),.22),(A('dig3')+1.8,A('b1'),4.5,('wood',),.26),(A('kit1'),A('coal1'),4.,('cloth','wood'),.22),(A('chest')+.5,Z('stun'),3.5,('cloth','wood'),.22),(A('cook'),A('nobed')+1.6,3.,('cloth','wood'),.22),(A('eat')+1.8,A('bed'),3.,('cloth','stone'),.20)):busy(a,z,rate,k,g)
 import caps
 for t in caps.WT['Table. Table. Table.']:dig(t,.7,.85,.4,'wood');fxs('thud',t,.3)
-# ticks of the words, one voice per person
-for L,D,TT in zip(LINES,caps.LAY,caps.TMS):
+# ticks of the words, one voice per person ; not where the line is spoken
+from script import DUB
+for kl,(L,D,TT) in enumerate(zip(LINES,caps.LAY,caps.TMS)):
+    if kl in DUB:continue
     u=caps.units(D['t']);seen=set()
     for j,c in enumerate(D['t']):
         if c==' ' or u[j] in seen or not c.isalnum():continue
@@ -233,7 +235,12 @@ n=int(END/30*R)
 x=(M*.60+GA*2.3+MU*.80)[:n]
 def level(x,th,ratio,win=.06):                                                         # evens out: hits stay hits, quiet jokes stay audible
     w=int(win*R);p=np.convolve((x**2).mean(1),np.ones(w)/w,'same');l=10*np.log10(p+1e-9);g=np.minimum(0,(th-l)*(1-1/ratio));k=int(.03*R);g=np.convolve(g,np.ones(k)/k,'same');return x*(10**(g/20))[:,None].astype('f4')
-x*=10**(-18/20)/np.sqrt((x**2).mean());x=level(x,-21,2.2,.12);x*=10**(-15/20)/np.sqrt((x**2).mean());x=np.tanh(x*1.05)*.92;m=int(.7*R);x[-m:]*=np.linspace(1,0,m)[:,None]**.7
+x*=10**(-18/20)/np.sqrt((x**2).mean());x=level(x,-21,2.2,.12);x*=10**(-15/20)/np.sqrt((x**2).mean())
+if DUB:                                                                                # the voices on top, everything else steps back under them
+    sys.path.append(S+'tour');import say
+    X=[(LINES[k][1],say.level(say.fit(say.load(say.V+d['file']),d['room'])[0],-15. if caps.LAY[k]['yell'] else -16.5),{'me':-.16,'fr':.16,'na':0.}[LINES[k][0]]) for k,d in DUB.items()]
+    v=say.bus(X,len(x));x=x*.72*say.duck(v[:,0]+v[:,1],-8)[:,None]+v
+x=np.tanh(x*1.05)*.92;m=int(.7*R);x[-m:]*=np.linspace(1,0,m)[:,None]**.7
 w=wave.open(V+'film.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(R);w.writeframes((x*32767).astype('<i2').tobytes());w.close()
 db=lambda y,q=5:20*np.log10(np.sqrt((y[:len(y)//(q*R)*q*R].reshape(-1,q*R,2)**2).mean((1,2)))+1e-6)
 print('dB per 5 s',db(x).round().astype(int).tolist(),'peak',round(float(abs(x).max()),3))
