@@ -12,9 +12,29 @@ def popup(I):
     return 1728+int(w[0]) if len(w)>60 and w[-1]>555 else None
 def down(I):
     if not mapped(I):return I
-    x=popup(I);J=I.copy();J[TOP:TOP+MY1,MX0:MX1]=I[:MY1,MX0:MX1]
+    x=popup(I);J=I.copy()
+    if x is not None:toast(J,x)
+    I=compass(J.copy());J=I.copy();J[TOP:TOP+MY1,MX0:MX1]=I[:MY1,MX0:MX1]
     if x is not None:x=max(1728,x-12);J[TOP:TOP+114,x:]=I[:114,x:]
     return J
+CMP=None
+def compass(I):
+    """the four letters that go round the map, in English"""
+    global CMP
+    if CMP is None:z=np.load(V+'data/compass.npz');CMP={k:z[k] for k in 'NESW'}
+    C=I[16:376,1931:2287]
+    for k,t in CMP.items():
+        r=cv2.matchTemplate(C,t,cv2.TM_CCOEFF_NORMED);_,v,_,(x,y)=cv2.minMaxLoc(r)
+        if v<.55:continue
+        p=C[y:y+16,x:x+16];p[:]=(172,46,58);b=np.repeat(np.repeat(ov.bits(k)[:7].astype(bool),2,0),2,1)[:14];h,w=b.shape;x0=(16-w)//2;q=p[1:1+h,x0:x0+w];q[b[:q.shape[0],:q.shape[1]]]=(255,245,240)
+    return I
+def toast(I,x):
+    """the pop-up about a new recipe"""
+    for y,t,c in((22,'New Recipe(s) Unlocked!',(80,0,80)),(62,'Check your recipe book',(0,0,0))):
+        a=x+92;r=I[y:y+36,a:2292];r[:]=(221,221,221);b=np.repeat(np.repeat(ov.bits(t).astype(bool),4,0),4,1)
+        if b.shape[1]>444:b=cv2.resize(b.astype('f4'),(444,b.shape[0]),interpolation=cv2.INTER_AREA)>.5
+        q=r[2:2+b.shape[0],10:10+b.shape[1]];q[b[:q.shape[0],:q.shape[1]]]=c
+    return I
 def words(I,y,t,al,wd=560):
     """a chat row: old letters out, new ones in"""
     r=I[y:y+34,0:740];g=cv2.cvtColor(r,cv2.COLOR_BGR2GRAY).astype('f4');m=np.abs(g-cv2.medianBlur(g.astype('u1'),31).astype('f4'))>7;m[:,wd:]=0;m=cv2.dilate(m.astype('u1'),np.ones((7,7),'u1'));m[:,:10]=0;I=I.copy();q=cv2.inpaint(r,m,5,cv2.INPAINT_TELEA);k=m[...,None]>0;I[y:y+34,0:740]=np.where(k,cv2.GaussianBlur(q,(0,0),2),q)

@@ -6,16 +6,19 @@ R1,BOT,ROW,AL=1916,960,40,.194                                                  
 X0,Y0=1330,516                                                                              # the part of the picture that is looked at: right of X0, from Y0 to Y0+H
 W,H=1920-X0,488
 K11=np.ones((13,13),np.uint8)
+def setup(**k):
+    """another recording: R1 BOT ROW X0 Y0 W H (and AL) of its box, in its own pixels"""
+    globals().update(k)
 def rows(I):
     """lines in the sound box: at the right edge a box is suddenly five times darker"""
-    a=I[BOT-10*ROW:BOT,1911:1915].astype('f4').mean((1,2));b=I[BOT-10*ROW:BOT,1917:1920].astype('f4').mean((1,2));n=0;dark=0
+    a=I[BOT-10*ROW:BOT,R1-5:R1-1].astype('f4').mean((1,2));b=I[BOT-10*ROW:BOT,R1+1:R1+4].astype('f4').mean((1,2));n=0;dark=0
     for k in range(10):
         s=slice((9-k)*ROW+4,(10-k)*ROW-4);q=np.median(a[s]);w=np.median(b[s])
         if w>9:
             if q<.5*w+1.5:n=k+1
             else:break
         else:
-            V=I[BOT-(k+1)*ROW:BOT-k*ROW,1500:1912].max(2);T=cv2.morphologyEx(V,cv2.MORPH_TOPHAT,K11)
+            V=I[BOT-(k+1)*ROW:BOT-k*ROW,R1-416:R1-4].max(2);T=cv2.morphologyEx(V,cv2.MORPH_TOPHAT,K11)
             if (T>14).sum()>90:n=k+1
             else:break
     return n
@@ -55,7 +58,7 @@ def seam(C,o,box,g=6):
     return o+N/(D+.004) if E else o
 def frame(I):
     """one picture -> the watched part without the box, how far each pixel can be trusted (1 seen openly, .3 through the box, .02 invented), where the box was"""
-    n=rows(I);C=I[Y0:Y0+H,X0:].copy();q=np.ones((H,W),'f4');B=np.zeros((H,W),bool)
+    n=rows(I);C=I[Y0:Y0+H,X0:X0+W].copy();q=np.ones((H,W),'f4');B=np.zeros((H,W),bool)
     if n:
         xl=left(I,n);y0=BOT-n*ROW-Y0;y1=BOT-Y0;x0=xl-X0;x1=R1-X0;V=C[y0:y1,x0:x1];m=glyphs(V.max(2));YC=cv2.cvtColor(C,cv2.COLOR_BGR2YCrCb).astype('f4');YC[...,1:]-=128
         o=seam(YC,light(V,m,AL),(x0,y0,x1,y1));o[...,1:]+=128;C[y0:y1,x0:x1]=cv2.cvtColor(np.clip(o,0,255).astype(np.uint8),cv2.COLOR_YCrCb2BGR)

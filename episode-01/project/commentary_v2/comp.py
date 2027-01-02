@@ -1,6 +1,6 @@
 # picture without captions: my recording as it was played (hotbar, hearts, map; never moved, never enlarged), the friend's films, the moving line, the two people in the corners
 import sys,os,json,subprocess;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from src import *;import json,ov,trans,hud,cards;from functools import lru_cache
+from src import *;import json,ov,trans,hud,cards,nosub;from functools import lru_cache
 W,H=1920,1080;clamp,sm=fx.clamp,fx.smooth;SC,TOP=1/1.2,144;T_=lambda t:int(round(t*FPS))
 TAG={int(k):v for k,v in json.load(open(V+'data/tag.json')).items()};TEAL=(110,235,225);AMB=(255,178,84);RED=(255,62,50)
 def pop(i,t0,dur=6,over=1.):return 0. if i<t0 else fx.back(clamp((i-t0+1)/dur),1.70158*over)
@@ -33,7 +33,7 @@ def ui(I,msg,press=0,title=True):
 # --- pictures of the recording by true number, cleaned
 SHIRT='Caveman was speared by Friend'
 @lru_cache(8)
-def pic(f,mode):return hud.down(pic_(hud.chat(RAW.get(f),f),f,mode))
+def pic(f,mode):return hud.down(pic_(hud.chat(nosub.put(RAW.get(f),f),f),f,mode))
 def pic_(I,f,mode):
     if mode=='dead':return ui(I,'Caveman was speared by Friend')
     if mode=='dead!':return ui(I,'Caveman was speared by Friend',1)
