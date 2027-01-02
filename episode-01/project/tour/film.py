@@ -8,6 +8,7 @@ from scene import F
 W,H=1920,1080;RAW=os.environ['TOUR'];P=_d+'/../';TK=P+'showcase/takes_1080/';ACT2=os.environ.get('ACT2',P+'res/me_vs_friend_commentary_en_v5_voice.mp4');ACT2_AT=float(os.environ.get('ACT2_AT','2.5'));cv2.setNumThreads(1)
 C=scene.clips();L=scene.lines();N=C[-1]['i1']
 # --- pictures of one clip
+N26=sum(c['part']==26 for c in C)                                                                # the last three are black: his last word, the numbers, the sign-off
 def src(c):return (RAW,c['a'],c.get('speed',1)) if c['k'] in 'vf' else (TK+c['name']+'.mp4',c['a'],c.get('speed',1)) if c['k']=='i' else (ACT2,ACT2_AT if c['a'] is None else c['a'],1)
 def pipe(c,m,n):
     """n pictures of clip c from its picture m on"""
@@ -84,7 +85,7 @@ def finish(I,i):
     for a,n,f in MARKS:
         if a<=i<a+n:I=f(I,i-a)
     t=i/F;c=next(c for c in C if c['i0']<=i<c['i1'])
-    if c['part']==26 and c['no']>=8:return I
+    if c['part']==26 and c['no']>=N26-2:return I
     st={'me':(0.,'',1.,0.,99,2),'fr':(0.,'',1.,0.,99,2)}
     for l,a,lv,w in SAY:
         n=len(lv);hold=10
@@ -112,7 +113,7 @@ def frames(A,B):
         if q:q.stdout.close();q.wait()
         i=e
 def black(c,m):
-    if c['part']==26 and c['no']==8:return lay.stats(m,(('Heads Burned',51,6),('Signs Burned',1,34),('Customers',9,62),('Salad Bites',10,90),('Landlords',2,118)))
+    if c['part']==26 and c['no']==N26-2:return lay.stats(m,(('Heads Burned',51,6),('Signs Burned',1,34),('Customers',9,62),('Salad Bites',10,90),('Landlords',2,118)))
     return np.zeros((H,W,3),'u1')
 def main(A,B,out,w=W,crf=18,preset='medium'):
     h=w*9//16;e=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{w}x{h}','-r',str(F),'-i','-','-an','-vf','scale=out_color_matrix=bt709:out_range=tv','-c:v','libx264','-threads','1','-preset',preset,'-crf',str(crf),'-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-f','mp4',out+'.part'],stdin=subprocess.PIPE)

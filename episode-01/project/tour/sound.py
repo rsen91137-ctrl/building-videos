@@ -113,8 +113,8 @@ arp(A(26)+.2,at(26,'See, from')+2.4,CH,.7);k=rec(26,2166.7);q=at(26,'...Okay. Yo
 m=at(26,'...Oh my God')+3.2
 for d,n in((0.,18),(1.5,22),(3.,25),(4.5,23),(6.,20),(8.,18),(10.,25),(12.,28-12+6),(14.,20),(16.,18),(18.,13),(20.,18),(22.,25),(24.,22),(26.,20),(28.,18)):
     if m+d<q-1:note('flute',m+d,n,.24)
-k=ca(26,7);fxs('impact',k,1.);add(mc('entity/player/attack/strong1'),k-.03,1.);add(mc('damage/hit2'),k,.9);k=ca(26,8);walk(k+.1,cz(26,8)-1.2,(6,9,4,1),.55,drum=1);[add(mc('random/click',1.+.1*j),k+.2+.93*j,.4) for j in range(5)];chord(cz(26,8)-1.1,(6,10,13,18),.8)
-k=ca(26,9);add(mc('entity/player/attack/strong2'),k+1.15,1.);add(mc('damage/hit1'),k+1.18,.7)
+k=ca(26,-3);fxs('impact',k,1.);add(mc('entity/player/attack/strong1'),k-.03,1.);add(mc('damage/hit2'),k,.9);k=ca(26,-2);walk(k+.1,cz(26,-2)-1.2,(6,9,4,1),.55,drum=1);[add(mc('random/click',1.+.1*j),k+.2+.93*j,.4) for j in range(5)];chord(cz(26,-2)-1.1,(6,10,13,18),.8)
+k=ca(26,-1);add(mc('entity/player/attack/strong2'),k+1.15,1.);add(mc('damage/hit1'),k+1.18,.7)
 # the boards: a soft sound when one comes
 for a,n,f in marks.build_marks():add(mc('random/pop',1.5),a/30,.14)
 for j in range(int(LEN//20)+1):wind(20.*j-.5*(j>0),min(LEN,20.*j+20.),.0026)
@@ -142,7 +142,7 @@ for l in LS:
 laugh=[l for l in LS if l['text'].startswith('...Heh-heh-heh-heh. Okay')]
 x=scene.sound('09_08_me');g=say.gaps(x) if x is not None else []                                 # the last thing that is heard: the mosquito, and the hand
 if x is not None:
-    y=x[g[0][1] if g else int(.55*len(x)):];y=y[:int(1.15*R)].copy();m=int(.02*R);y[-m:]*=np.linspace(1,0,m);X.append((ca(26,9)+.1,y,-.1))
+    y=x[g[0][1] if g else int(.55*len(x)):];y=y[:int(1.15*R)].copy();m=int(.02*R);y[-m:]*=np.linspace(1,0,m);X.append((ca(26,-1)+.1,y,-.1))
 # ================= mix
 n=int(LEN*R);V=say.bus(X,n)
 def box(v,w):c=np.cumsum(np.pad(v.astype('f8'),(w//2+1,w-w//2)));return (c[w:]-c[:-w])[:len(v)]/w                # running mean, as quick for a wide window as for a narrow one
